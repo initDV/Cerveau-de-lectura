@@ -25,8 +25,10 @@ def test_local_server_saves_one_jsonl_record(tmp_path):
         with urlopen(base + "/") as response:
             assert response.status == 200
             page = response.read().decode()
-            assert "Importer texte / JSONL" in page
-            assert "Rappel des règles d’annotation" in page
+            assert "1. Votre texte" in page
+            assert "3. Votre correction" in page
+            assert "Raison" not in page
+            assert "Rappel des règles" in page
         with urlopen(base + "/guide") as response:
             assert response.status == 200
             assert "CPU-040" in response.read().decode()
@@ -38,6 +40,7 @@ def test_local_server_saves_one_jsonl_record(tmp_path):
             "decision": {"action": "reject", "card_id": ""},
             "reason_code": "weak_trigger",
             "reason": "Accroche insuffisante.",
+            "comment": "Je m’abstiens ici.",
             "source": {"kind": "synthetic", "license": "original"},
             "annotator": "test",
             "date": "2026-12-17",

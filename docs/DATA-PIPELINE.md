@@ -12,4 +12,4 @@ Le pipeline refuse le jeu d’or comme entrée, refuse toute fuite exacte après
 
 ## État actuel
 
-Aucune annotation utilisateur n’est encore disponible à ce moment. Le dernier `make data` produit 0 train, 0 validation, 0 gold. Ne pas interpréter ce pipeline vide comme un dataset ou résultat d’évaluation. Le schéma d’annotation est `data/schemas/annotation-v1.schema.json`, schéma gold séparé `gold-v1.schema.json`, fiche de données `data/DATA_CARD.md`.
+Aucune annotation utilisateur n’est encore disponible à ce moment. L’outil minimal enregistre la licence comme « à documenter » ; avant `make data`, Rak doit confirmer et renseigner la provenance/licence de chaque source. Le pipeline refuse les marqueurs de licence inconnue. Le dernier `make data` produit 0 train, 0 validation, 0 gold. Ne pas interpréter ce pipeline vide comme un dataset ou résultat d’évaluation. Le schéma d’annotation est `data/schemas/annotation-v1.schema.json`, schéma gold séparé `gold-v1.schema.json`, fiche de données `data/DATA_CARD.md`.

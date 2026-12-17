@@ -23,6 +23,7 @@ REASONS = {
     "user_blocked",
     "force_conflict",
     "quota_reached",
+    "unspecified",
 }
 MODES = {"auto", "technique", "recit"}
 
@@ -80,6 +81,13 @@ def validate_annotation(record: dict[str, Any], label: str, allow_gold: bool = F
         raise ValueError(f"{label}: reason_code invalide ou manquant")
     if not isinstance(record.get("source"), dict) or not record["source"].get("license"):
         raise ValueError(f"{label}: licence source obligatoire")
+    if str(record["source"]["license"]).strip().casefold() in {
+        "à documenter",
+        "a documenter",
+        "unknown",
+        "inconnue",
+    }:
+        raise ValueError(f"{label}: provenance/licence à vérifier avant inclusion dans les données")
     is_gold = record["source"].get("kind") == "gold" or record.get("split") == "gold"
     if is_gold and not allow_gold:
         raise ValueError(f"{label}: le jeu d’or est interdit dans le pool d’entraînement")
