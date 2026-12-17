@@ -8,7 +8,7 @@
 
 ## Annotation 3.4 et candidats
 
-- Outil local avec import texte/JSONL, choix/accepter/refuser/corriger, raisons, sauvegarde de brouillon, export JSONL, rappel repliable, guide lié, progression et navigation.
+- Interface simplifiée : texte brut → analyse → plan surligné → un champ de texte corrigé ou placements `fiche-id — extrait` → commentaire requis. Plus de menus de décision, raison, contexte ou source à l’écran principal. Import/navigation/ré-annotation sous outils facultatifs repliés ; export JSONL local.
 - Atlas lu en lecture seule : `initDV/atlas` au HEAD observé `f7a15fcd74fb4f472ed63bc72be768d9d086791c`. Metadata sources `domains/*/holograms/*.json` (`id`, `title_fr`, `triggers`, …) ; manifestes listent JSON/SVG ; ZIP déterministe `manifest.json` + metadata + SVG, index avec tailles/SHA-256. Outil lit JSON (pas les dessins), accepte dépôt source ou ZIP metadata, plus format Android `fiches.json`.
 - Test d’intégration contre la référence figée et 500 fiches Atlas : CPU-040 est proposé quand le TLB et la table de pages sont développés ; INFO-019 non proposé quand il n’est que cité dans un commentaire JavaScript. Le passage CPU-040 dans un fragment HTML seul ne matche pas les déclencheurs TLB. Ces exemples valident le raccord technique, pas la pertinence humaine.
 - Interface accessible au navigateur via le serveur de prévisualisation. Capture d’écran et revue ergonomique Rak restent à faire ; aucun navigateur graphique n’est installé dans l’environnement.
