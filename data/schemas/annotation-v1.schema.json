@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Annotation locale Cerveau v1",
+  "type": "object",
+  "required": ["schema_version", "text", "context_mode", "candidates", "decision", "reason", "source", "annotator", "date"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "text": {"type": "string", "minLength": 1},
+    "context_mode": {"enum": ["auto", "technique", "recit"]},
+    "candidates": {"type": "array", "items": {"type": "object"}},
+    "decision": {"type": "object"},
+    "reason": {"type": "string"},
+    "source": {"type": "object", "required": ["kind", "license"], "properties": {"kind": {"enum": ["rak_correction", "reviewed_suggestion", "video", "synthetic", "other", "gold"]}, "license": {"type": "string"}}, "additionalProperties": true},
+    "annotator": {"type": "string"},
+    "date": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": false
+}

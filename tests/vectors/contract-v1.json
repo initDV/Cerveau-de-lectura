@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0",
+  "parity": {
+    "score_tolerance": 0.01,
+    "decision_threshold_band": 0.02
+  },
+  "vectors": [
+    {
+      "id": "manual-01",
+      "text": "BANAL est le titre du projet.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-02",
+      "text": "J’utilise Android pour lire.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-03",
+      "text": "Elle se sent triste aujourd’hui.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-04",
+      "text": "La table est en bois.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-05",
+      "text": "Tournez la page.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-06",
+      "text": "La programmation dynamique optimise le calcul.",
+      "context_mode": "technique",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-07",
+      "text": "Le CPU-040 traite le HTML.",
+      "context_mode": "technique",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-08",
+      "text": "INFO-019 est mentionné dans le JavaScript.",
+      "context_mode": "technique",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-09",
+      "text": "Le vieil homme ouvrit la porte.",
+      "context_mode": "recit",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-10",
+      "text": "Le système est dynamique.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-11",
+      "text": "La page web se charge vite.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-12",
+      "text": "Android exécute l’application locale.",
+      "context_mode": "technique",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-13",
+      "text": "Un sentiment triste l’envahit.",
+      "context_mode": "recit",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-14",
+      "text": "La table de données contient trois lignes.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-15",
+      "text": "Le processeur CPU-040 est documenté.",
+      "context_mode": "technique",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-16",
+      "text": "Le HTML décrit la structure.",
+      "context_mode": "technique",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-17",
+      "text": "Le code JavaScript appelle la fonction.",
+      "context_mode": "technique",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-18",
+      "text": "Le mot banal ne suffit pas à décider.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-19",
+      "text": "Elle posa le livre sur la table.",
+      "context_mode": "recit",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-20",
+      "text": "La programmation du festival commence.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-21",
+      "text": "Une page HTML contient un titre.",
+      "context_mode": "technique",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-22",
+      "text": "Il tourna la page sans un mot.",
+      "context_mode": "recit",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-23",
+      "text": "L’application fonctionne hors ligne.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-24",
+      "text": "Le mode technique est explicite.",
+      "context_mode": "technique",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-25",
+      "text": "Le récit commence au crépuscule.",
+      "context_mode": "recit",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-26",
+      "text": "Aucun candidat pertinent ici.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-27",
+      "text": "Le navigateur Android affiche la page.",
+      "context_mode": "technique",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-28",
+      "text": "Il n’est pas triste, seulement fatigué.",
+      "context_mode": "auto",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-29",
+      "text": "La dynamique du groupe changea.",
+      "context_mode": "recit",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    },
+    {
+      "id": "manual-30",
+      "text": "CPU-040 et INFO-019 sont des identifiants.",
+      "context_mode": "technique",
+      "candidates": [],
+      "manual_decisions": [],
+      "expected": {
+        "placements": [],
+        "abstentions": []
+      },
+      "note": "Vecteur de contrat rédigé manuellement ; sans candidat fourni, aucune assertion sémantique."
+    }
+  ]
+}
