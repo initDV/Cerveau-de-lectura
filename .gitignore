@@ -15,6 +15,7 @@ data/annotations/
 data/backlog/
 models/eclair.json
 model-smoke-report.json
+atlas-proposals-report.json
 data/reannotations.jsonl
 data/splits/
 data/gold/*.jsonl

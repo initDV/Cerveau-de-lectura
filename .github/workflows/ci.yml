@@ -9,6 +9,10 @@ on:
         required: false
         default: false
         type: boolean
+      phrases_jsonl:
+        description: Phrases à classer provisoirement contre les fiches Atlas (texte non conservé dans le dépôt)
+        required: false
+        type: string
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -36,12 +40,18 @@ jobs:
       - run: make eval LECTURA_REFERENCE_DIR=reference/lectura-planificateur
 
   model-smoke:
-    if: github.event_name == 'workflow_dispatch' && inputs.run_model_smoke
+    if: github.event_name == 'workflow_dispatch' && (inputs.run_model_smoke || inputs.phrases_jsonl != '')
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: inputs.phrases_jsonl != ''
+        with:
+          repository: initDV/atlas
+          ref: f7a15fcd74fb4f472ed63bc72be768d9d086791c
+          path: reference/atlas
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -57,14 +67,25 @@ jobs:
           echo "db28f4c89aea1760e2e4b450210a1186fe6b4bdd755b5fffa9f2c14528243a14  $MODEL_DIR/note_embedding.tflite" | sha256sum --check
           echo "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8  $MODEL_DIR/tokenizer.json" | sha256sum --check
       - name: Run CPU smoke and timing test on synthetic French text
+        if: inputs.run_model_smoke
         env:
           MODEL_PATH: ${{ runner.temp }}/lectura-model/note_embedding.tflite
           TOKENIZER_PATH: ${{ runner.temp }}/lectura-model/tokenizer.json
         run: python tools/model_smoke_test.py
+      - name: Rank Atlas OLO candidates for supplied phrases
+        if: inputs.phrases_jsonl != ''
+        env:
+          MODEL_PATH: ${{ runner.temp }}/lectura-model/note_embedding.tflite
+          TOKENIZER_PATH: ${{ runner.temp }}/lectura-model/tokenizer.json
+          ATLAS_DIR: reference/atlas
+          PHRASES_JSONL: ${{ inputs.phrases_jsonl }}
+        run: python tools/model_atlas_proposals.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: model-smoke-report
-          path: model-smoke-report.json
+          path: |
+            model-smoke-report.json
+            atlas-proposals-report.json
           if-no-files-found: ignore
           retention-days: 14
