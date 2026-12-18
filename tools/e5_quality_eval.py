@@ -6,6 +6,7 @@ import gzip
 import hashlib
 import json
 import os
+import platform
 import resource
 import time
 from pathlib import Path
@@ -36,6 +37,16 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def cpu_name() -> str:
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.lower().startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return platform.processor() or "unknown"
 
 
 def quantiles(values: list[float]) -> dict[str, float | None]:
@@ -127,6 +138,9 @@ def main() -> None:
         "model_revision": "6a0d452a575215f80b8f66276dd4ee5d504942c6",
         "model_sha256": sha256(model),
         "tokenizer_sha256": sha256(tokenizer_path),
+        "runtime": f"onnxruntime {ort.__version__} CPU; 2 intra-op threads",
+        "cpu": cpu_name(),
+        "os": platform.platform(),
         "atlas_cards": len(cards),
         "user_lot_counts": {label: sum(row["label"] == label for row in cases) for label in ("OUI", "NON", "BACKLOG_CATALOGUE")},
         "positive_known_card_retrieval": {
@@ -182,7 +196,10 @@ def main() -> None:
         f"hit@5 {hits5}/{len(positive_ranks)}, MRR {mrr:.4f}; "
         f"top-score medians OUI/NON/BACKLOG: {quantiles(positive_top_scores)['median']}/"
         f"{quantiles(negative_top_scores['NON'])['median']}/"
-        f"{quantiles(negative_top_scores['BACKLOG_CATALOGUE'])['median']}; no tri-class quality claim."
+        f"{quantiles(negative_top_scores['BACKLOG_CATALOGUE'])['median']}; "
+        f"P90 OUI/NON/BACKLOG: {quantiles(positive_top_scores)['p90']}/"
+        f"{quantiles(negative_top_scores['NON'])['p90']}/"
+        f"{quantiles(negative_top_scores['BACKLOG_CATALOGUE'])['p90']}; CPU {cpu_name()}; no tri-class quality claim."
     )
 
 
