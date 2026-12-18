@@ -107,3 +107,18 @@ Pourquoi pas en faire déjà le gagnant ? Le seul repère local distant disponib
 **À tester en priorité :** E5-small ONNX int8 comme challenger du MiniLM déjà mesuré; **à conserver pour l’instant :** MiniLM comme baseline intégrée. Aucun gagnant avant mêmes 30 phrases et mêmes fiches, mesures froid/chaud, latence de chargement phrase + cache Atlas, RSS/taille, et examen humain des candidats. Pour parler de « bon travail », les propositions doivent être relues contre des annotations autorisées; vitesse seule ne départage pas la qualité.
 
 Sources consultées : https://huggingface.co/intfloat/multilingual-e5-small (fiche, usage et langues); https://huggingface.co/intfloat/multilingual-e5-small/tree/main/onnx (taille affichée des exports); documentation projet dans `docs/FEUILLE-DE-ROUTE.md`, `docs/INTEGRATION.md`, `tools/model_atlas_proposals.py`.
+
+## R10 — Mesure CPU E5-small exécutée (2026-12-18)
+
+Le benchmark distant a téléchargé les deux artefacts épinglés, vérifié leurs SHA-256 puis chargé le modèle ONNX avec ONNX Runtime CPU. Run GitHub Actions réussi : [50388508362](https://github.com/initDV/Cerveau-de-lectura/actions/runs/50388508362), commit `8214b1d84d5fc2885e3049bc719089abdc116b9b`; artefact `e5-encoder-benchmark` joint au run. Le contrôle CI du dépôt a également réussi (26 tests passés, 2 ignorés).
+
+| Mesure, runner GitHub `ubuntu-latest`, 2 threads | Résultat |
+|---|---:|
+| Chargement froid index Atlas | 6 720,1 ms |
+| 30 requêtes, index en mémoire | 145,7 ms (4,86 ms/phrase) |
+| Bout-en-bout froid | 7 708,1 ms |
+| RSS maximale du processus | 571,6 MiB |
+
+Configuration artefacts : E5-small `model_qint8_avx512_vnni.onnx` (118 MB annoncé), révision `6a0d452a575215f80b8f66276dd4ee5d504942c6`, SHA-256 `dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88`; tokenizer à la révision `ffdcc22a9a5c973ef0470385cef91e1ecb461d9f`, SHA-256 `0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39`. Le script indexe les fiches et garde les vecteurs Atlas en mémoire pendant le lot. Ce test technique ne démontre ni qualité de classement, ni mesure téléphone, ni comparaison directe MiniLM (même corpus/protocole). Les phrases test sont fixes et synthétiques; les similarités/Top-3 ne sont pas des annotations validées. RSS élevé par rapport aux 118 MB de poids : runtime, buffers et index compris, à vérifier sur appareil cible.
+
+**Conclusion à ce jalon :** E5 répond fonctionnellement à l’inférence CPU du prototype et indexe ce catalogue en environ 6,7 s sur ce runner; ses 30 requêtes sont rapides une fois l’index construit. Cela ne suffit pas à le déclarer plus rapide ou meilleur que MiniLM, ni prêt pour Android/Web. Prochaine comparaison utile : exécuter MiniLM avec les mêmes 30 requêtes, même pack Atlas, même runner et mêmes phases froid/chaud; puis vérifier qualité humaine des propositions sur un jeu séparé autorisé.
