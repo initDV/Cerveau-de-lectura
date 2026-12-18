@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 import numpy as np
-from e5_encoder_benchmark import PHRASES, atlas_cards
+from encoder_benchmark_data import PHRASES, atlas_cards
 from tokenizers import Tokenizer
 
 ATLAS = Path(os.environ["ATLAS_DIR"])
