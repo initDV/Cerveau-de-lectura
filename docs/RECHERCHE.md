@@ -122,3 +122,18 @@ Le benchmark distant a téléchargé les deux artefacts épinglés, vérifié le
 Configuration artefacts : E5-small `model_qint8_avx512_vnni.onnx` (118 MB annoncé), révision `6a0d452a575215f80b8f66276dd4ee5d504942c6`, SHA-256 `dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88`; tokenizer à la révision `ffdcc22a9a5c973ef0470385cef91e1ecb461d9f`, SHA-256 `0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39`. Le script indexe les fiches et garde les vecteurs Atlas en mémoire pendant le lot. Ce test technique ne démontre ni qualité de classement, ni mesure téléphone, ni comparaison directe MiniLM (même corpus/protocole). Les phrases test sont fixes et synthétiques; les similarités/Top-3 ne sont pas des annotations validées. RSS élevé par rapport aux 118 MB de poids : runtime, buffers et index compris, à vérifier sur appareil cible.
 
 **Conclusion à ce jalon :** E5 répond fonctionnellement à l’inférence CPU du prototype et indexe ce catalogue en environ 6,7 s sur ce runner; ses 30 requêtes sont rapides une fois l’index construit. Cela ne suffit pas à le déclarer plus rapide ou meilleur que MiniLM, ni prêt pour Android/Web. Prochaine comparaison utile : exécuter MiniLM avec les mêmes 30 requêtes, même pack Atlas, même runner et mêmes phases froid/chaud; puis vérifier qualité humaine des propositions sur un jeu séparé autorisé.
+
+## R11 — Comparatif MiniLM / E5 sur le même runner (2026-12-18)
+
+À la demande de Rak, les deux encodeurs ont été exécutés dans **un seul job et sur le même runner physique** l’un après l’autre, avec les mêmes 30 phrases synthétiques, le même index Atlas épinglé (500 fiches), 2 threads et des processus distincts pour mesurer le pic RSS de chacun. Run réussi : [50389881493](https://github.com/initDV/Cerveau-de-lectura/actions/runs/50389881493), commit benchmark `03005b44fa09b9d7ef03fabcc5b6ac3a12fed777`; artefact `encoder-comparison`. CPU indiqué par le runner : Intel Xeon 6975P-C.
+
+| Mesure identique | E5-small ONNX int8 | MiniLM TFLite int8 |
+|---|---:|---:|
+| Index Atlas froid (500 fiches) | 3 034,6 ms | 88 375,3 ms |
+| 30 requêtes après index | 170,5 ms (5,68 ms/phrase) | 5 172,0 ms (172,4 ms/phrase) |
+| Bout-en-bout froid | 3 815,2 ms | 93 950,0 ms |
+| RSS maximale du processus | 568,9 MiB | 498,7 MiB |
+
+Sur ce runner, E5 est environ **29,1× plus rapide à indexer**, **30,3× sur les 30 requêtes** et **24,6× en bout-en-bout**, au prix d’environ **70,2 MiB (14,1 %) de RSS supplémentaire**. Ce constat est strictement technique, sur le modèle CPU/runner indiqué; ne pas extrapoler ces facteurs à Android ou au Web. Les variantes et séquences maximales diffèrent conformément aux modèles (E5 préfixes query/passage et limite benchmark 256; MiniLM tokenizer fixe 128), mais phrases, fiches, threads et machine sont identiques. Les suggestions ne sont pas évaluées comme justes; les phrases sont synthétiques et ne forment pas un gold. Ce test ne couvre ni l’explication générative ni la reconstruction du texte.
+
+**Décision à ce jalon :** ne pas intégrer dans Lectura, comme demandé. Pour la tâche de recherche d’Atlas, E5 devient le meilleur candidat technique de prototypage au vu de ce comparatif; MiniLM a un pic mémoire plus bas. La qualité réelle de classement et surtout l’empreinte/mémoire/latence sur un téléphone moyen restent non établies. Conserver la décision finale en suspens jusqu’à un test de qualité contrôlé et un appareil cible.
