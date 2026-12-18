@@ -16,6 +16,14 @@ def test_explicit_negative_reason_yields_non():
     assert result.evidence_codes == ("simple_mention",)
 
 
+def test_explicit_weak_trigger_is_negative_evidence():
+    result = classify_catalogue_status(
+        TriageEvidence(negative_reason=NegativeReason.WEAK_TRIGGER)
+    )
+    assert result.label is CatalogueLabel.NON
+    assert result.rule_id == "non:weak_trigger"
+
+
 def test_topic_plus_confirmed_atlas_gap_yields_backlog():
     result = classify_catalogue_status(
         TriageEvidence(topic_evidence="expository_trigger", coverage=Coverage.CONFIRMED_ABSENT)

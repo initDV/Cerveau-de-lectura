@@ -13,6 +13,7 @@ venv/
 data/annotations.jsonl
 data/annotations/
 data/backlog/
+data/triage-sample*.jsonl
 models/eclair.json
 model-smoke-report.json
 atlas-proposals-report.json

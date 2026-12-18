@@ -20,7 +20,7 @@ class NegativeReason(str, Enum):
 
     SIMPLE_MENTION = "simple_mention"
     OUT_OF_CONTEXT = "out_of_context"
-    USER_BLOCKED = "user_blocked"
+    WEAK_TRIGGER = "weak_trigger"
     NARRATIVE_EXCLUSION = "narrative_exclusion"
     QUOTED_ONLY = "quoted_only"
     NEGATED_TRIGGER = "negated_trigger"
@@ -59,7 +59,7 @@ class TriageResult:
 _NEGATIVE_REASONS = {
     NegativeReason.SIMPLE_MENTION: "Le déclencheur est une simple mention, sans explication pertinente.",
     NegativeReason.OUT_OF_CONTEXT: "Le moteur établit que le passage est hors contexte de placement.",
-    NegativeReason.USER_BLOCKED: "Une décision utilisateur bloque explicitement ce passage.",
+    NegativeReason.WEAK_TRIGGER: "Le déclencheur observé est trop faible pour justifier un placement.",
     NegativeReason.NARRATIVE_EXCLUSION: "Le moteur a exclu ce passage comme narration.",
     NegativeReason.QUOTED_ONLY: "Le déclencheur apparaît uniquement dans une citation.",
     NegativeReason.NEGATED_TRIGGER: "Le déclencheur est nié dans le contexte local.",
