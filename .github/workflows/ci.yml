@@ -9,8 +9,8 @@ on:
         required: false
         default: false
         type: boolean
-      run_e5_benchmark:
-        description: Télécharger E5-small ONNX et mesurer CPU avec le catalogue Atlas épinglé
+      run_encoder_comparison:
+        description: Comparer E5-small et MiniLM sur le même runner CPU et le même index Atlas
         required: false
         default: false
         type: boolean
@@ -95,8 +95,8 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-  e5-benchmark:
-    if: github.event_name == 'workflow_dispatch' && inputs.run_e5_benchmark
+  encoder-comparison:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_encoder_comparison
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -111,28 +111,42 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install inference runtime
-        run: python -m pip install 'numpy<2' 'onnxruntime>=1.18,<2' 'tokenizers>=0.20,<1'
-      - name: Download pinned E5-small ONNX and tokenizer
+        run: python -m pip install 'numpy<2' 'onnxruntime>=1.18,<2' 'tokenizers>=0.20,<1' tflite-runtime
+      - name: Download pinned E5-small and MiniLM assets
         env:
-          MODEL_DIR: ${{ runner.temp }}/e5-small
+          MODEL_DIR: ${{ runner.temp }}/encoder-comparison
           MODEL_REVISION: 6a0d452a575215f80b8f66276dd4ee5d504942c6
           TOKENIZER_REVISION: ffdcc22a9a5c973ef0470385cef91e1ecb461d9f
         run: |
           mkdir -p "$MODEL_DIR"
-          curl --fail --location --retry 3 "https://huggingface.co/intfloat/multilingual-e5-small/resolve/$MODEL_REVISION/onnx/model_qint8_avx512_vnni.onnx" -o "$MODEL_DIR/model.onnx"
-          curl --fail --location --retry 3 "https://huggingface.co/intfloat/multilingual-e5-small/resolve/$TOKENIZER_REVISION/onnx/tokenizer.json" -o "$MODEL_DIR/tokenizer.json"
-          echo "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88  $MODEL_DIR/model.onnx" | sha256sum --check
-          echo "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39  $MODEL_DIR/tokenizer.json" | sha256sum --check
-      - name: Measure cold Atlas index and 30 fixed French queries on CPU
+          curl --fail --location --retry 3 "https://huggingface.co/intfloat/multilingual-e5-small/resolve/$MODEL_REVISION/onnx/model_qint8_avx512_vnni.onnx" -o "$MODEL_DIR/e5.onnx"
+          curl --fail --location --retry 3 "https://huggingface.co/intfloat/multilingual-e5-small/resolve/$TOKENIZER_REVISION/onnx/tokenizer.json" -o "$MODEL_DIR/e5-tokenizer.json"
+          curl --fail --location --retry 3 "https://github.com/blvcknwh1te/NeuroNotes-models/releases/download/ml-embeddings-v1/note_embedding.tflite" -o "$MODEL_DIR/minilm.tflite"
+          curl --fail --location --retry 3 "https://github.com/blvcknwh1te/NeuroNotes-models/releases/download/ml-embeddings-v1/tokenizer.json" -o "$MODEL_DIR/minilm-tokenizer.json"
+          echo "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88  $MODEL_DIR/e5.onnx" | sha256sum --check
+          echo "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39  $MODEL_DIR/e5-tokenizer.json" | sha256sum --check
+          echo "db28f4c89aea1760e2e4b450210a1186fe6b4bdd755b5fffa9f2c14528243a14  $MODEL_DIR/minilm.tflite" | sha256sum --check
+          echo "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8  $MODEL_DIR/minilm-tokenizer.json" | sha256sum --check
+      - name: Measure E5-small on CPU
         env:
-          E5_MODEL_PATH: ${{ runner.temp }}/e5-small/model.onnx
-          E5_TOKENIZER_PATH: ${{ runner.temp }}/e5-small/tokenizer.json
+          ENCODER: e5
+          E5_MODEL_PATH: ${{ runner.temp }}/encoder-comparison/e5.onnx
+          TOKENIZER_PATH: ${{ runner.temp }}/encoder-comparison/e5-tokenizer.json
           ATLAS_DIR: reference/atlas
-        run: python tools/e5_encoder_benchmark.py
+        run: python tools/encoder_atlas_benchmark.py
+      - name: Measure MiniLM on the same CPU and Atlas index
+        env:
+          ENCODER: minilm
+          MINILM_MODEL_PATH: ${{ runner.temp }}/encoder-comparison/minilm.tflite
+          TOKENIZER_PATH: ${{ runner.temp }}/encoder-comparison/minilm-tokenizer.json
+          ATLAS_DIR: reference/atlas
+        run: python tools/encoder_atlas_benchmark.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: e5-encoder-benchmark
-          path: e5-encoder-benchmark.json
+          name: encoder-comparison
+          path: |
+            encoder-e5-benchmark.json
+            encoder-minilm-benchmark.json
           if-no-files-found: ignore
           retention-days: 14
