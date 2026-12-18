@@ -6,7 +6,7 @@ En construction ; aucune donnée ou poids ne doit être ajouté sans validation 
 
 Candidat d’essai : MiniLM multilingue TFLite int8 publié sur GitHub (modèle 173 Mo, tokenizer 8,66 Mo). Il transforme les phrases en vecteurs pour comparer leur sens ; il ne choisit pas seul un OLO. Il peut être évalué comme outil de recherche des fiches candidates, sans en faire une décision automatique.
 
-Les poids ne sont pas conservés dans Git. Leur téléchargement local a été bloqué par la restriction réseau du bac à sable. Le workflow manuel `.github/workflows/model-smoke.yml` télécharge le modèle hors du dépôt, vérifie les empreintes SHA-256, puis teste une exécution CPU sur 91 phrases synthétiques et publie un rapport. Cette mesure sur runner GitHub ne vaut ni évaluation de qualité ni mesure sur téléphone.
+Les poids ne sont pas conservés dans Git. Leur téléchargement local a été bloqué par la restriction réseau du bac à sable. Le workflow CI lancé manuellement avec `run_model_smoke=true` télécharge le modèle hors du dépôt, vérifie les empreintes SHA-256, puis teste une exécution CPU sur 91 phrases synthétiques et publie un rapport. Cette mesure sur runner GitHub ne vaut ni évaluation de qualité ni mesure sur téléphone.
 
 Pour comparer les propositions OLO, il faudra ensuite les confronter à un jeu de vérification humain validé, séparé de l’entraînement. Les 91 phrases actuellement en attente ne peuvent pas servir de réponses de référence.
 
