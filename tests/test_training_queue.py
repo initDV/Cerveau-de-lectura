@@ -26,6 +26,8 @@ def test_train_page_posts_json_and_reports_http_errors():
     assert "if(!r.ok)throw Error" in TRAIN_PAGE
     assert "annotation_counts.user" in TRAIN_PAGE
     assert "annotation_counts.demo" in TRAIN_PAGE
+    assert "id=\"back\"" in TRAIN_PAGE
+    assert "window.location.assign(new URL('/',window.location.href).href)" in TRAIN_PAGE
 
 
 def test_training_button_starts_background_job(tmp_path, monkeypatch):
