@@ -66,6 +66,18 @@ class AnnotationQueue:
         if len(parts) > 5000:
             raise ValueError("Maximum 5 000 textes par import.")
         with self._lock:
+            if scope == "demo":
+                known = {" ".join(item["text"].casefold().split()) for item in self.state["items"]
+                         if item.get("scope") == "demo"}
+                fresh = []
+                for part in parts:
+                    key = " ".join(part.casefold().split())
+                    if key not in known:
+                        fresh.append(part)
+                        known.add(key)
+                parts = fresh
+                if not parts:
+                    return 0
             for part in parts:
                 self.state["items"].append({
                     "id": uuid.uuid4().hex, "text": part, "scope": scope, "source": source,
@@ -200,9 +212,17 @@ class AnnotationQueue:
                     continue
         total = len(records)
         avg = sum(row.get("elapsed_ms", 0) for row in records) / total if total else 0
+        annotation_counts = {}
+        for scope in ("user", "demo"):
+            result_path = self.results_path if scope == "user" else self.root / "demo.jsonl"
+            if result_path.exists():
+                annotation_counts[scope] = sum(1 for line in result_path.read_text(encoding="utf-8").splitlines()
+                                               if line.strip())
+            else:
+                annotation_counts[scope] = 0
         return {"done_today": total, "average_seconds": round(avg / 1000, 1),
                 "goal": 150, "progress_percent": min(100, round(total * 100 / 150)),
-                "queue": self.progress()}
+                "annotation_counts": annotation_counts, "queue": self.progress()}
 
     def gold_status(self) -> dict[str, Any]:
         first = self.root / "gold-pass-1.jsonl"
