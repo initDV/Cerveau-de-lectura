@@ -2,7 +2,7 @@
 
 ## Fichiers locaux et commandes
 
-- `data/annotations.jsonl` : pool de développement uniquement.
+- `data/annotations/annotations.jsonl` : nouveau pool exporté par l’annotateur rapide (format clics en cours de raccordement); `data/annotations.jsonl` reste l’ancien format.
 - `data/gold/or.jsonl` : jeu d’or isolé, 200 exemples visés, jamais réglage/entraînement.
 - `data/reannotations.jsonl` : mesures intra-annotateur, exclues par défaut.
 - `make data` produit `data/splits/train.jsonl`, `validation.jsonl` et `report.json` avec graine `20261217`. Données et partitions privées sont ignorées par Git.

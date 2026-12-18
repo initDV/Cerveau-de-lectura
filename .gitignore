@@ -11,6 +11,7 @@ venv/
 *.safetensors
 *.bin
 data/annotations.jsonl
+data/annotations/
 data/reannotations.jsonl
 data/splits/
 data/gold/*.jsonl

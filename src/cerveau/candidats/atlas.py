@@ -5,8 +5,10 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import re
 import sys
 import zipfile
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -70,13 +72,19 @@ def _metadata_items(source: Path) -> list[dict[str, Any]]:
     return [unique[key] for key in sorted(unique)]
 
 
+@lru_cache(maxsize=4)
+def _load_atlas_cached(source: str) -> tuple[dict[str, Any], ...]:
+    return tuple(_metadata_items(Path(source)))
+
+
 def load_atlas_cards(source: str | Path) -> list[dict[str, Any]]:
-    cards = _metadata_items(Path(source).expanduser())
+    cards = list(_load_atlas_cached(str(Path(source).expanduser().resolve())))
     if not cards:
         raise ValueError(f"Aucune fiche avec déclencheurs reconnue dans {source}")
     return cards
 
 
+@lru_cache(maxsize=4)
 def _load_reference(root: Path):
     commit = (
         __import__("subprocess")
@@ -147,3 +155,96 @@ def configured_paths() -> tuple[Path, Path]:
     lectura = Path(os.environ.get("LECTURA_REFERENCE_DIR", "reference/lectura-planificateur"))
     atlas = Path(os.environ.get("LECTURA_ATLAS_DIR", "reference/atlas"))
     return lectura, atlas
+
+
+def analyze(
+    text: str, atlas_dir: str | Path, lectura_root: str | Path
+) -> dict[str, list[dict[str, Any]]]:
+    """Retourne les placements de ref.py et les autres accroches Atlas présentes dans le texte."""
+    cards = load_atlas_cards(atlas_dir)
+    ref = _load_reference(Path(lectura_root).expanduser())
+    entries = []
+    card_by_id = {}
+    for card in cards:
+        terms: list[str] = []
+        phrases: list[set[str]] = []
+        for trigger in card["triggers"]:
+            normalized = [word for word in ref.norm(trigger) if word not in ref.STOPWORDS]
+            for word in normalized:
+                if word not in terms:
+                    terms.append(word)
+            phrase = set(normalized)
+            if phrase and phrase not in phrases:
+                phrases.append(phrase)
+        if terms:
+            entries.append({"id": card["id"], "terms": set(terms), "phrases": phrases})
+            card_by_id[card["id"]] = card
+    lexicon = ref.load_emotion_words()
+    placements, _ = ref.preplan(text, entries, lexicon)
+    selected = []
+    selected_ids = set()
+    for placement in placements:
+        card = card_by_id[placement["id"]]
+        selected_ids.add(card["id"])
+        selected.append({"card_id": card["id"], "title": card["title"], "triggers": card["triggers"],
+                         "start": placement["de"], "end": placement["a"], "score": placement["score"],
+                         "engine_placed": True})
+
+    words: list[tuple[str, int, int]] = []
+    for match in re.finditer(r"[\w]+", text, flags=re.UNICODE):
+        for token in ref.norm(match.group()):
+            words.append((token, match.start(), match.end()))
+    heard = {word for word, _, _ in words}
+    doc_frequency: dict[str, int] = {}
+    for entry in entries:
+        for term in entry["terms"]:
+            doc_frequency[term] = doc_frequency.get(term, 0) + 1
+    alternatives = []
+    for entry in entries:
+        if entry["id"] in selected_ids:
+            continue
+        shared = [term for term in entry["terms"] & heard if term not in ref.BANAL]
+        if not shared:
+            continue
+        score = sum(__import__("math").log((len(entries) + 1) / doc_frequency[term]) for term in shared)
+        first = next(((start, end) for word, start, end in words if word in shared), None)
+        if first is None:
+            continue
+        card = card_by_id[entry["id"]]
+        alternatives.append({"card_id": card["id"], "title": card["title"], "triggers": card["triggers"],
+                             "start": first[0], "end": first[1], "score": round(score, 4),
+                             "engine_placed": False})
+    alternatives.sort(key=lambda row: (-row["score"], row["card_id"]))
+    return {"placements": selected, "alternatives": alternatives[:30], "atlas_count": len(cards)}
+
+
+def search_candidates(
+    text: str, position: int, atlas_dir: str | Path, lectura_root: str | Path, limit: int = 5
+) -> list[dict[str, Any]]:
+    """Classe cinq fiches candidates par accroches pertinentes autour du mot cliqué."""
+    cards = load_atlas_cards(atlas_dir)
+    ref = _load_reference(Path(lectura_root).expanduser())
+    lower = max(text.rfind(mark, 0, max(0, position)) for mark in (".", "!", "?", "\n")) + 1
+    stops = [text.find(mark, position) for mark in (".", "!", "?", "\n") if text.find(mark, position) >= 0]
+    upper = min(stops) if stops else len(text)
+    snippet = text[lower:upper]
+    query = set(ref.norm(snippet)) - ref.STOPWORDS - ref.BANAL
+    clicked = set(ref.norm(text[position:position + 80].split()[0])) if position < len(text) else set()
+    ranked = []
+    for card in cards:
+        title_tokens = set(ref.norm(card["title"]))
+        trigger_tokens = set()
+        for trigger in card["triggers"]:
+            trigger_tokens.update(ref.norm(trigger))
+        useful = trigger_tokens - ref.STOPWORDS - ref.BANAL
+        overlap = useful & query
+        if not overlap and not (title_tokens & query):
+            continue
+        score = len(overlap) * 2 + len(title_tokens & query) * 1.5 + len(useful & clicked) * 2.5
+        if score <= 0:
+            continue
+        ranked.append((score, card))
+    ranked.sort(key=lambda item: (-item[0], item[1]["id"]))
+    return [{"card_id": card["id"], "title": card["title"], "triggers": card["triggers"],
+             "score": score, "start": position, "end": position + 1, "engine_placed": False}
+            for score, card in ranked[:limit]]

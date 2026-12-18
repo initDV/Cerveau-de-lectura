@@ -9,3 +9,11 @@
 - **2026-12-17 — Atlas de test figé pour la CI au commit `f7a15fcd74fb4f472ed63bc72be768d9d086791c`.** C’est le HEAD observé sur `initDV/atlas`; le workflow et le test d’intégration utilisent ce SHA afin de rendre les suggestions répétables. La source de production devra suivre la version du pack réellement installée, non cet échantillon source sans contrôle.
 - **2026-12-17 — Cohérence intra-annotateur après 3 jours, tirage de 20.** Une règle locale choisie par défaut pour « quelques jours » ; pas une contrainte scientifique validée. Le résultat compare exactement action+fiche et reste descriptif, jamais une métrique de justesse.
 - **2026-12-17 — Jeu d’or reste ignoré par Git.** Le chemin dédié est `data/gold/or.jsonl`; aucun texte Rak ne sera versionné automatiquement. Son absence entraîne un compte de zéro, sans mélange dans le train.
+
+## Annotateur rapide — décisions de conception (2026-12-17)
+
+- La nouvelle interface est une page unique sombre; les clics et l’état de file sont sauvegardés localement sous `data/annotations/` dans `queue-state.json` et `events.jsonl`. Les annotations user sont ajoutées à `annotations.jsonl` uniquement avec « Tout est bon » ou « Valider ma correction »; passer/difficile ne les exportent pas comme annotations.
+- Les états de candidat exportés sont `placed`, `refused`, `added` et `not_selected`; ce dernier est une observation moteur non retenue et ne doit pas devenir une étiquette positive dans le pipeline. Les refus peuvent garder une des six raisons optionnelles.
+- Le gold est isolé dans `gold-pass-1.jsonl`/`gold-pass-2.jsonl`, et les exports réguliers n’incluent pas les textes gold. La seconde passe exige 200 résultats achevés et trois jours d’attente.
+- Les exemples embarqués sont explicitement synthétiques et leur scope `demo` les exclut de l’export d’entraînement.
+- Limites encore à lever avant d’affirmer la conformité complète : restauration des routes de ré-audit existantes; import JSONL actuellement réduit aux textes; vérifier l’export gold de la première passe et les règles pipeline; achever captures/guide et tester avec Atlas/Lectura épinglés. Pas de données personnelles ajoutées par ces changements.
