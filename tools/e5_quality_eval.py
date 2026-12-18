@@ -157,13 +157,19 @@ def main() -> None:
     }
     output = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     Path("e5-quality-aggregate.json").write_text(output)
+    score_lines = []
+    for label, values in [("OUI", positive_top_scores), *negative_top_scores.items()]:
+        stats = quantiles(values)
+        score_lines.append(f"{label}: médiane {stats['median']}, P90 {stats['p90']}")
+    score_summary = "; ".join(score_lines)
     summary = (
         "## E5-small — évaluation exploratoire du lot utilisateur (sans entraînement)\n\n"
         f"OUI, recherche de fiche connue : Hit@1 {hits1}/{len(positive_ranks)}, "
         f"Hit@3 {hits3}/{len(positive_ranks)}, Hit@5 {hits5}/{len(positive_ranks)}, MRR {mrr:.4f}.\n\n"
+        f"Meilleur score de similarité par classe (médiane/P90) : {score_summary}.\n\n"
         f"Atlas {len(cards)} fiches · chargement/index {report['load_and_atlas_index_ms']} ms · "
         f"lot inféré {report['lot_inference_ms']} ms · RSS {report['rss_max_mib']} MiB.\n\n"
-        "NON et BACKLOG_CATALOGUE : seuls les percentiles de similarité sont rapportés; aucune règle d’abstention ni précision tri-classe n’est évaluée. Aucun texte ni détail par phrase n’est inclus.\n"
+        "NON et BACKLOG_CATALOGUE : les scores sont seulement descriptifs; aucune règle d’abstention ni précision tri-classe n’est évaluée. Aucun texte ni détail par phrase n’est inclus.\n"
     )
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
@@ -173,7 +179,10 @@ def main() -> None:
     print(
         "::notice title=E5 quality exploratory::"
         f"OUI known card hit@1 {hits1}/{len(positive_ranks)}, hit@3 {hits3}/{len(positive_ranks)}, "
-        f"hit@5 {hits5}/{len(positive_ranks)}, MRR {mrr:.4f}; no tri-class quality claim."
+        f"hit@5 {hits5}/{len(positive_ranks)}, MRR {mrr:.4f}; "
+        f"top-score medians OUI/NON/BACKLOG: {quantiles(positive_top_scores)['median']}/"
+        f"{quantiles(negative_top_scores['NON'])['median']}/"
+        f"{quantiles(negative_top_scores['BACKLOG_CATALOGUE'])['median']}; no tri-class quality claim."
     )
 
 
