@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import secrets
+from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import ClassVar
@@ -21,7 +23,7 @@ PAGE = r'''<!doctype html>
 <header class="top"><div><h1>Cerveau · Annotation rapide</h1><div class="shortcuts">Entrée Tout est bon · Espace Valider · P Passer · D Difficile · Z Annuler</div></div><div class="stats"><span class="stat">Aujourd’hui<br><b id="doneToday">0</b> / 150</span><span class="stat">Moyenne<br><b id="avgTime">—</b></span><span class="goal" aria-label="Objectif quotidien"><i id="goalBar"></i></span><button id="pause" class="gray" type="button">Pause</button></div></header>
 <div id="status" role="status"></div>
 <main id="welcome" class="card"><h2>Ajouter des textes</h2><p class="muted">Collez plusieurs passages séparés par une ligne vide, ou choisissez un fichier .txt. La file se découpe automatiquement.</p><textarea id="bulkText" class="queue-input" placeholder="Collez ici vos textes, séparés par une ligne vide…"></textarea><div class="row" style="margin-top:.8rem"><button id="addTexts" class="big blue">Ajouter des textes</button><label class="queue-file">Ou choisir un fichier .txt <input id="txtFile" type="file" accept=".txt"></label><button id="loadExamples" class="big gray">Essayer 10 exemples</button></div><p id="queueSummary" class="muted"></p>
-<details><summary>Outils</summary><p class="muted">Import JSONL et jeu d’or isolé. Les données exportées sont locales dans <code>data/annotations/</code>.</p><div class="row"><label class="queue-file">Importer JSONL <input id="jsonlFile" type="file" accept=".jsonl,.json"></label></div><hr><h3>Jeu d’or (isolé, jamais entraîné)</h3><p class="muted">Importer exactement 200 textes. La seconde passe est verrouillée jusqu’à trois jours après la première.</p><div class="row"><label class="queue-file">Fichier TXT de 200 passages <input id="goldFile" type="file" accept=".txt"></label><button id="goldImport" class="gray">Importer le jeu d’or</button><button id="goldRepeat" class="gray">Lancer la seconde passe</button><button id="goldCompare" class="gray">Comparer les deux passes</button></div><p id="goldInfo" class="muted"></p></details></main>
+<details><summary>Outils</summary><p class="muted">Import JSONL et jeu d’or isolé. Les données exportées sont locales dans <code>data/annotations/</code>.</p><div class="row"><label class="queue-file">Importer JSONL <input id="jsonlFile" type="file" accept=".jsonl,.json"></label></div><hr><h3>Jeu d’or (isolé, jamais entraîné)</h3><p class="muted">Importer exactement 200 textes. La seconde passe est verrouillée jusqu’à trois jours après la première.</p><div class="row"><label class="queue-file">Fichier TXT de 200 passages <input id="goldFile" type="file" accept=".txt"></label><button id="goldImport" class="gray">Importer le jeu d’or</button><button id="goldRepeat" class="gray">Lancer la seconde passe</button><button id="goldCompare" class="gray">Comparer les deux passes</button></div><p id="goldInfo" class="muted"></p><hr><h3>Ré-audit aveugle</h3><p class="muted">Revoir 20 textes annotés depuis au moins trois jours. La décision initiale reste cachée.</p><button id="reauditStart" class="gray">Démarrer un ré-audit</button><div id="reauditPanel" class="hidden"><p id="reauditProgress"></p><blockquote id="reauditText"></blockquote><label>Décision <select id="reauditDecision"><option value="accept">Placer</option><option value="reject">Ne pas placer</option></select></label><label>Fiche ID <input id="reauditCard" placeholder="Identifiant de fiche"></label><label>Raison <select id="reauditReason"><option value="placed">Placé</option><option value="simple_mention">Simple mention</option><option value="recently_shown">Déjà montré</option><option value="too_close">Trop proche</option><option value="out_of_context">Hors contexte</option><option value="weak_trigger">Accroche trop faible</option><option value="ambiguity">Ambigu</option></select></label><button id="reauditNext" class="blue">Enregistrer et suivant</button><p id="reauditResult"></p></div></details></main>
 <main id="annotation" class="hidden"><section class="card"><div class="row" style="justify-content:space-between"><div><b id="queueProgress">File</b><span class="muted"> · </span><span class="time" id="timer">00:00</span></div><div class="row"><button id="reviewToggle" class="gray">À revoir</button><button id="pauseInline" class="gray">Pause</button></div></div><div id="reviewPanel" class="review-list hidden"></div><hr><div id="passage" class="text-body" aria-label="Texte à annoter"></div><p class="muted">Les pastilles vertes viennent du moteur. Pointillé = candidat écarté. Cliquez sur un mot pour chercher une fiche.</p><div id="pills" class="pills"></div></section><section class="actions"><button id="allGood" class="big green">Tout est bon<br><span class="shortcuts">Entrée</span></button><button id="correct" class="big blue">Valider ma correction<br><span class="shortcuts">Espace</span></button><button id="skip" class="big gray">Passer<br><span class="shortcuts">P</span></button><button id="difficult" class="big red">Texte difficile<br><span class="shortcuts">D</span></button></section><div class="row" style="justify-content:flex-end"><button id="undo" class="gray">Annuler le dernier clic · Z</button><span id="autosave" class="muted">Chaque clic est sauvegardé.</span></div></main>
 <div id="candidateModal" class="modal"><div class="modalbox"><div class="row" style="justify-content:space-between"><h2>Ajouter un hologramme</h2><button id="closeModal" class="gray">Fermer</button></div><p id="clickedWord" class="muted"></p><input id="search" type="search" placeholder="Rechercher un sujet ou une fiche…"><div id="searchResults"></div></div></div>
 <script>
@@ -54,6 +56,7 @@ $('jsonlFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;t
 $('goldFile').onchange=e=>{const f=e.target.files[0];if(f)window.goldText=f.text()};$('goldImport').onclick=async()=>{try{if(!window.goldText)throw Error('Choisissez d’abord le fichier TXT.');const text=await window.goldText;const result=await api('/api/gold/import',{text});$('goldInfo').textContent=`${result.added} textes importés dans le jeu d’or séparé.`;await updateStats()}catch(e){$('goldInfo').textContent=e.message}};$('goldRepeat').onclick=async()=>{try{const result=await api('/api/gold/repeat',{});$('goldInfo').textContent=`Seconde passe : ${result.added} textes en file.`;await loadCurrent()}catch(e){$('goldInfo').textContent=e.message}};$('goldCompare').onclick=async()=>{try{const result=await api('/api/gold/consistency',{});$('goldInfo').textContent=`Cohérence gold : ${result.disagreement_rate_percent}% de textes en désaccord (${result.disagreements}/200).`}catch(e){$('goldInfo').textContent=e.message}};
 $('reviewToggle').onclick=async()=>{const panel=$('reviewPanel');panel.classList.toggle('hidden');if(panel.classList.contains('hidden'))return;try{const r=await api('/api/review');panel.innerHTML='<b>À revoir</b>'+r.items.map(i=>`<button data-id="${i.id}">${esc(i.text.slice(0,180))}</button>`).join('')||'<p>Aucun texte difficile.</p>';panel.querySelectorAll('button').forEach(b=>b.onclick=async()=>{await api('/api/requeue',{text_id:b.dataset.id});panel.classList.add('hidden');await loadCurrent()})}catch(e){panel.textContent=e.message}};
 document.addEventListener('keydown',event=>{if($('candidateModal').classList.contains('show')){if(event.key==='Escape')$('candidateModal').classList.remove('show');if(event.key==='Enter'){const first=$('searchResults').querySelector('.result');if(first)first.click()}return}if(document.activeElement.matches('textarea,input,button'))return;const key=event.key.toLowerCase();if(key==='enter'){event.preventDefault();finish('all_good')}else if(key===' '){event.preventDefault();finish('corrected')}else if(key==='p')finish('skip');else if(key==='d')finish('difficult');else if(key==='z')$('undo').click()});
+let reaudit=null,reauditIndex=0,reauditAnswers=[];function showReauditTask(){if(!reaudit)return;$('reauditPanel').classList.remove('hidden');const task=reaudit.tasks[reauditIndex];$('reauditProgress').textContent=`Texte ${reauditIndex+1} / ${reaudit.tasks.length}`;$('reauditText').textContent=task.text;$('reauditDecision').value='accept';$('reauditCard').value='';$('reauditReason').value='placed'}$('reauditStart').onclick=async()=>{try{reaudit=await api('/reaudit/start',{});reauditIndex=0;reauditAnswers=[];showReauditTask()}catch(e){$('reauditResult').textContent=e.message}};$('reauditNext').onclick=async()=>{const task=reaudit.tasks[reauditIndex];reauditAnswers.push({task_id:task.task_id,decision:{action:$('reauditDecision').value,card_id:$('reauditCard').value.trim()},reason_code:$('reauditReason').value});reauditIndex++;if(reauditIndex<reaudit.tasks.length){showReauditTask();return}try{const r=await api('/reaudit/finish',{session_id:reaudit.session_id,answers:reauditAnswers});$('reauditPanel').classList.add('hidden');$('reauditResult').textContent=`Ré-audit terminé : ${r.disagreements}/20 désaccords; ${r.file}.`;reaudit=null}catch(e){$('reauditResult').textContent=e.message}};
 updateStats();loadCurrent();
 </script></body></html>'''
 
@@ -63,6 +66,75 @@ class Handler(BaseHTTPRequestHandler):
     atlas_root: ClassVar[Path]
     lectura_root: ClassVar[Path]
     _engine_cache: ClassVar[dict[str, list[dict[str, object]]]] = {}
+    output: ClassVar[Path] = Path("data/annotations/annotations.jsonl")
+    reaudit_min_age_days: ClassVar[int] = 3
+    reaudit_sessions: ClassVar[dict[str, list[dict[str, object]]]] = {}
+
+    def eligible_for_reaudit(self) -> list[dict[str, object]]:
+        if not self.output.exists():
+            return []
+        cutoff = datetime.now(timezone.utc) - timedelta(days=self.reaudit_min_age_days)
+        eligible = []
+        for line in self.output.read_text(encoding="utf-8").splitlines():
+            try:
+                row = json.loads(line)
+                stamped = datetime.fromisoformat(row.get("created_at", "").replace("Z", "+00:00"))
+            except (json.JSONDecodeError, ValueError, TypeError):
+                continue
+            if stamped <= cutoff and row.get("source", {}).get("kind") != "reannotation":
+                eligible.append(row)
+        return eligible
+
+    def _reaudit_start(self) -> dict[str, object]:
+        eligible = self.eligible_for_reaudit()
+        if len(eligible) < 20:
+            raise ValueError(f"{len(eligible)} annotation(s) ont au moins {self.reaudit_min_age_days} jours ; il en faut 20.")
+        chosen = __import__("random").SystemRandom().sample(eligible, 20)
+        session_id = secrets.token_urlsafe(24)
+        originals, tasks = [], []
+        for index, row in enumerate(chosen):
+            task_id = f"{session_id[:8]}-{index:02d}"
+            originals.append({"task_id": task_id, "text": row["text"], "decision": row.get("decision", {}),
+                              "reason_code": row.get("reason_code", "")})
+            tasks.append({"task_id": task_id, "text": row["text"], "context_mode": row.get("context_mode", "auto"),
+                          "candidates": row.get("candidates", row.get("placements", []))})
+        self.reaudit_sessions[session_id] = originals
+        return {"session_id": session_id, "tasks": tasks}
+
+    def _reaudit_finish(self, body: dict[str, object]) -> dict[str, object]:
+        session_id = body.get("session_id")
+        originals = self.reaudit_sessions.pop(session_id, None)
+        answers = body.get("answers")
+        if originals is None or not isinstance(answers, list) or len(answers) != 20:
+            raise ValueError("Session invalide : 20 réponses aveugles sont requises.")
+        by_id = {answer.get("task_id"): answer for answer in answers if isinstance(answer, dict)}
+        if set(by_id) != {row["task_id"] for row in originals}:
+            raise ValueError("Les réponses ne correspondent pas aux 20 textes tirés.")
+        totals = {"decision": 0, "card": 0, "reason": 0, "all": 0}
+        out = self.output.with_name("reannotations.jsonl")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open("a", encoding="utf-8") as stream:
+            for old in originals:
+                answer = by_id[old["task_id"]]
+                first = old["decision"] if isinstance(old["decision"], dict) else {}
+                second = answer.get("decision", {})
+                action_diff = first.get("action") != second.get("action")
+                card_diff = first.get("card_id", "") != second.get("card_id", "")
+                reason_diff = old.get("reason_code", "") != answer.get("reason_code", "")
+                totals["decision"] += action_diff
+                totals["card"] += card_diff
+                totals["reason"] += reason_diff
+                totals["all"] += action_diff or card_diff or reason_diff
+                row = {"schema_version": "1.0", "task_id": old["task_id"], "text": old["text"],
+                       "original_decision": first, "repeat_decision": second,
+                       "original_reason_code": old.get("reason_code", ""),
+                       "repeat_reason_code": answer.get("reason_code", ""),
+                       "disagreement": bool(action_diff or card_diff or reason_diff), "source": "reaudit"}
+                stream.write(json.dumps(row, ensure_ascii=False) + "\\n")
+        return {"disagreements": totals["all"], "disagreement_rate": round(totals["all"] * 5, 1),
+                "decision_disagreement_rate": round(totals["decision"] * 5, 1),
+                "card_disagreement_rate": round(totals["card"] * 5, 1),
+                "reason_disagreement_rate": round(totals["reason"] * 5, 1), "file": out.name}
 
     def _json(self, status: int, obj: object) -> None:
         payload = json.dumps(obj, ensure_ascii=False).encode()
@@ -116,7 +188,13 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("Taille de requête invalide (maximum 2 Mo).")
             body = json.loads(self.rfile.read(length))
             route = urlparse(self.path).path
-            if route == "/api/import":
+            if route == "/reaudit/start":
+                result = self._reaudit_start()
+            elif route == "/reaudit/finish":
+                if not isinstance(body, dict):
+                    raise ValueError("Corps de requête invalide.")
+                result = self._reaudit_finish(body)
+            elif route == "/api/import":
                 n = self.queue.add_texts(body.get("text", ""), body.get("scope", "user"), body.get("source", "paste"))
                 result = {"added": n}
             elif route == "/api/click":
@@ -183,6 +261,8 @@ def main() -> None:
             "INFO-019 est cité dans un commentaire JavaScript, sans expliquer l’algorithme."
         )
         Handler.queue.add_texts(demo, scope="demo", source="synthetic-demo")
+    Handler.output = Handler.queue.results_path
+    Handler.reaudit_sessions = {}
     Handler.atlas_root = args.atlas_dir
     Handler.lectura_root = args.lectura_root
     server = ThreadingHTTPServer((args.host, args.port), Handler)
