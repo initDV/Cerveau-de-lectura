@@ -154,8 +154,28 @@ def main() -> None:
         "interpretation": "Technique uniquement. Les suggestions et similarités ne sont ni vérité terrain ni qualité validée.",
         "suggestions": ranked,
     }
-    Path("e5-encoder-benchmark.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    rendered = json.dumps(report, ensure_ascii=False, indent=2)
+    Path("e5-encoder-benchmark.json").write_text(rendered + "\n")
+    summary = (
+        "## E5-small encoder — mesure CPU runner GitHub\n\n"
+        f"- Index Atlas froid : {report['atlas_index_cold_ms']} ms ({report['atlas_cards']} fiches)\n"
+        f"- 30 requêtes après index : {report['30_queries_after_index_ms']} ms "
+        f"({report['query_ms_each_after_index']} ms/phrase)\n"
+        f"- Chargement modèle/tokenizer : {report['load_model_tokenizer_ms']} ms\n"
+        f"- Bout-en-bout froid : {report['end_to_end_cold_ms']} ms; RSS max {report['rss_max_mib']} MiB\n\n"
+        "Mesure technique sur runner Linux CI; pas une mesure téléphone ni une mesure de justesse.\n"
+    )
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with Path(summary_path).open("a", encoding="utf-8") as stream:
+            stream.write(summary)
+    print(rendered)
+    print(
+        "::notice title=E5-small benchmark::"
+        f"Atlas cold {report['atlas_index_cold_ms']} ms; 30 queries {report['30_queries_after_index_ms']} ms "
+        f"({report['query_ms_each_after_index']} ms/query); end-to-end {report['end_to_end_cold_ms']} ms; "
+        f"RSS {report['rss_max_mib']} MiB"
+    )
 
 
 if __name__ == "__main__":
