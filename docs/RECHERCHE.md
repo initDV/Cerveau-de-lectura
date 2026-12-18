@@ -186,3 +186,13 @@ Le résultat bascule fortement avec le seuil : à 0,80 presque tout passe; à 0,
 3. `BACKLOG_CATALOGUE` exige un signal de domaine pertinent **et** une vérification de couverture Atlas montrant l’absence de fiche appropriée; si l’absence n’est pas démontrée, rester « à vérifier ».
 
 Les cas OUI manqués montrent qu’un bon top-3 ne garantit pas le top-1; les distributions NON/BACKLOG restent confondues. Un classifieur à trois classes entraîné sur ces 100 exemples, avec seulement 9 OUI, serait surajusté et n’est pas entraîné. Avant toute automatisation, il faut des exemples validés supplémentaires, une partition indépendante par source, des raisons moteur fiables et une évaluation distincte; le gold reste intouché.
+
+## R14 — Prototype de distinction NON / BACKLOG_CATALOGUE (2026-12-18)
+
+Un contrat de triage explicable est prototypé dans `src/cerveau/catalogue_triage.py`. Il ne dépend pas des scores ou du rang E5 et ne fait aucune décision OUI : E5 reste un fournisseur de propositions top-3, non intégré.
+
+- **NON** : requiert un motif négatif explicite provenant d'un signal vérifiable du moteur (par exemple simple mention, citation seule, narration ou blocage utilisateur). Une similarité faible ou l'absence de candidat ne suffit pas.
+- **BACKLOG_CATALOGUE** : requiert simultanément un code de signal thématique pertinent et une preuve indépendante, déterministe et traçable que la couverture Atlas est absente. L'encodeur E5 ne peut pas fournir cette preuve.
+- **À vérifier** : sortie par défaut lorsque les preuves manquent, sont inconnues ou se contredisent. Une fiche Atlas présente ne devient pas automatiquement OUI : sa pertinence de placement reste une décision distincte.
+
+Les tests unitaires couvrent ces conditions, y compris le refus de conclure BACKLOG sans signal thématique, les contradictions de couverture et l'abstention sur couverture inconnue. C'est uniquement une validation logicielle du contrat, pas une validation de la fiabilité des signaux amont, de la qualité des décisions, ni une intégration à Lectura. Les codes et règles négatives sont des candidats à confronter aux vrais motifs du moteur épinglé; certains sont des exclusions de placement pouvant dépendre du contexte et ne doivent pas devenir vérité terrain sans revue. Aucun texte utilisateur, poids de modèle, gold ou donnée source n'est modifié.
