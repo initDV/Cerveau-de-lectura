@@ -139,16 +139,21 @@ def evaluate(args: argparse.Namespace) -> int:
         predicted = result.label.value
         predicted_counts[predicted] += 1
         confusion[(label, predicted)] += 1
-    labels = ["OUI", "NON", "BACKLOG_CATALOGUE", CatalogueLabel.A_VERIFIER.value]
+    prediction_labels = ["NON", "BACKLOG_CATALOGUE", CatalogueLabel.A_VERIFIER.value]
+    in_scope_references = ("NON", "BACKLOG_CATALOGUE")
+    out_of_scope = Counter(row["reference_label"] for row in rows if row["reference_label"] == "OUI")
     report = {
-        "n": len(rows),
-        "predicted_counts": dict(predicted_counts),
-        "confusion_reference_by_prediction": {
-            reference: {prediction: confusion[(reference, prediction)] for prediction in labels}
-            for reference in ("OUI", "NON", "BACKLOG_CATALOGUE")
+        "evaluation_type": "rule_consistency_check_on_curated_sample",
+        "n_total": len(rows),
+        "triage_scope_reference_labels": list(in_scope_references),
+        "n_in_scope": sum(row["reference_label"] in in_scope_references for row in rows),
+        "excluded_out_of_scope_reference_counts": dict(out_of_scope),
+        "predicted_counts_all_rows": dict(predicted_counts),
+        "confusion_reference_by_prediction_in_scope": {
+            reference: {prediction: confusion[(reference, prediction)] for prediction in prediction_labels}
+            for reference in in_scope_references
         },
-        "correct_exact_label_count": sum(confusion[(label, label)] for label in LABELS),
-        "caveat": "Descriptif sur le petit échantillon annoté; ne constitue pas une validation produit ni une calibration. Aucune phrase n'est incluse.",
+        "caveat": "Contrôle de cohérence sur des cas dont les preuves ont été enrichies pour cette règle; ce n'est pas une évaluation indépendante de qualité. OUI est hors du périmètre et exclu de la matrice NON/BACKLOG. Aucun résultat n'est une validation produit ni une calibration. Aucune phrase n'est incluse.",
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0

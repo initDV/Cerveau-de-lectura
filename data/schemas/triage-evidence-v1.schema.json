@@ -42,7 +42,20 @@
           "type": "array",
           "uniqueItems": true,
           "items": {"type": "string", "minLength": 1},
-          "description": "IDs Atlas existants réellement trouvés; liste vide obligatoire pour confirmed_absent."
+          "description": "IDs Atlas appropriés réellement trouvés; liste vide obligatoire pour confirmed_absent."
+        },
+        "reviewed_near_matches": {
+          "type": "array",
+          "description": "Fiches proches vérifiées mais jugées non équivalentes; leur présence rend l'audit d'absence traçable.",
+          "items": {
+            "type": "object",
+            "required": ["card_id", "nonmatch_reason_code"],
+            "properties": {
+              "card_id": {"type": "string", "minLength": 1},
+              "nonmatch_reason_code": {"enum": ["different_historical_scope", "different_core_concept", "only_surface_overlap"]}
+            },
+            "additionalProperties": false
+          }
         },
         "reviewer_code": {"type": ["string", "null"]}
       },

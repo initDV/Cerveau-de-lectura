@@ -43,6 +43,13 @@ def test_confirmed_gap_without_topic_abstains():
     assert result.label is CatalogueLabel.A_VERIFIER
 
 
+def test_explicit_none_topic_code_does_not_prove_backlog():
+    result = classify_catalogue_status(
+        TriageEvidence(topic_evidence="none", coverage=Coverage.CONFIRMED_ABSENT)
+    )
+    assert result.label is CatalogueLabel.A_VERIFIER
+
+
 def test_confirmed_atlas_match_abstains_for_placement_decision():
     result = classify_catalogue_status(
         TriageEvidence(

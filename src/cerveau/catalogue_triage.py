@@ -82,7 +82,8 @@ def classify_catalogue_status(evidence: TriageEvidence) -> TriageResult:
             evidence_codes=(evidence.negative_reason.value,),
         )
 
-    has_topic = bool(evidence.topic_evidence and evidence.topic_evidence.strip())
+    topic_code = (evidence.topic_evidence or "").strip()
+    has_topic = bool(topic_code and topic_code != "none")
     if has_topic and evidence.coverage is Coverage.CONFIRMED_ABSENT and not evidence.matching_atlas_ids:
         return TriageResult(
             label=CatalogueLabel.BACKLOG_CATALOGUE,
