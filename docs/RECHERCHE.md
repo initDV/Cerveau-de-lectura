@@ -151,3 +151,38 @@ Run réussi : [50391976827](https://github.com/initDV/Cerveau-de-lectura/actions
 Un autre run exploratoire avec le même code de calcul et le même lot a donné Hit@1 **4/9**, Hit@3 **6/9**, MRR **0,5868** (run [50391680148](https://github.com/initDV/Cerveau-de-lectura/actions/runs/50391680148)); le run suivant sur EPYC a retrouvé 5/9. Le premier run n’enregistrait pas le nom du CPU; les variations entre runs CI empêchent d’interpréter ces petits écarts comme une tendance. N=9 positif est trop petit pour conclure à une qualité stable ou générale.
 
 **Jalon :** garder E5 comme candidat principal de vitesse, mais ne pas l’intégrer. La qualité de récupération sur ce lot reste insuffisante pour une validation produit; il faut examiner les 9 cas OUI avec Rak, recueillir davantage d’annotations admissibles et faire un test téléphone. NON/BACKLOG demandent un juge explicable séparé et une calibration sur un split développement, jamais sur le gold.
+
+## R13 — OUI manqués et gate d’abstention (2026-12-18)
+
+Run exploratoire de diagnostic : [50392834110](https://github.com/initDV/Cerveau-de-lectura/actions/runs/50392834110). Les OUI manqués sont référencés par rang dans le sous-lot OUI (OUI#1–9, pas les numéros source). Aucun texte source n’est reproduit; analyse fondée sur la cible humaine, le rang et les cartes Atlas récupérées.
+
+| Cas OUI | Carte attendue | Rang E5 | Top-1 / voisinage observé | Lecture du défaut |
+|---:|---|---:|---|---|
+| 3 | `san-037-prevention-niveaux` | 2 | `san-034-vaccination-memoire-immunitaire`, puis `san-020-immunite-innee-adaptative` | Famille prévention/immunité très proche; la carte attendue est bien en top-2, mais la formulation Atlas plus saillante gagne le top-1. |
+| 4 | `cyb-046-hameconnage-et-ingenierie-sociale` | 21 | `info-083-hachage-mot-de-passe`, `info-058-systeme-fichiers`, `info-090-chaine-mise-a-jour` | Voisinage sécurité/informatique trop large; l’indice de manipulation sociale n’amène pas la carte d’hameçonnage assez haut. Cas de récupération réellement manqué, pas seulement un échange top-1/top-2. |
+| 5 | `san-023-metabolisme-energetique` | 2 | `san-028-activite-physique-systemes`, puis `san-029-stress-reponse-physiologique` | Concepts physiologiques liés à l’énergie; top-2 utile, mais confusion énergie métabolique / activité physique. |
+| 7 | `cyb-012-authentification-multifacteur` | 5 | `cyb-019-gestion-centralisee-des-secrets`, puis fiches d’automate et d’authentification | Famille identité/secrets voisine mais trop générale; l’encodeur n’isole pas le mécanisme multifacteur. |
+| 9 | `net-021-table-de-routage` | 30 | `net-018-passerelle-par-defaut`, `net-002-suite-tcp-ip`, `net-032-resolveur-recursif-et-serveur-faisant-autorite` | Voisinage réseau général; les termes d’infrastructure dominent et masquent l’objet précis « table de routage ». |
+
+Les cas 3 et 5 sont des erreurs de premier rang mais leur cible est récupérée au rang 2; le cas 7 au rang 5. Les cas 4 et 9 sont surtout des défauts de génération/rappel de candidats dans le top utile. Pistes sans régler le modèle : enrichir les fiches Atlas avec synonymes contrastifs et descriptions plus discriminantes (prévention vs vaccination; métabolisme vs exercice; MFA vs gestion des secrets; routage vs DNS/passerelle); ajouter un lexique de déclencheurs précis; garder l’abstention si l’écart entre les candidats est faible. Ne pas transformer ces explications a posteriori en vérité terrain.
+
+### Gate score + marge : test exploratoire non calibré
+
+Le test appelle « OUI prédit » le passage de la gate; toute autre sortie est « à vérifier ». Les règles sont testées sur le même lot uniquement pour vérifier le comportement, **sans choisir de seuil produit**. Un faux OUI sur NON/BACKLOG est compté séparément.
+
+| Gate | OUI acceptés | Faux OUI sur NON | Faux OUI sur BACKLOG | Rappel des OUI |
+|---|---:|---:|---:|---:|
+| score ≥ 0,80 | 9/9 | 49/50 | 40/41 | 100 % |
+| score ≥ 0,84 | 5/9 | 1/50 | 2/41 | 55,6 % |
+| score ≥ 0,88 | 1/9 | 0/50 | 0/41 | 11,1 % |
+| score ≥ 0,84 et marge top1–top2 ≥ 0,02 | 3/9 | 0/50 | 0/41 | 33,3 % |
+
+Le résultat bascule fortement avec le seuil : à 0,80 presque tout passe; à 0,88 le gate s’abstient sur 99 % du lot; la marge réduit les faux OUI observés mais rejette 6/9 vrais OUI. « Zéro faux OUI observé » sur 91 négatifs ne garantit pas zéro faux positif futur; les seuils ont été vus sur ces mêmes exemples, aucun lot indépendant de développement n’existe. La règle ne distingue **pas** NON de BACKLOG_CATALOGUE : elle ne produit qu’un signal OUI à confirmer ou abstention.
+
+### Mécanisme proposé à tester ensuite, pas intégré
+
+1. E5 fournit les 3 fiches candidates et leurs scores; la gate score+marge ne peut qu’autoriser une proposition provisoire à forte confiance, sinon abstention « à vérifier ».
+2. `NON` exige une raison négative factuelle produite par le moteur explicable (p. ex. mention sans déclencheur pertinent), jamais une faible similarité seule.
+3. `BACKLOG_CATALOGUE` exige un signal de domaine pertinent **et** une vérification de couverture Atlas montrant l’absence de fiche appropriée; si l’absence n’est pas démontrée, rester « à vérifier ».
+
+Les cas OUI manqués montrent qu’un bon top-3 ne garantit pas le top-1; les distributions NON/BACKLOG restent confondues. Un classifieur à trois classes entraîné sur ces 100 exemples, avec seulement 9 OUI, serait surajusté et n’est pas entraîné. Avant toute automatisation, il faut des exemples validés supplémentaires, une partition indépendante par source, des raisons moteur fiables et une évaluation distincte; le gold reste intouché.
