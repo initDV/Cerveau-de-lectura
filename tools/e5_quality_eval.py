@@ -1,4 +1,4 @@
-"""Exploratory, no-training E5 retrieval evaluation on the approved 100-item user lot."""
+"""Exploratory E5 retrieval and abstention tests on the approved 100-item lot."""
 from __future__ import annotations
 
 import base64
@@ -108,31 +108,85 @@ def main() -> None:
     card_vectors = np.vstack([embed(card["text"], "passage: ") for card in cards])
     index_ready = time.perf_counter()
     ids = [card["id"] for card in cards]
-    positive_ranks: list[int] = []
-    positive_top_scores: list[float] = []
-    negative_top_scores: dict[str, list[float]] = {"NON": [], "BACKLOG_CATALOGUE": []}
+    card_by_id = {card["id"]: card for card in cards}
+    evaluated: list[dict] = []
+    oui_diagnostics: list[dict] = []
     missing_expected_cards = 0
+    oui_number = 0
     for row in cases:
         vector = embed(row["text"], "query: ")
         scores = card_vectors @ vector
         order = np.argsort(-scores)
+        first, second = int(order[0]), int(order[1])
+        top_score = float(scores[first])
+        margin = top_score - float(scores[second])
+        top_id = ids[first]
+        record = {"label": row["label"], "top_score": top_score, "margin": margin, "top_id": top_id}
         if row["label"] == "OUI":
+            oui_number += 1
             expected = row.get("card_id", "")
             if expected not in ids:
                 missing_expected_cards += 1
                 continue
-            positive_ranks.append(int(np.where(order == ids.index(expected))[0][0]) + 1)
-            positive_top_scores.append(float(scores[order[0]]))
-        else:
-            negative_top_scores[row["label"]].append(float(scores[order[0]]))
+            rank = int(np.where(order == ids.index(expected))[0][0]) + 1
+            record["expected_card_id"] = expected
+            record["expected_rank"] = rank
+            target_score = float(scores[ids.index(expected)])
+            record["target_score"] = target_score
+            top3 = [
+                {"id": ids[int(i)], "title": card_by_id[ids[int(i)]]['title'], "score": round(float(scores[int(i)]), 4)}
+                for i in order[:3]
+            ]
+            oui_diagnostics.append({
+                "case": oui_number,
+                "expected_id": expected,
+                "expected_title": card_by_id[expected]["title"],
+                "rank": rank,
+                "top_score": round(top_score, 4),
+                "target_score": round(target_score, 4),
+                "top1_margin": round(margin, 4),
+                "top3": top3,
+            })
+        evaluated.append(record)
 
     if missing_expected_cards:
-        raise ValueError(f"{missing_expected_cards} fiche(s) OUI de référence absente(s) de l'Atlas épinglé")
+        raise ValueError(f"{missing_expected_cards} fiche(s) OUI absente(s) de l'Atlas épinglé")
     done = time.perf_counter()
-    hits1 = sum(rank == 1 for rank in positive_ranks)
-    hits3 = sum(rank <= 3 for rank in positive_ranks)
-    hits5 = sum(rank <= 5 for rank in positive_ranks)
-    mrr = sum(1 / rank for rank in positive_ranks) / max(len(positive_ranks), 1)
+    hits1 = sum(item["rank"] == 1 for item in oui_diagnostics)
+    hits3 = sum(item["rank"] <= 3 for item in oui_diagnostics)
+    hits5 = sum(item["rank"] <= 5 for item in oui_diagnostics)
+    mrr = sum(1 / item["rank"] for item in oui_diagnostics) / len(oui_diagnostics)
+
+    # Fixed exploratory policy grid, not calibrated or selected on an independent development set.
+    rule_results = []
+    for threshold, margin_required, lexical_required in [
+        (0.80, 0.00, False),
+        (0.84, 0.00, False),
+        (0.88, 0.00, False),
+        (0.84, 0.02, False),
+    ]:
+        accepted = [item for item in evaluated if item["top_score"] >= threshold and item["margin"] >= margin_required]
+        true_oui = [item for item in accepted if item["label"] == "OUI"]
+        false_non = sum(item["label"] == "NON" for item in accepted)
+        false_backlog = sum(item["label"] == "BACKLOG_CATALOGUE" for item in accepted)
+        correct_card = sum(item["expected_rank"] == 1 for item in true_oui)
+        rule_results.append({
+            "rule": f"top_score>={threshold:.2f} and margin>={margin_required:.2f}",
+            "accepted_as_oui": len(accepted),
+            "true_oui": len(true_oui),
+            "false_oui_on_non": false_non,
+            "false_oui_on_backlog": false_backlog,
+            "abstained_oui": 9 - len(true_oui),
+            "exact_target_card_among_accepted_oui": correct_card,
+            "precision_of_oui_accepts": round(len(true_oui) / len(accepted), 4) if accepted else None,
+            "recall_of_oui": round(len(true_oui) / 9, 4),
+        })
+
+    top_by_label = {label: [] for label in ("OUI", "NON", "BACKLOG_CATALOGUE")}
+    margins_by_label = {label: [] for label in top_by_label}
+    for item in evaluated:
+        top_by_label[item["label"]].append(item["top_score"])
+        margins_by_label[item["label"]].append(item["margin"])
     report = {
         "model": "intfloat/multilingual-e5-small ONNX qint8 AVX512 VNNI",
         "model_revision": "6a0d452a575215f80b8f66276dd4ee5d504942c6",
@@ -142,48 +196,46 @@ def main() -> None:
         "cpu": cpu_name(),
         "os": platform.platform(),
         "atlas_cards": len(cards),
-        "user_lot_counts": {label: sum(row["label"] == label for row in cases) for label in ("OUI", "NON", "BACKLOG_CATALOGUE")},
+        "user_lot_counts": {label: sum(row["label"] == label for row in cases) for label in top_by_label},
         "positive_known_card_retrieval": {
-            "n": len(positive_ranks),
-            "hit_at_1": hits1,
-            "hit_at_3": hits3,
-            "hit_at_5": hits5,
+            "n": len(oui_diagnostics), "hit_at_1": hits1, "hit_at_3": hits3, "hit_at_5": hits5,
             "mrr": round(mrr, 4),
-            "rank_median": round(float(np.median(positive_ranks)), 2) if positive_ranks else None,
-            "rank_p90": round(float(np.quantile(positive_ranks, 0.9)), 2) if positive_ranks else None,
         },
-        "top_similarity_by_user_label": {
-            "OUI": quantiles(positive_top_scores),
-            "NON": quantiles(negative_top_scores["NON"]),
-            "BACKLOG_CATALOGUE": quantiles(negative_top_scores["BACKLOG_CATALOGUE"]),
-        },
+        "top_similarity_by_label": {label: quantiles(values) for label, values in top_by_label.items()},
+        "top1_margin_by_label": {label: quantiles(values) for label, values in margins_by_label.items()},
+        "exploratory_abstention_rules": rule_results,
+        "oui_case_diagnostics_without_text": oui_diagnostics,
         "model_tokenizer_atlas_load_ms": round((loaded - start) * 1000, 1),
         "load_and_atlas_index_ms": round((index_ready - start) * 1000, 1),
         "lot_inference_ms": round((done - index_ready) * 1000, 1),
         "rss_max_mib": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1),
         "caveats": [
-            "Exploratory ranking evaluation only; no training, fine-tuning, or threshold selection.",
-            "Hit@k only measures retrieval of the user-accepted Atlas card on OUI examples.",
-            "NON and BACKLOG_CATALOGUE similarities are score distributions, not tri-class accuracy or abstention performance.",
-            "Small lot; not a gold benchmark and not a claim of generalization.",
-            "No text or per-example output is included in this report.",
+            "Exploratory threshold grid is not calibrated and not selected for deployment.",
+            "Small user lot; no generalization or tri-class accuracy claim.",
+            "Embedding threshold can gate OUI vs review, but cannot by itself distinguish NON from BACKLOG_CATALOGUE.",
+            "No training, fine-tuning, or gold usage.",
+            "Report contains no phrase text; OUI diagnostics list only Atlas card IDs/titles and ranks.",
         ],
     }
     output = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     Path("e5-quality-aggregate.json").write_text(output)
-    score_lines = []
-    for label, values in [("OUI", positive_top_scores), *negative_top_scores.items()]:
-        stats = quantiles(values)
-        score_lines.append(f"{label}: médiane {stats['median']}, P90 {stats['p90']}")
-    score_summary = "; ".join(score_lines)
+    rule_summary = "; ".join(
+        f"{item['rule']}: oui={item['true_oui']}, FP-NON={item['false_oui_on_non']}, "
+        f"FP-BACKLOG={item['false_oui_on_backlog']}"
+        for item in rule_results
+    )
+    misses = [item for item in oui_diagnostics if item["rank"] > 1]
+    miss_summary = "; ".join(
+        f"OUI#{item['case']} target={item['expected_id']}@{item['rank']} top="
+        + ",".join(candidate["id"] for candidate in item["top3"])
+        for item in misses
+    ) or "aucun"
     summary = (
-        "## E5-small — évaluation exploratoire du lot utilisateur (sans entraînement)\n\n"
-        f"OUI, recherche de fiche connue : Hit@1 {hits1}/{len(positive_ranks)}, "
-        f"Hit@3 {hits3}/{len(positive_ranks)}, Hit@5 {hits5}/{len(positive_ranks)}, MRR {mrr:.4f}.\n\n"
-        f"Meilleur score de similarité par classe (médiane/P90) : {score_summary}.\n\n"
-        f"Atlas {len(cards)} fiches · chargement/index {report['load_and_atlas_index_ms']} ms · "
-        f"lot inféré {report['lot_inference_ms']} ms · RSS {report['rss_max_mib']} MiB.\n\n"
-        "NON et BACKLOG_CATALOGUE : les scores sont seulement descriptifs; aucune règle d’abstention ni précision tri-classe n’est évaluée. Aucun texte ni détail par phrase n’est inclus.\n"
+        "## E5-small — lot utilisateur; diagnostic OUI et règles exploratoires\n\n"
+        f"Récupération OUI connue : Hit@1 {hits1}/9, Hit@3 {hits3}/9, Hit@5 {hits5}/9, MRR {mrr:.4f}.\n\n"
+        f"Seuils (exploratoires, non calibrés) : {rule_summary}.\n\n"
+        f"Cas OUI dont la cible n’est pas top 1 (sans texte) : {miss_summary}.\n\n"
+        "Les règles ne font qu’accepter OUI ou s’abstenir; elles ne séparent pas automatiquement NON de BACKLOG. Aucun texte de phrase n’est inclus.\n"
     )
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
@@ -191,15 +243,9 @@ def main() -> None:
             stream.write(summary)
     print(summary)
     print(
-        "::notice title=E5 quality exploratory::"
-        f"OUI known card hit@1 {hits1}/{len(positive_ranks)}, hit@3 {hits3}/{len(positive_ranks)}, "
-        f"hit@5 {hits5}/{len(positive_ranks)}, MRR {mrr:.4f}; "
-        f"top-score medians OUI/NON/BACKLOG: {quantiles(positive_top_scores)['median']}/"
-        f"{quantiles(negative_top_scores['NON'])['median']}/"
-        f"{quantiles(negative_top_scores['BACKLOG_CATALOGUE'])['median']}; "
-        f"P90 OUI/NON/BACKLOG: {quantiles(positive_top_scores)['p90']}/"
-        f"{quantiles(negative_top_scores['NON'])['p90']}/"
-        f"{quantiles(negative_top_scores['BACKLOG_CATALOGUE'])['p90']}; CPU {cpu_name()}; no tri-class quality claim."
+        "::notice title=E5 quality and abstention::"
+        f"OUI hit@1/3/5 {hits1}/{hits3}/{hits5} of 9; MRR {mrr:.4f}; "
+        f"rules {rule_summary}; misses {miss_summary}; cpu {cpu_name()}; no tri-class claim."
     )
 
 
