@@ -51,3 +51,59 @@ Neuf classes contrôlées, guide de raisons et rappels UI préparés. Occlusion 
 3. Source de vérité Atlas et release/versions permises pour entraîner/redistribuer un modèle dérivé.
 4. Environnement Kaggle/Colab choisi, GPU/mémoire disponible, et export ONNX exigé par Lectura.
 5. Interdiction de jamais intégrer le jeu d’or dans le notebook.
+
+## R8 — Comparatif génération facultative (état au 2026-12-17)
+
+**Aucun modèle génératif n’est validé.** Les éléments ci-dessous décrivent des candidats et leurs artefacts publiés, pas des mesures Lectura. Aucun run du jeu fixe de 30 phrases n’a été réalisé; il n’existe donc ni score de fidélité, ni conservation de mots, ni débit CPU mesuré. Les résultats antérieurs MiniLM/Atlas portent sur une autre tâche et ne sont pas comparables.
+
+### Artefacts observés sur les pages officielles
+
+| Candidat exact | Licence observée | Poids source BF16/F16 | GGUF Q4 observé | Remarques |
+|---|---|---:|---:|---|
+| Qwen3.5-0.8B | Apache-2.0 indiqué par le dépôt Qwen (révision à épingler avant exécution) | 1,75 GB safetensors / 1,56 GB GGUF BF16 | Q4_0 : 563 MB | GGUF `ggml-org/Qwen3.5-0.8B-GGUF`; révision observée `1c0b5292de5ccd62235595d1557c0d70d46c3d9d`. |
+| Qwen3.5-2B | Apache-2.0 indiqué par le dépôt Qwen | 4,55 GB safetensors | non confirmé : dépôt GGUF exact non obtenu | Ne pas inventer taille Q4 ni supposer la compatibilité llama.cpp. |
+| LFM2-700M | LFM Open License v1.0, conditions commerciales particulières (seuil de revenu de 10 M$ et clauses à examiner) | 1,48 GB safetensors / 1,49 GB GGUF F16 | Q4_K_M : 469 MB; Q4_0 : 446 MB | GGUF `LiquidAI/LFM2-700M-GGUF`; lire la licence intégrale avant distribution. |
+| Gemma 4 E2B-it (référence) | Apache-2.0 selon fiche Google | 9,31 GB GGUF BF16 | Q4_0 : 2,84 GB | `ggml-org/gemma-4-E2B-it-GGUF`; 2,3B paramètres effectifs, 5,1B avec embeddings. Référence plus volumineuse. |
+
+Tailles affichées par les pages de fichiers (unités GB/MB telles qu’affichées), pas des mesures de mémoire résidente. Le fichier MTP Gemma Q4 additionnel fait 59,2 MB s’il est utilisé; exclu du poids principal. Les révisions source de tous les artefacts ne sont pas encore épinglées (notamment Qwen source et LFM); noter révision et SHA-256 lors du run.
+
+### Compatibilité cible
+
+llama.cpp documente Android et GGUF, ce qui ne prouve pas le fonctionnement de chacun des checkpoints dans la version retenue. LFM2 a un GGUF fournisseur explicitement balisé llama.cpp; Qwen 0.8B a un GGUF ggml-org. Qwen 2B n’est pas confirmé ici. Gemma dispose d’un GGUF ggml-org, mais pèse 2,84 GB en Q4. PC CPU plausible si RAM suffisante, sans mesure; Android a une voie de build documentée, à éprouver par appareil. Web n’a pas été testé/porté par Lectura : ne pas annoncer cette cible comme prise en charge. Les annonces multilingues ne démontrent pas la fidélité des explications de refus ni le nettoyage français.
+
+### Protocole avant tout choix
+
+Exécuter le même jeu fixe non gold de 30 phrases françaises; enregistrer sa version/hash et exclure tout texte personnel. Séparer « Pourquoi pas ici ? » et « Reconstruire ». Pour chaque candidat, consigner modèle, révision source/GGUF, SHA-256, quantification, commande et version/commit llama.cpp, CPU/OS/threads, taille téléchargée, temps de chargement, durée et débit en mots/s. Mesurer sur le même CPU CI. La fidélité/correction doit être notée contre des références rédigées et relues par un humain; sans cela, pas de score qualité. En nettoyage, contrôler automatiquement les mots conservés, supprimés et introduits; préserver exactement les mots d’origine est un garde-fou bloquant. L’encodeur/règles conserve toute décision : le générateur ne peut jamais la modifier.
+
+Le générateur reste facultatif, téléchargé à la demande et limité aux explications/nettoyage. Rejeter les reconstructions qui altèrent les mots protégés. Aucune estimation chiffrée téléphone n’est donnée sans base matérielle comparable; si ajoutée ultérieurement, elle devra être identifiée comme estimation et non résultat. Ne pas régler sur ces 30 phrases ni sur le gold.
+
+### Sources primaires consultées
+
+- Qwen: https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/main ; https://huggingface.co/Qwen/Qwen3.5-2B/tree/main ; GGUF: https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/tree/main
+- LFM2: https://huggingface.co/LiquidAI/LFM2-700M/tree/main ; https://huggingface.co/LiquidAI/LFM2-700M-GGUF/tree/main
+- Gemma 4 E2B: https://huggingface.co/google/gemma-4-E2B-it ; https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/tree/main ; licence: https://ai.google.dev/gemma/docs/gemma_4_license
+- Android llama.cpp: https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md
+
+
+## R9 — Proposition pour Lectura v1 (2026-12-18)
+
+### Choix conseillé pour le prochain essai : rester sur un encodeur, pas un mini-LLM génératif
+
+Le besoin v1 n’est pas de rédiger librement : Lectura doit analyser les phrases pendant le chargement, proposer les fiches Atlas, s’abstenir si nécessaire, expliquer une décision par des signaux et reconstruire **exactement** les mots et leur ordre. Pour ce parcours, un générateur de 700M–2B ajoute chargement, mémoire et latence sans être l’autorité de décision; la feuille de route réserve d’ailleurs la réécriture assistée à Plus. Je déconseille donc d’embarquer Qwen/LFM/Gemma comme modèle principal de Lectura v1.
+
+**Proposition d’essai concret :** garder le MiniLM TFLite déjà intégré comme référence reproductible et tester en challenger `intfloat/multilingual-e5-small` dans sa variante ONNX int8 `model_qint8_avx512_vnni.onnx` (118 MB affichés) avec tokenizer associé. La fiche annonce 12 couches, 384 dimensions, 100 langues et licence MIT; l’export ONNX quantifié observé fait 118 MB (poids seuls, hors tokenizer/runtime). E5 demande les préfixes `query: ` et `passage: `; leur oubli dégrade ses résultats. Ses scores publiés portent sur Mr. TyDi (récupération multilingue, pas le français Lectura), donc ils ne prouvent pas qu’il choisira mieux les fiches de l’Atlas. L’exécution de cet export via ORT/Android/Web dans Lectura reste à vérifier.
+
+Pourquoi pas en faire déjà le gagnant ? Le seul repère local distant disponible est le MiniLM existant : 91 phrases synthétiques en 18,06 s après chargement sur le runner Linux GitHub; classement réel de 50 phrases contre 500 fiches Atlas en 124,45 s bout-en-bout. Ce classement n’est pas une mesure de qualité. Le script actuel appelle le modèle une fois par fiche puis une fois par phrase et reconstruit tous les vecteurs Atlas à chaque exécution; les 550 inférences sérialisées rendent le coût visible. En production, les fiches Atlas sont statiques : calculer leurs embeddings une fois par version du pack, les mettre en cache (cache invalidé par SHA Atlas/modèle/tokenizer), puis classer à l’arrivée de chaque phrase; paralléliser/batcher les phrases si le runtime le permet. Cela évite de refaire le travail Atlas au chargement sans conserver les textes des phrases au-delà des besoins applicatifs. Mesurer le cache froid et chaud séparément.
+
+### Recommandation d’architecture et entraînement
+
+1. Chargement/segmentation et extraction lexicale démarrent immédiatement; le chargement du modèle ne doit pas bloquer l’interface. Faire le classement Atlas en tâche de fond et publier des candidats provisoires, jamais une décision automatique.
+2. Un petit encodeur sert à récupérer un petit nombre de fiches Atlas candidates; règles/signaux explicables et modèle de décision Éclair gardent le contrôle de placer/s’abstenir. Contrôler tous les IDs contre le catalogue Atlas et permettre « à vérifier ».
+3. Reconstruction v1 = copier les spans originaux et leurs offsets, pas générer du texte. Un LLM facultatif n’est justifié que pour un prototype séparé d’explication en langage naturel; sortie non autorisée à changer décision, IDs ou mots reconstruits.
+4. N’entraîner/adapter E5 qu’après une comparaison non gold, un corpus d’entraînement dont licences/provenance sont admises, et un split groupé. Aucun entraînement sur gold. Les corrections utilisateur validées peuvent constituer des données seulement si la licence/provenance est renseignée; seuil projet de 150 textes distincts avant toute affirmation de qualité. « Entraîner un peu » n’est pas présumé améliorer un modèle et l’adaptation devra être mesurée face au checkpoint d’origine.
+
+### Décision proposée (non validée automatiquement)
+
+**À tester en priorité :** E5-small ONNX int8 comme challenger du MiniLM déjà mesuré; **à conserver pour l’instant :** MiniLM comme baseline intégrée. Aucun gagnant avant mêmes 30 phrases et mêmes fiches, mesures froid/chaud, latence de chargement phrase + cache Atlas, RSS/taille, et examen humain des candidats. Pour parler de « bon travail », les propositions doivent être relues contre des annotations autorisées; vitesse seule ne départage pas la qualité.
+
+Sources consultées : https://huggingface.co/intfloat/multilingual-e5-small (fiche, usage et langues); https://huggingface.co/intfloat/multilingual-e5-small/tree/main/onnx (taille affichée des exports); documentation projet dans `docs/FEUILLE-DE-ROUTE.md`, `docs/INTEGRATION.md`, `tools/model_atlas_proposals.py`.

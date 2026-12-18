@@ -36,3 +36,15 @@
 - Les exports sont lisibles par le pipeline mais portent « à documenter » comme provenance/licence par défaut; le pipeline rejette ces lignes jusqu’à vérification manuelle, plutôt que de supposer des droits.
 - Le ré-audit aveugle est conservé et réintégré dans le panneau Outils replié : seuls les textes datant d’au moins trois jours sont proposés, les réponses initiales restent masquées et les désaccords sont journalisés séparément.
 - Limites encore à lever avant d’affirmer la conformité complète : import JSONL actuellement réduit aux textes; vérifier l’export gold de la première passe et les règles pipeline; achever captures/guide et tester avec Atlas/Lectura épinglés. Pas de données personnelles ajoutées par ces changements.
+
+## Comparatif générateurs facultatifs — cadrage (2026-12-17)
+
+- Le générateur ne décide jamais, ne valide ni ne change l’OLO calculé par l’encodeur/règles. Usage facultatif à la demande limité à l’explication et au nettoyage; préserver les mots d’origine du nettoyage par contrôle automatique.
+- Les tailles/licences exploratoires consignées dans `docs/RECHERCHE.md` sont vérifiées depuis pages officielles, mais les modèles ne sont pas benchmarkés ni validés. Qwen 2B Q4, hashes complets des artefacts et exécution Android/Web restent à vérifier.
+- Aucun débit, score fidélité, conservation de mots ou facteur téléphone n’est revendiqué sans mesure. Les 30 phrases ne doivent jamais servir au réglage; qualité seulement contre références humaines sûres, gold séparé.
+
+## Proposition de modèle léger Lectura v1 (2026-12-18)
+
+- Sur la base de l’objectif v1 (récupérer fiches Atlas, décision explicable, abstention et reconstruction sans changer les mots), proposition à Rak : comparer prioritairement `intfloat/multilingual-e5-small` ONNX int8 (118 MB annoncé, MIT) au MiniLM TFLite déjà intégré, sans adopter de générateur comme cerveau décisionnel. C’est un protocole d’essai proposé, pas un modèle validé ni un changement de mission.
+- Le coût MiniLM connu (50 phrases × 500 fiches en 124,45 s) inclut la reconstruction des vecteurs Atlas à chaque lancement. Étudier la mise en cache des vecteurs statiques Atlas indexés par SHA de pack/modèle/tokenizer, mesurer froid/chaud, puis séparer coût par phrase; ne pas interpréter cette optimisation de pipeline comme un gain de qualité du modèle.
+- Aucune adaptation/formation du modèle de base n’est lancée. Si elle est envisagée après l’évaluation, utiliser seulement des textes autorisés, validés et hors gold; comparer checkpoint d’origine et adaptation sur split groupé sans fuite. Le générateur éventuel reste facultatif et incapable de modifier décision ou reconstruction.

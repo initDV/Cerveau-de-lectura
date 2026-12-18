@@ -9,6 +9,11 @@ on:
         required: false
         default: false
         type: boolean
+      run_e5_benchmark:
+        description: Télécharger E5-small ONNX et mesurer CPU avec le catalogue Atlas épinglé
+        required: false
+        default: false
+        type: boolean
       phrases_jsonl:
         description: Phrases à classer provisoirement contre les fiches Atlas (texte non conservé dans le dépôt)
         required: false
@@ -87,5 +92,47 @@ jobs:
           path: |
             model-smoke-report.json
             atlas-proposals-report.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  e5-benchmark:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_e5_benchmark
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: initDV/atlas
+          ref: f7a15fcd74fb4f472ed63bc72be768d9d086791c
+          path: reference/atlas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install inference runtime
+        run: python -m pip install 'numpy<2' 'onnxruntime>=1.18,<2' 'tokenizers>=0.20,<1'
+      - name: Download pinned E5-small ONNX and tokenizer
+        env:
+          MODEL_DIR: ${{ runner.temp }}/e5-small
+          MODEL_REVISION: 6a0d452a575215f80b8f66276dd4ee5d504942c6
+          TOKENIZER_REVISION: ffdcc22a9a5c973ef0470385cef91e1ecb461d9f
+        run: |
+          mkdir -p "$MODEL_DIR"
+          curl --fail --location --retry 3 "https://huggingface.co/intfloat/multilingual-e5-small/resolve/$MODEL_REVISION/onnx/model_qint8_avx512_vnni.onnx" -o "$MODEL_DIR/model.onnx"
+          curl --fail --location --retry 3 "https://huggingface.co/intfloat/multilingual-e5-small/resolve/$TOKENIZER_REVISION/onnx/tokenizer.json" -o "$MODEL_DIR/tokenizer.json"
+          echo "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88  $MODEL_DIR/model.onnx" | sha256sum --check
+          echo "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39  $MODEL_DIR/tokenizer.json" | sha256sum --check
+      - name: Measure cold Atlas index and 30 fixed French queries on CPU
+        env:
+          E5_MODEL_PATH: ${{ runner.temp }}/e5-small/model.onnx
+          E5_TOKENIZER_PATH: ${{ runner.temp }}/e5-small/tokenizer.json
+          ATLAS_DIR: reference/atlas
+        run: python tools/e5_encoder_benchmark.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e5-encoder-benchmark
+          path: e5-encoder-benchmark.json
           if-no-files-found: ignore
           retention-days: 14
