@@ -152,6 +152,13 @@ def main() -> int:
         f"{len(phrases)} phrases; {len(cards)} fiches Atlas; "
         f"classement bout-en-bout {report['end_to_end_ms']} ms; résultats détaillés en résumé et artefact."
     )
+    compact_rows = [
+        f"{number}:" + ",".join(f"{item['id']}={item['score_similarite']}" for item in candidates)
+        for number, candidates in indexed.items()
+    ]
+    for index in range(0, len(compact_rows), 15):
+        chunk = " | ".join(compact_rows[index:index + 15])
+        print(f"::notice title=OLO ranks {index + 1}-{min(index + 15, len(compact_rows))}::{chunk}")
     return 0
 
 
