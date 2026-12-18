@@ -6,14 +6,17 @@ import argparse
 import json
 import os
 import secrets
+import threading
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import ClassVar
+from typing import Any, ClassVar
 from urllib.parse import urlparse
 
 from cerveau.annotation_queue import AnnotationQueue
-from cerveau.candidats.atlas import analyze, search_candidates
+from cerveau.candidats.atlas import analyze, load_atlas_cards, search_candidates, suggest
+from cerveau.eclair import compare_gold
+from cerveau.eclair import train as train_eclair
 
 PAGE = r'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cerveau — annotation rapide</title>
@@ -23,7 +26,7 @@ PAGE = r'''<!doctype html>
 <header class="top"><div><h1>Cerveau · Annotation rapide</h1><div class="shortcuts">Entrée Tout est bon · Espace Valider · P Passer · D Difficile · Z Annuler</div></div><div class="stats"><span class="stat">Aujourd’hui<br><b id="doneToday">0</b> / 150</span><span class="stat">Moyenne<br><b id="avgTime">—</b></span><span class="goal" aria-label="Objectif quotidien"><i id="goalBar"></i></span><button id="pause" class="gray" type="button">Pause</button></div></header>
 <div id="status" role="status"></div>
 <main id="welcome" class="card"><h2>Ajouter des textes</h2><p class="muted">Collez plusieurs passages séparés par une ligne vide, ou choisissez un fichier .txt. La file se découpe automatiquement.</p><textarea id="bulkText" class="queue-input" placeholder="Collez ici vos textes, séparés par une ligne vide…"></textarea><div class="row" style="margin-top:.8rem"><button id="addTexts" class="big blue">Ajouter des textes</button><label class="queue-file">Ou choisir un fichier .txt <input id="txtFile" type="file" accept=".txt"></label><button id="loadExamples" class="big gray">Essayer 10 exemples</button></div><p id="queueSummary" class="muted"></p>
-<details><summary>Outils</summary><p class="muted">Import JSONL et jeu d’or isolé. Les données exportées sont locales dans <code>data/annotations/</code>.</p><div class="row"><label class="queue-file">Importer JSONL <input id="jsonlFile" type="file" accept=".jsonl,.json"></label></div><hr><h3>Jeu d’or (isolé, jamais entraîné)</h3><p class="muted">Importer exactement 200 textes. La seconde passe est verrouillée jusqu’à trois jours après la première.</p><div class="row"><label class="queue-file">Fichier TXT de 200 passages <input id="goldFile" type="file" accept=".txt"></label><button id="goldImport" class="gray">Importer le jeu d’or</button><button id="goldRepeat" class="gray">Lancer la seconde passe</button><button id="goldCompare" class="gray">Comparer les deux passes</button></div><p id="goldInfo" class="muted"></p><hr><h3>Ré-audit aveugle</h3><p class="muted">Revoir 20 textes annotés depuis au moins trois jours. La décision initiale reste cachée.</p><button id="reauditStart" class="gray">Démarrer un ré-audit</button><div id="reauditPanel" class="hidden"><p id="reauditProgress"></p><blockquote id="reauditText"></blockquote><label>Décision <select id="reauditDecision"><option value="accept">Placer</option><option value="reject">Ne pas placer</option></select></label><label>Fiche ID <input id="reauditCard" placeholder="Identifiant de fiche"></label><label>Raison <select id="reauditReason"><option value="placed">Placé</option><option value="simple_mention">Simple mention</option><option value="recently_shown">Déjà montré</option><option value="too_close">Trop proche</option><option value="out_of_context">Hors contexte</option><option value="weak_trigger">Accroche trop faible</option><option value="ambiguity">Ambigu</option></select></label><button id="reauditNext" class="blue">Enregistrer et suivant</button><p id="reauditResult"></p></div></details></main>
+<details><summary>Outils</summary><p><a href="/train" style="color:#9bd3ff">Ouvrir la page Entraîner · Cerveau Éclair</a></p><p class="muted">Import JSONL et jeu d’or isolé. Les données exportées sont locales dans <code>data/annotations/</code>.</p><label>Licence/provenance à confirmer avant entraînement <input id="sourceLicense" placeholder="ex. original, CC-BY-4.0, autorisation…"></label><div class="row"><label class="queue-file">Importer JSONL <input id="jsonlFile" type="file" accept=".jsonl,.json"></label></div><hr><h3>Jeu d’or (isolé, jamais entraîné)</h3><p class="muted">Importer exactement 200 textes. La seconde passe est verrouillée jusqu’à trois jours après la première.</p><div class="row"><label class="queue-file">Fichier TXT de 200 passages <input id="goldFile" type="file" accept=".txt"></label><button id="goldImport" class="gray">Importer le jeu d’or</button><button id="goldRepeat" class="gray">Lancer la seconde passe</button><button id="goldCompare" class="gray">Comparer les deux passes</button></div><p id="goldInfo" class="muted"></p><hr><h3>Ré-audit aveugle</h3><p class="muted">Revoir 20 textes annotés depuis au moins trois jours. La décision initiale reste cachée.</p><button id="reauditStart" class="gray">Démarrer un ré-audit</button><div id="reauditPanel" class="hidden"><p id="reauditProgress"></p><blockquote id="reauditText"></blockquote><label>Décision <select id="reauditDecision"><option value="accept">Placer</option><option value="reject">Ne pas placer</option></select></label><label>Fiche ID <input id="reauditCard" placeholder="Identifiant de fiche"></label><label>Raison <select id="reauditReason"><option value="placed">Placé</option><option value="simple_mention">Simple mention</option><option value="recently_shown">Déjà montré</option><option value="too_close">Trop proche</option><option value="out_of_context">Hors contexte</option><option value="weak_trigger">Accroche trop faible</option><option value="ambiguity">Ambigu</option></select></label><button id="reauditNext" class="blue">Enregistrer et suivant</button><p id="reauditResult"></p></div></details></main>
 <main id="annotation" class="hidden"><section class="card"><div class="row" style="justify-content:space-between"><div><b id="queueProgress">File</b><span class="muted"> · </span><span class="time" id="timer">00:00</span></div><div class="row"><button id="reviewToggle" class="gray">À revoir</button><button id="pauseInline" class="gray">Pause</button></div></div><div id="reviewPanel" class="review-list hidden"></div><hr><div id="passage" class="text-body" aria-label="Texte à annoter"></div><p class="muted">Les pastilles vertes viennent du moteur. Pointillé = candidat écarté. Cliquez sur un mot pour chercher une fiche.</p><div id="pills" class="pills"></div></section><section class="actions"><button id="allGood" class="big green">Tout est bon<br><span class="shortcuts">Entrée</span></button><button id="correct" class="big blue">Valider ma correction<br><span class="shortcuts">Espace</span></button><button id="skip" class="big gray">Passer<br><span class="shortcuts">P</span></button><button id="difficult" class="big red">Texte difficile<br><span class="shortcuts">D</span></button></section><div class="row" style="justify-content:flex-end"><button id="undo" class="gray">Annuler le dernier clic · Z</button><span id="autosave" class="muted">Chaque clic est sauvegardé.</span></div></main>
 <div id="candidateModal" class="modal"><div class="modalbox"><div class="row" style="justify-content:space-between"><h2>Ajouter un hologramme</h2><button id="closeModal" class="gray">Fermer</button></div><p id="clickedWord" class="muted"></p><input id="search" type="search" placeholder="Rechercher un sujet ou une fiche…"><div id="searchResults"></div></div></div>
 <script>
@@ -50,15 +53,18 @@ $('passage').addEventListener('click',event=>{const word=event.target.closest('.
 async function finish(action){if(!current||isPaused)return;try{await api('/api/finish',{text_id:current.id,action,elapsed_ms:Math.round(timeSpent())});clearInterval(timerHandle);$('status').textContent=action==='skip'?'Texte passé.':action==='difficult'?'Texte ajouté à À revoir.':'Texte enregistré.';await loadCurrent()}catch(e){$('status').textContent=e.message}}
 $('allGood').onclick=()=>finish('all_good');$('correct').onclick=()=>finish('corrected');$('skip').onclick=()=>finish('skip');$('difficult').onclick=()=>finish('difficult');$('undo').onclick=async()=>{if(!current)return;try{await api('/api/undo',{text_id:current.id});const x=await api('/api/current');current=x.item;selections=current.selections||{};engineCandidates=x.candidates;render()}catch(e){$('status').textContent=e.message}};
 function setPause(){if(!current)return;if(!isPaused){pauseAt=performance.now();isPaused=true}else{elapsedBeforePause+=pauseAt-openedAt;openedAt=performance.now();isPaused=false}$('pause').textContent=$('pauseInline').textContent=isPaused?'Reprendre':'Pause';$('timer').textContent=formatTime(timeSpent())}$('pause').onclick=setPause;$('pauseInline').onclick=setPause;
-$('addTexts').onclick=async()=>{try{const data=await api('/api/import',{text:$('bulkText').value,scope:'user',source:'paste'});$('bulkText').value='';$('status').textContent=`${data.added} textes ajoutés à la file.`;await loadCurrent()}catch(e){$('status').textContent=e.message}};$('txtFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;$('bulkText').value=await file.text();$('addTexts').click()};
+$('addTexts').onclick=async()=>{try{const data=await api('/api/import',{text:$('bulkText').value,scope:'user',source:'paste',license:$('sourceLicense').value});$('bulkText').value='';$('status').textContent=`${data.added} textes ajoutés à la file.`;await loadCurrent()}catch(e){$('status').textContent=e.message}};$('txtFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;$('bulkText').value=await file.text();$('addTexts').click()};
 $('loadExamples').onclick=async()=>{try{await api('/api/import',{text:EXAMPLES.join('\n\n'),scope:'demo',source:'synthetic-demo'});$('status').textContent='10 exemples chargés (ils ne comptent pas dans les données d’entraînement).';await loadCurrent()}catch(e){$('status').textContent=e.message}};
-$('jsonlFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const rows=(await file.text()).split(/\r?\n/).filter(Boolean).map(JSON.parse);const texts=rows.map(r=>r.text).filter(Boolean);if(!texts.length)throw Error('Aucun champ text trouvé.');await api('/api/import',{text:texts.join('\n\n'),scope:'user',source:'jsonl-import'});$('status').textContent=`${texts.length} textes importés.`;await loadCurrent()}catch(err){$('status').textContent=err.message}};
-$('goldFile').onchange=e=>{const f=e.target.files[0];if(f)window.goldText=f.text()};$('goldImport').onclick=async()=>{try{if(!window.goldText)throw Error('Choisissez d’abord le fichier TXT.');const text=await window.goldText;const result=await api('/api/gold/import',{text});$('goldInfo').textContent=`${result.added} textes importés dans le jeu d’or séparé.`;await updateStats()}catch(e){$('goldInfo').textContent=e.message}};$('goldRepeat').onclick=async()=>{try{const result=await api('/api/gold/repeat',{});$('goldInfo').textContent=`Seconde passe : ${result.added} textes en file.`;await loadCurrent()}catch(e){$('goldInfo').textContent=e.message}};$('goldCompare').onclick=async()=>{try{const result=await api('/api/gold/consistency',{});$('goldInfo').textContent=`Cohérence gold : ${result.disagreement_rate_percent}% de textes en désaccord (${result.disagreements}/200).`}catch(e){$('goldInfo').textContent=e.message}};
+$('jsonlFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const rows=(await file.text()).split(/\r?\n/).filter(Boolean).map(JSON.parse);const texts=rows.map(r=>r.text).filter(Boolean);if(!texts.length)throw Error('Aucun champ text trouvé.');await api('/api/import',{text:texts.join('\n\n'),scope:'user',source:'jsonl-import',license:$('sourceLicense').value});$('status').textContent=`${texts.length} textes importés.`;await loadCurrent()}catch(err){$('status').textContent=err.message}};
+$('goldFile').onchange=e=>{const f=e.target.files[0];if(f)window.goldText=f.text()};$('goldImport').onclick=async()=>{try{if(!window.goldText)throw Error('Choisissez d’abord le fichier TXT.');const text=await window.goldText;const result=await api('/api/gold/import',{text,license:$('sourceLicense').value});$('goldInfo').textContent=`${result.added} textes importés dans le jeu d’or séparé.`;await updateStats()}catch(e){$('goldInfo').textContent=e.message}};$('goldRepeat').onclick=async()=>{try{const result=await api('/api/gold/repeat',{});$('goldInfo').textContent=`Seconde passe : ${result.added} textes en file.`;await loadCurrent()}catch(e){$('goldInfo').textContent=e.message}};$('goldCompare').onclick=async()=>{try{const result=await api('/api/gold/consistency',{});$('goldInfo').textContent=`Cohérence gold : ${result.disagreement_rate_percent}% de textes en désaccord (${result.disagreements}/200).`}catch(e){$('goldInfo').textContent=e.message}};
 $('reviewToggle').onclick=async()=>{const panel=$('reviewPanel');panel.classList.toggle('hidden');if(panel.classList.contains('hidden'))return;try{const r=await api('/api/review');panel.innerHTML='<b>À revoir</b>'+r.items.map(i=>`<button data-id="${i.id}">${esc(i.text.slice(0,180))}</button>`).join('')||'<p>Aucun texte difficile.</p>';panel.querySelectorAll('button').forEach(b=>b.onclick=async()=>{await api('/api/requeue',{text_id:b.dataset.id});panel.classList.add('hidden');await loadCurrent()})}catch(e){panel.textContent=e.message}};
 document.addEventListener('keydown',event=>{if($('candidateModal').classList.contains('show')){if(event.key==='Escape')$('candidateModal').classList.remove('show');if(event.key==='Enter'){const first=$('searchResults').querySelector('.result');if(first)first.click()}return}if(document.activeElement.matches('textarea,input,button'))return;const key=event.key.toLowerCase();if(key==='enter'){event.preventDefault();finish('all_good')}else if(key===' '){event.preventDefault();finish('corrected')}else if(key==='p')finish('skip');else if(key==='d')finish('difficult');else if(key==='z')$('undo').click()});
 let reaudit=null,reauditIndex=0,reauditAnswers=[];function showReauditTask(){if(!reaudit)return;$('reauditPanel').classList.remove('hidden');const task=reaudit.tasks[reauditIndex];$('reauditProgress').textContent=`Texte ${reauditIndex+1} / ${reaudit.tasks.length}`;$('reauditText').textContent=task.text;$('reauditDecision').value='accept';$('reauditCard').value='';$('reauditReason').value='placed'}$('reauditStart').onclick=async()=>{try{reaudit=await api('/reaudit/start',{});reauditIndex=0;reauditAnswers=[];showReauditTask()}catch(e){$('reauditResult').textContent=e.message}};$('reauditNext').onclick=async()=>{const task=reaudit.tasks[reauditIndex];reauditAnswers.push({task_id:task.task_id,decision:{action:$('reauditDecision').value,card_id:$('reauditCard').value.trim()},reason_code:$('reauditReason').value});reauditIndex++;if(reauditIndex<reaudit.tasks.length){showReauditTask();return}try{const r=await api('/reaudit/finish',{session_id:reaudit.session_id,answers:reauditAnswers});$('reauditPanel').classList.add('hidden');$('reauditResult').textContent=`Ré-audit terminé : ${r.disagreements}/20 désaccords; ${r.file}.`;reaudit=null}catch(e){$('reauditResult').textContent=e.message}};
 updateStats();loadCurrent();
 </script></body></html>'''
+
+
+TRAIN_PAGE = r'''<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entraîner — Cerveau Éclair</title><style>body{margin:0;background:#10151d;color:#eff5fc;font:20px system-ui;display:grid;min-height:100vh;place-items:center}.panel{max-width:760px;padding:2rem;background:#1b2430;border:1px solid #405064;border-radius:18px}button{font:800 1.5rem system-ui;background:#15865b;color:white;border:0;border-radius:12px;padding:1rem 2rem;cursor:pointer}progress{width:100%;height:18px}#verdict{font-size:1.2rem;color:#9af0c1;min-height:3rem}.muted{color:#bbc9d9}</style><main class="panel"><h1>Entraîner · Cerveau Éclair</h1><p class="muted">Le jeu d’or reste séparé. Sous 150 textes annotés, seul un apprentissage de démonstration est exécuté et aucun score de qualité n’est affiché.</p><button id="start">Entraîner Éclair</button><p id="phase">Prêt.</p><progress id="progress" max="100" value="0"></progress><p id="verdict" aria-live="polite"></p><pre id="mistakes"></pre><p><a href="/" style="color:#9bd3ff">Retour à l’annotation</a></p></main><script>const $=id=>document.getElementById(id);async function poll(){try{const r=await fetch('/api/train/status');const s=await r.json();$('phase').textContent=s.phase;$('progress').value=s.progress;$('verdict').textContent=s.verdict||'';$('mistakes').textContent=(s.mistakes||[]).map(x=>JSON.stringify(x)).join('\n');if(s.running)setTimeout(poll,500);else $('start').disabled=false}catch(e){$('phase').textContent=e.message}}$('start').onclick=async()=>{ $('start').disabled=true;$('verdict').textContent='';try{await fetch('/api/train',{method:'POST'});poll()}catch(e){$('phase').textContent=e.message;$('start').disabled=false}};poll();</script></html>'''
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -69,6 +75,30 @@ class Handler(BaseHTTPRequestHandler):
     output: ClassVar[Path] = Path("data/annotations/annotations.jsonl")
     reaudit_min_age_days: ClassVar[int] = 3
     reaudit_sessions: ClassVar[dict[str, list[dict[str, object]]]] = {}
+    train_state: ClassVar[dict[str, Any]] = {"running": False, "phase": "Prêt.", "progress": 0,
+                                              "verdict": "", "mistakes": []}
+
+    def _train_worker(self) -> None:
+        try:
+            self.train_state.update(running=True, phase="Entraînement CPU…", progress=15, verdict="", mistakes=[])
+            model = train_eclair(self.queue.results_path, Path("models/eclair.json"))
+            self.train_state.update(phase="Évaluation gold…", progress=75)
+            if model["training_mode"] == "données de démonstration":
+                verdict = f"Données de démonstration — {model['annotated_texts']}/150 textes; aucun chiffre de qualité publié."
+                mistakes = []
+            else:
+                try:
+                    comparison = compare_gold(model, self.queue.root / "gold-pass-1.jsonl")
+                    delta = comparison["difference_points"]
+                    lead = "meilleur" if delta > 0 else "moins bon" if delta < 0 else "à égalité"
+                    verdict = f"{lead} de {abs(delta):.2f} points sur {comparison['examples']} décisions gold."
+                    mistakes = comparison["mistakes"]
+                except (ValueError, FileNotFoundError) as error:
+                    verdict = f"Modèle entraîné; verdict indisponible : {error}"
+                    mistakes = []
+            self.train_state.update(running=False, phase="Terminé.", progress=100, verdict=verdict, mistakes=mistakes)
+        except (ValueError, OSError, RuntimeError, json.JSONDecodeError) as error:
+            self.train_state.update(running=False, phase="Échec.", progress=0, verdict=str(error), mistakes=[])
 
     def eligible_for_reaudit(self) -> list[dict[str, object]]:
         if not self.output.exists():
@@ -162,6 +192,17 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if route == "/train":
+            body = TRAIN_PAGE.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if route == "/api/train/status":
+            return self._json(200, self.train_state)
         if route == "/api/stats":
             return self._json(200, self.queue.stats())
         if route == "/api/gold":
@@ -188,14 +229,27 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("Taille de requête invalide (maximum 2 Mo).")
             body = json.loads(self.rfile.read(length))
             route = urlparse(self.path).path
-            if route == "/reaudit/start":
+            if route == "/suggest":
+                text = body.get("text", "") if isinstance(body, dict) else ""
+                if not isinstance(text, str) or not text.strip():
+                    raise ValueError("Le texte à analyser est vide.")
+                result = {"candidates": suggest(text, self.atlas_root, self.lectura_root),
+                          "atlas_count": len(load_atlas_cards(self.atlas_root)),
+                          "reference_commit": "e563bbbdea5553ec62842a0e1a7b214bffeb1fd4"}
+            elif route == "/api/train":
+                if self.train_state.get("running"):
+                    raise ValueError("Un entraînement est déjà en cours.")
+                self.train_state.update(running=True, phase="Mise en file…", progress=5, verdict="", mistakes=[])
+                threading.Thread(target=self._train_worker, daemon=True).start()
+                result = {"started": True}
+            elif route == "/reaudit/start":
                 result = self._reaudit_start()
             elif route == "/reaudit/finish":
                 if not isinstance(body, dict):
                     raise ValueError("Corps de requête invalide.")
                 result = self._reaudit_finish(body)
             elif route == "/api/import":
-                n = self.queue.add_texts(body.get("text", ""), body.get("scope", "user"), body.get("source", "paste"))
+                n = self.queue.add_texts(body.get("text", ""), body.get("scope", "user"), body.get("source", "paste"), body.get("license", "à documenter"))
                 result = {"added": n}
             elif route == "/api/click":
                 result = {"selection": self.queue.click(body["text_id"], body["candidate"], body["placed"], body.get("reason", "unspecified"))}
@@ -206,15 +260,16 @@ class Handler(BaseHTTPRequestHandler):
                 result = self.queue.finish(body["text_id"], body["action"], body.get("elapsed_ms", 0), self._engine(item))
             elif route == "/api/candidates":
                 item = self.queue._find(self.queue.current()["id"])
-                found = search_candidates(body.get("text", item["text"]), self.atlas_root, self.lectura_root,
-                                          body.get("position"), body.get("query", ""))
+                found = search_candidates(body.get("text", item["text"]), body.get("position"),
+                                          self.atlas_root, self.lectura_root,
+                                          query_text=body.get("query", ""))
                 result = {"candidates": found[:5]}
             elif route == "/api/requeue":
                 self.queue.requeue(body["text_id"]); result = {"ok": True}
             elif route == "/api/gold/import":
                 texts = self.queue.split_texts(body.get("text", ""))
                 if len(texts) != 200: raise ValueError(f"Le jeu d’or doit contenir exactement 200 textes (reçu {len(texts)}).")
-                n = self.queue.add_texts(body["text"], scope="gold-pass-1", source="gold")
+                n = self.queue.add_texts(body["text"], scope="gold-pass-1", source="gold", license_name=body.get("license", "à documenter"))
                 result = {"added": n}
             elif route == "/api/gold/repeat":
                 n = self.queue.gold_repeat(); result = {"added": n}

@@ -59,7 +59,7 @@ class AnnotationQueue:
 
         return [part.strip() for part in re.split(r"\n\s*\n+", text) if part.strip()]
 
-    def add_texts(self, text: str, scope: str = "user", source: str = "paste") -> int:
+    def add_texts(self, text: str, scope: str = "user", source: str = "paste", license_name: str = "à documenter") -> int:
         parts = self.split_texts(text)
         if not parts:
             raise ValueError("Aucun texte trouvé. Séparez les passages par une ligne vide.")
@@ -69,7 +69,7 @@ class AnnotationQueue:
             for part in parts:
                 self.state["items"].append({
                     "id": uuid.uuid4().hex, "text": part, "scope": scope, "source": source,
-                    "status": "pending", "selections": {}, "history": [],
+                    "license": license_name.strip() or "à documenter", "status": "pending", "selections": {}, "history": [],
                     "created_at": datetime.now(timezone.utc).isoformat(),
                 })
             self.state["active_scope"] = scope
@@ -158,6 +158,8 @@ class AnnotationQueue:
                             "placed" if choice["placed"] else
                             "not_selected" if choice.get("kind") == "unselected" else "refused")
                 decisions.append({"candidate_id": candidate_id, "title": candidate.get("title", ""),
+                                  "triggers": candidate.get("triggers", []),
+                                  "engine_placed": bool(candidate.get("engine_placed")),
                                   "decision": decision, "reason": choice.get("reason", "unspecified"),
                                   "start": candidate.get("start"), "end": candidate.get("end"),
                                   "score": candidate.get("score")})
@@ -229,6 +231,7 @@ class AnnotationQueue:
             pending = [item for item in self.state["items"] if item["scope"] == "gold-pass-2" and item["status"] == "pending"]
             for item, row in zip(pending[-n:], rows, strict=True):
                 item["gold_key"] = row.get("gold_key", row["text_id"])
+                item["license"] = row.get("source", {}).get("license", "à documenter")
             self._persist()
         return n
 
@@ -261,10 +264,15 @@ class AnnotationQueue:
 
     def _base_record(self, item: dict[str, Any], decisions: list[dict[str, Any]], action: str, elapsed_ms: int) -> dict[str, Any]:
         now = datetime.now(timezone.utc).isoformat()
+        source_kind = "gold" if item["scope"].startswith("gold-") else item.get("source", "paste")
+        reason_code = next((d["reason"] for d in decisions if d["decision"] == "refused" and d["reason"] in REASONS), "placed")
+        source = {"kind": source_kind, "license": item.get("license", "à documenter")}
         return {"schema_version": "1.0", "text_id": item["id"], "gold_key": item.get("gold_key", item["id"]), "text": item["text"],
-                "scope": item["scope"], "decision": action, "placements": decisions,
+                "scope": item["scope"], "decision": {"action": action}, "placements": decisions,
                 "context_mode": "auto", "date": date.today().isoformat(), "completed_at": now,
-                "elapsed_ms": max(0, int(elapsed_ms)), "source": item.get("source", "paste")}
+                "elapsed_ms": max(0, int(elapsed_ms)), "candidates": decisions,
+                "reason_code": reason_code, "reason": "Décision issue des placements candidat par candidat.",
+                "annotator": "local", "source": source}
 
     def _append(self, path: Path, record: dict[str, Any]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)

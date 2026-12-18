@@ -1,0 +1,34 @@
+{
+  "model": "cerveau-eclair-linear-v1",
+  "reference_commit": "e563bbbdea5553ec62842a0e1a7b214bffeb1fd4",
+  "features": [
+    "trigger_strength",
+    "theme_context",
+    "subject_role",
+    "simple_mention",
+    "recent_repeat",
+    "distance_previous",
+    "context_auto",
+    "context_technique",
+    "context_recit",
+    "banal_words"
+  ],
+  "bias": 0.50660157,
+  "weights": {
+    "trigger_strength": 0.25990291,
+    "theme_context": 0.25990291,
+    "subject_role": 0.58756596,
+    "simple_mention": -3.7512787,
+    "recent_repeat": 0.0,
+    "distance_previous": 0.25990291,
+    "context_auto": 0.25990291,
+    "context_technique": 0.0,
+    "context_recit": 0.0,
+    "banal_words": 0.10980221
+  },
+  "threshold": 0.5,
+  "training_mode": "données de démonstration",
+  "annotated_texts": 0,
+  "training_examples": 12,
+  "quality_metrics": null
+}

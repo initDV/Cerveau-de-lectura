@@ -219,17 +219,21 @@ def analyze(
 
 
 def search_candidates(
-    text: str, position: int, atlas_dir: str | Path, lectura_root: str | Path, limit: int = 5
+    text: str, position: int | None, atlas_dir: str | Path, lectura_root: str | Path,
+    limit: int = 5, query_text: str = ""
 ) -> list[dict[str, Any]]:
     """Classe cinq fiches candidates par accroches pertinentes autour du mot cliqué."""
     cards = load_atlas_cards(atlas_dir)
     ref = _load_reference(Path(lectura_root).expanduser())
+    position = position if isinstance(position, int) else 0
     lower = max(text.rfind(mark, 0, max(0, position)) for mark in (".", "!", "?", "\n")) + 1
     stops = [text.find(mark, position) for mark in (".", "!", "?", "\n") if text.find(mark, position) >= 0]
     upper = min(stops) if stops else len(text)
     snippet = text[lower:upper]
     query = set(ref.norm(snippet)) - ref.STOPWORDS - ref.BANAL
-    clicked = set(ref.norm(text[position:position + 80].split()[0])) if position < len(text) else set()
+    query.update(set(ref.norm(query_text)) - ref.STOPWORDS - ref.BANAL)
+    clicked_tokens = text[position:position + 80].split()
+    clicked = set(ref.norm(clicked_tokens[0])) if clicked_tokens else set()
     ranked = []
     for card in cards:
         title_tokens = set(ref.norm(card["title"]))

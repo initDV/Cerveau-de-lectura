@@ -8,6 +8,7 @@ import pytest
 
 from cerveau.annotation_queue import AnnotationQueue
 from cerveau.annoter import PAGE, Handler
+from tools.donnees.pipeline import read_jsonl
 
 
 def test_annotation_page_has_click_workflow_and_no_remote_assets():
@@ -30,6 +31,18 @@ def test_queue_export_decisions_only_after_explicit_validation(tmp_path):
     assert row["elapsed_ms"] == 4100
     assert row["placements"][0]["decision"] == "refused"
     assert row["placements"][0]["reason"] == "simple_mention"
+
+
+def test_click_export_is_readable_by_data_pipeline_when_license_is_documented(tmp_path):
+    queue = AnnotationQueue(tmp_path)
+    queue.add_texts("Le TLB traduit une adresse.", license_name="CC-BY-4.0")
+    item = queue.current()
+    candidate = {"card_id": "tlb", "title": "TLB", "triggers": ["TLB"],
+                 "engine_placed": True, "start": 3, "end": 6}
+    queue.finish(item["id"], "all_good", 900, [candidate])
+    rows = read_jsonl(queue.results_path)
+    assert rows[0]["placements"][0]["decision"] == "placed"
+    assert rows[0]["source"]["license"] == "CC-BY-4.0"
 
 
 def test_queue_does_not_save_when_skipped_or_difficult(tmp_path):

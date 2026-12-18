@@ -1,4 +1,4 @@
-.PHONY: test lint eval data
+.PHONY: test lint eval data eclair diagnostic
 PYTHON ?= python
 LECTURA_REFERENCE_DIR ?= reference/lectura-planificateur
 
@@ -13,4 +13,10 @@ eval:
 	$(PYTHON) tools/eval/reference.py --lectura-root "$(LECTURA_REFERENCE_DIR)"
 
 data:
-	$(PYTHON) tools/donnees/pipeline.py --input data/annotations.jsonl --gold data/gold/or.jsonl --output data/splits --seed 20261217
+	$(PYTHON) tools/donnees/pipeline.py --input data/annotations/annotations.jsonl --gold data/annotations/gold-pass-1.jsonl --output data/splits --seed 20261217
+
+eclair:
+	$(PYTHON) -m cerveau.eclair --input data/annotations/annotations.jsonl --output models/eclair.json
+
+diagnostic:
+	$(PYTHON) tools/donnees/diagnostic.py --input data/annotations/annotations.jsonl --output data/annotations/dataset-diagnostic.json
