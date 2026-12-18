@@ -18,7 +18,7 @@ def test_demo_import_is_not_recycled_and_real_counter_excludes_demo(tmp_path):
     candidate = {"card_id": "demo", "title": "Demo", "engine_placed": True}
     queue.finish(item["id"], "all_good", 500, [candidate])
     counts = queue.stats()["annotation_counts"]
-    assert counts == {"user": 0, "demo": 1}
+    assert counts["user"] == 0 and counts["demo"] == 1
 
 
 def test_train_page_posts_json_and_reports_http_errors():
@@ -26,6 +26,7 @@ def test_train_page_posts_json_and_reports_http_errors():
     assert "if(!r.ok)throw Error" in TRAIN_PAGE
     assert "annotation_counts.user" in TRAIN_PAGE
     assert "annotation_counts.demo" in TRAIN_PAGE
+    assert "annotation_counts.backlog" in TRAIN_PAGE
     assert "id=\"back\"" in TRAIN_PAGE
     assert "window.location.assign(new URL('/',window.location.href).href)" in TRAIN_PAGE
 

@@ -216,10 +216,15 @@ class AnnotationQueue:
         for scope in ("user", "demo"):
             result_path = self.results_path if scope == "user" else self.root / "demo.jsonl"
             if result_path.exists():
-                annotation_counts[scope] = sum(1 for line in result_path.read_text(encoding="utf-8").splitlines()
-                                               if line.strip())
+                entries = [json.loads(line) for line in result_path.read_text(encoding="utf-8").splitlines()
+                           if line.strip()]
+                annotation_counts[scope] = sum(1 for row in entries
+                                               if scope == "demo" or row.get("statut") == "valide")
             else:
                 annotation_counts[scope] = 0
+        backlog_path = self.root.parent / "backlog" / "manque_catalogue.jsonl"
+        annotation_counts["backlog"] = (sum(1 for line in backlog_path.read_text(encoding="utf-8").splitlines()
+                                             if line.strip()) if backlog_path.exists() else 0)
         return {"done_today": total, "average_seconds": round(avg / 1000, 1),
                 "goal": 150, "progress_percent": min(100, round(total * 100 / 150)),
                 "annotation_counts": annotation_counts, "queue": self.progress()}
@@ -288,7 +293,7 @@ class AnnotationQueue:
         reason_code = next((d["reason"] for d in decisions if d["decision"] == "refused" and d["reason"] in REASONS), "placed")
         source = {"kind": source_kind, "license": item.get("license", "à documenter")}
         return {"schema_version": "1.0", "text_id": item["id"], "gold_key": item.get("gold_key", item["id"]), "text": item["text"],
-                "scope": item["scope"], "decision": {"action": action}, "placements": decisions,
+                "scope": item["scope"], "statut": "valide", "decision": {"action": action}, "placements": decisions,
                 "context_mode": "auto", "date": date.today().isoformat(), "completed_at": now,
                 "elapsed_ms": max(0, int(elapsed_ms)), "candidates": decisions,
                 "reason_code": reason_code, "reason": "Décision issue des placements candidat par candidat.",

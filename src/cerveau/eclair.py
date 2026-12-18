@@ -123,9 +123,10 @@ def _read_examples(path: Path) -> tuple[list[tuple[str, dict[str, Any], str, int
         if not line.strip():
             continue
         row = json.loads(line)
-        if row.get("scope") != "user":
+        if row.get("scope") != "user" or row.get("statut") != "valide":
             continue
         real_texts.add(row.get("text_id", row.get("text", "")))
+        row_examples = 0
         for item in row.get("placements", []):
             decision = item.get("decision")
             if decision not in {"placed", "added", "refused", "not_selected"}:
@@ -135,6 +136,14 @@ def _read_examples(path: Path) -> tuple[list[tuple[str, dict[str, Any], str, int
                          "start": item.get("start", 0), "end": item.get("end", 0)}
             rows.append((row["text"], candidate, row.get("context_mode", "auto"),
                          int(decision in {"placed", "added"})))
+            row_examples += 1
+        if row_examples == 0:
+            top_decision = row.get("decision", {})
+            action = top_decision.get("action") if isinstance(top_decision, dict) else top_decision
+            if action in {"reject", "all_good", "corrected"}:
+                rows.append((row["text"], {"card_id": "", "title": "", "triggers": [],
+                                            "start": 0, "end": 0},
+                             row.get("context_mode", "auto"), 0))
     return rows, len(real_texts)
 
 
@@ -162,12 +171,9 @@ def _fit(examples: list[tuple[str, dict[str, Any], str, int]]) -> tuple[float, d
 
 def train(annotation_path: Path, output_path: Path, demo_path: Path | None = None) -> dict[str, Any]:
     examples, text_count = _read_examples(annotation_path)
-    demo_mode = text_count < 150
+    demo_mode = not examples
     if demo_mode:
         examples = _examples()
-    elif demo_path and demo_path.exists():
-        # Explicitly ignore demo rows once sufficient human annotations exist.
-        pass
     if not examples:
         raise ValueError("Aucun exemple d’entraînement valide.")
     bias, weights = _fit(examples)
@@ -175,7 +181,8 @@ def train(annotation_path: Path, output_path: Path, demo_path: Path | None = Non
              "bias": round(bias, 8), "weights": weights, "threshold": 0.5,
              "training_mode": "données de démonstration" if demo_mode else "annotations humaines",
              "annotated_texts": text_count, "training_examples": len(examples),
-             "quality_metrics": None if demo_mode else "à évaluer sur le jeu d’or indépendant"}
+             "small_sample_warning": (not demo_mode and text_count < 150),
+             "quality_metrics": None if demo_mode or text_count < 150 else "à évaluer sur le jeu d’or indépendant"}
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return model
@@ -225,11 +232,13 @@ def main() -> None:
     model = train(args.input, args.output)
     print(f"Cerveau Éclair entraîné : {model['training_mode']} ; {model['training_examples']} exemples ; {args.output}")
     if model["training_mode"] == "données de démonstration":
-        print(f"Données de démonstration — données annotées : {model['annotated_texts']}/150. Aucun chiffre de qualité n’est calculé.")
+        print(f"Données de démonstration — données annotées : {model['annotated_texts']}. Aucun chiffre de qualité n’est calculé.")
         if args.compare_gold:
-            print("Données de démonstration — verdict interdit, entraînez avec au moins 150 textes réels.")
+            print("Données de démonstration — verdict interdit; fournissez des annotations humaines admissibles.")
     else:
-        print(f"{model['annotated_texts']} textes annotés.")
+        print(f"{model['annotated_texts']} textes utilisateur validés utilisés.")
+        if model["small_sample_warning"]:
+            print("Petit échantillon : aucune métrique de qualité ne sera revendiquée sans évaluation gold indépendante.")
         if args.compare_gold:
             result = compare_gold(model, args.compare_gold)
             lead = "meilleur" if result["difference_points"] > 0 else "moins bon" if result["difference_points"] < 0 else "à égalité"

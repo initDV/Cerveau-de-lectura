@@ -30,7 +30,7 @@ def diagnose(path: Path, target_texts: int = 300) -> dict[str, Any]:
     count = len({row.get("text_id", row.get("text")) for row in user})
     priorities = []
     if count < 150:
-        priorities.append(f"Annoter {150-count} texte(s) utilisateur supplémentaires avant un entraînement réel d’Éclair.")
+        priorities.append(f"Annoter {150-count} texte(s) utilisateur supplémentaires pour atteindre le repère de 150 textes d’Éclair.")
     if count < target_texts:
         priorities.append(f"Continuer jusqu’à {target_texts} textes pour le lot de départ Lite.")
     if len(set(licenses) - {"non renseignée", "à documenter", "unknown", "inconnue"}) == 0:

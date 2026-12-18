@@ -12,6 +12,8 @@ venv/
 *.bin
 data/annotations.jsonl
 data/annotations/
+data/backlog/
+models/eclair.json
 data/reannotations.jsonl
 data/splits/
 data/gold/*.jsonl
