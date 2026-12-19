@@ -34,9 +34,15 @@ def test_read_phrases_ignores_headers_and_preserves_groups(tmp_path):
 def test_gold_targets_allow_explicit_no_card(tmp_path):
     targets = tmp_path / "cibles.json"
     targets.write_text(
-        json.dumps({"expected_by_line": {"2": ["cpu-024"], "4": []}}), encoding="utf-8"
+        json.dumps({
+            "expected_by_line": {
+                "2": ["cpu-024"],
+                "4": [],
+                "7": {"status": "indeterminate"},
+            }
+        }), encoding="utf-8"
     )
-    assert _load_gold_targets(targets) == {2: ["cpu-024"], 4: []}
+    assert _load_gold_targets(targets) == {2: ["cpu-024"], 4: [], 7: None}
 
 
 def test_card_representations_and_neighbor_density():
@@ -68,7 +74,7 @@ def test_run_benchmark_writes_separate_indexes_and_full_precision_records(tmp_pa
     output = tmp_path / "out"
     report = run_benchmark(
         phrases, output, atlas, active_index, encoder, k_neighbors=1,
-        gold_targets={2: ["cpu-024"]},
+        gold_targets={2: ["cpu-024"], 4: []},
     )
     assert report["phrase_count"] == 2
     assert report["group_counts"]["A"] == 1
@@ -78,8 +84,11 @@ def test_run_benchmark_writes_separate_indexes_and_full_precision_records(tmp_pa
     assert "dégrade" in report["experiments"]["champs_max"]
     assert len(list(output.glob("index-*.json"))) == 4
     assert len(report["variants"]["titre"]["base"]["phrases"][0]["top10"]) == 3
-    assert report["variants"]["champs_max"]["base"]["gold_evaluation"]["phrases_scored"] == 1
+    assert report["variants"]["champs_max"]["base"]["gold_evaluation"]["targetable_phrases_scored"] == 1
     assert report["variants"]["champs_max"]["base"]["gold_evaluation"]["top3_hits"] == 1
+    assert report["variants"]["titre"]["base"]["gold_evaluation"]["no_card_top3_proposals"] == 3
+    no_card = report["variants"]["titre"]["base"]["gold_evaluation"]["no_card_phrases"][0]
+    assert no_card["decision"] == "à vérifier"
     assert report["variants"]["champs_max"]["base"]["phrases"][0]["top10"][0]["winning_field"]
     assert report["variants"]["titre"]["base"]["phrases"][0]["top10"][0]["score_raw"] <= 1
     assert active_index.read_bytes() == active_before

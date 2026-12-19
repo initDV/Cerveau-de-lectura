@@ -18,13 +18,14 @@ Aucune phrase n’est générée dans ce protocole : Rak fournit les phrases et 
 
 `phrases-dev-2.txt`: une phrase par ligne. Des lignes de groupe `# A - …` sont permises et sont ignorées comme requêtes; elles conservent le groupe associé. Les numéros de ligne utilisés dans le fichier de cibles sont les **numéros physiques** du fichier, en comptant les en-têtes et lignes vides.
 
-`cibles-dev-2.json`: associer chaque ligne de phrase à une liste d’IDs Atlas exacts ou à leurs préfixes stables. Une liste vide `[]` désigne explicitement un cas sans fiche pertinente; ce cas comptera comme non retrouvé par le moteur de recherche et sera rapporté séparément. Exemple de structure (illustration de format seulement, pas des cibles réelles) :
+`cibles-dev-2.json`: associer chaque ligne de phrase à une liste d’IDs Atlas exacts ou à leurs préfixes stables. Une liste vide `[]` désigne explicitement un cas sans fiche pertinente; les propositions top-3 seront comptées séparément et la décision reste « à vérifier ». Un cas indécidable est représenté par `{"status":"indeterminate"}` et exclu des métriques top-1/top-3, avec son compte rapporté à part. Exemple de structure (illustration de format seulement, pas des cibles réelles) :
 
 ```json
 {
   "expected_by_line": {
     "2": ["cpu-024-cycle-instruction"],
     "3": ["info-084", "info-085"],
+    "4": {"status": "indeterminate"},
     "5": []
   }
 }
