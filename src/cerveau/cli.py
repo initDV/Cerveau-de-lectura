@@ -10,6 +10,11 @@ from pathlib import Path
 
 
 def _add_e5_commands(subparsers: argparse._SubParsersAction) -> None:
+    tokens = subparsers.add_parser("tokens-reference", help="exporter les IDs du tokenizer épinglé en JSONL")
+    tokens.add_argument("--tokenizer", type=Path, required=True)
+    tokens.add_argument("--phrases", type=Path, required=True)
+    tokens.add_argument("--sortie", type=Path, required=True)
+
     build = subparsers.add_parser("index-build", help="construire ou mettre à jour l'index E5 local")
     build.add_argument("--atlas-dir", type=Path, required=True)
     build.add_argument("--index", type=Path, required=True)
@@ -218,7 +223,12 @@ def main() -> None:
     annotate.add_argument("--lectura-root", default="reference/lectura-planificateur")
     _add_e5_commands(subparsers)
     args = parser.parse_args()
-    if args.command == "annoter":
+    if args.command == "tokens-reference":
+        from cerveau.tokens_reference import export_reference
+
+        result = export_reference(args.tokenizer, args.phrases, args.sortie)
+        print(json.dumps(result, ensure_ascii=False))
+    elif args.command == "annoter":
         from cerveau.annoter import main as annotate_main
 
         sys.argv = [

@@ -1,0 +1,302 @@
+{"id":"ref-001","text":"Le processeur exécute les instructions en plusieurs étapes."}
+{"id":"ref-002","text":"D'après le document, le processeur exécute les instructions en plusieurs étapes."}
+{"id":"ref-003","text":"À retenir : le processeur exécute les instructions en plusieurs étapes."}
+{"id":"ref-004","text":"Pourquoi ? Parce que le processeur exécute les instructions en plusieurs étapes."}
+{"id":"ref-005","text":"La mémoire cache réduit le temps d'accès aux données utilisées récemment."}
+{"id":"ref-006","text":"D'après le document, la mémoire cache réduit le temps d'accès aux données utilisées récemment."}
+{"id":"ref-007","text":"À retenir : la mémoire cache réduit le temps d'accès aux données utilisées récemment."}
+{"id":"ref-008","text":"Pourquoi ? Parce que la mémoire cache réduit le temps d'accès aux données utilisées récemment."}
+{"id":"ref-009","text":"Le compilateur traduit le code source en instructions exécutables."}
+{"id":"ref-010","text":"D'après le document, le compilateur traduit le code source en instructions exécutables."}
+{"id":"ref-011","text":"À retenir : le compilateur traduit le code source en instructions exécutables."}
+{"id":"ref-012","text":"Pourquoi ? Parce que le compilateur traduit le code source en instructions exécutables."}
+{"id":"ref-013","text":"Un commit Git enregistre un instantané de l'état du dépôt."}
+{"id":"ref-014","text":"D'après le document, un commit git enregistre un instantané de l'état du dépôt."}
+{"id":"ref-015","text":"À retenir : un commit git enregistre un instantané de l'état du dépôt."}
+{"id":"ref-016","text":"Pourquoi ? Parce que un commit git enregistre un instantané de l'état du dépôt."}
+{"id":"ref-017","text":"Le serveur vérifie le certificat avant d'établir la connexion TLS."}
+{"id":"ref-018","text":"D'après le document, le serveur vérifie le certificat avant d'établir la connexion TLS."}
+{"id":"ref-019","text":"À retenir : le serveur vérifie le certificat avant d'établir la connexion TLS."}
+{"id":"ref-020","text":"Pourquoi ? Parce que le serveur vérifie le certificat avant d'établir la connexion TLS."}
+{"id":"ref-021","text":"Une API REST échange des ressources au moyen de requêtes HTTP."}
+{"id":"ref-022","text":"D'après le document, une api rest échange des ressources au moyen de requêtes HTTP."}
+{"id":"ref-023","text":"À retenir : une api rest échange des ressources au moyen de requêtes HTTP."}
+{"id":"ref-024","text":"Pourquoi ? Parce que une api rest échange des ressources au moyen de requêtes HTTP."}
+{"id":"ref-025","text":"La base de données applique une transaction de manière atomique."}
+{"id":"ref-026","text":"D'après le document, la base de données applique une transaction de manière atomique."}
+{"id":"ref-027","text":"À retenir : la base de données applique une transaction de manière atomique."}
+{"id":"ref-028","text":"Pourquoi ? Parce que la base de données applique une transaction de manière atomique."}
+{"id":"ref-029","text":"Le routeur transmet chaque paquet vers le prochain saut."}
+{"id":"ref-030","text":"D'après le document, le routeur transmet chaque paquet vers le prochain saut."}
+{"id":"ref-031","text":"À retenir : le routeur transmet chaque paquet vers le prochain saut."}
+{"id":"ref-032","text":"Pourquoi ? Parce que le routeur transmet chaque paquet vers le prochain saut."}
+{"id":"ref-033","text":"Le pare-feu filtre les connexions selon une politique définie."}
+{"id":"ref-034","text":"D'après le document, le pare-feu filtre les connexions selon une politique définie."}
+{"id":"ref-035","text":"À retenir : le pare-feu filtre les connexions selon une politique définie."}
+{"id":"ref-036","text":"Pourquoi ? Parce que le pare-feu filtre les connexions selon une politique définie."}
+{"id":"ref-037","text":"Le conteneur isole le processus sans émuler un système complet."}
+{"id":"ref-038","text":"D'après le document, le conteneur isole le processus sans émuler un système complet."}
+{"id":"ref-039","text":"À retenir : le conteneur isole le processus sans émuler un système complet."}
+{"id":"ref-040","text":"Pourquoi ? Parce que le conteneur isole le processus sans émuler un système complet."}
+{"id":"ref-041","text":"Le système d'exploitation attribue du temps processeur aux tâches prêtes."}
+{"id":"ref-042","text":"D'après le document, le système d'exploitation attribue du temps processeur aux tâches prêtes."}
+{"id":"ref-043","text":"À retenir : le système d'exploitation attribue du temps processeur aux tâches prêtes."}
+{"id":"ref-044","text":"Pourquoi ? Parce que le système d'exploitation attribue du temps processeur aux tâches prêtes."}
+{"id":"ref-045","text":"Le noyau contrôle l'accès aux périphériques."}
+{"id":"ref-046","text":"D'après le document, le noyau contrôle l'accès aux périphériques."}
+{"id":"ref-047","text":"À retenir : le noyau contrôle l'accès aux périphériques."}
+{"id":"ref-048","text":"Pourquoi ? Parce que le noyau contrôle l'accès aux périphériques."}
+{"id":"ref-049","text":"Le DNS associe un nom de domaine à une adresse IP."}
+{"id":"ref-050","text":"D'après le document, le dns associe un nom de domaine à une adresse IP."}
+{"id":"ref-051","text":"À retenir : le dns associe un nom de domaine à une adresse IP."}
+{"id":"ref-052","text":"Pourquoi ? Parce que le dns associe un nom de domaine à une adresse IP."}
+{"id":"ref-053","text":"Le chiffrement asymétrique utilise une paire de clés distinctes."}
+{"id":"ref-054","text":"D'après le document, le chiffrement asymétrique utilise une paire de clés distinctes."}
+{"id":"ref-055","text":"À retenir : le chiffrement asymétrique utilise une paire de clés distinctes."}
+{"id":"ref-056","text":"Pourquoi ? Parce que le chiffrement asymétrique utilise une paire de clés distinctes."}
+{"id":"ref-057","text":"Une clé publique peut être partagée sans révéler la clé privée."}
+{"id":"ref-058","text":"D'après le document, une clé publique peut être partagée sans révéler la clé privée."}
+{"id":"ref-059","text":"À retenir : une clé publique peut être partagée sans révéler la clé privée."}
+{"id":"ref-060","text":"Pourquoi ? Parce que une clé publique peut être partagée sans révéler la clé privée."}
+{"id":"ref-061","text":"Le chiffrement symétrique utilise la même clé pour chiffrer et déchiffrer."}
+{"id":"ref-062","text":"D'après le document, le chiffrement symétrique utilise la même clé pour chiffrer et déchiffrer."}
+{"id":"ref-063","text":"À retenir : le chiffrement symétrique utilise la même clé pour chiffrer et déchiffrer."}
+{"id":"ref-064","text":"Pourquoi ? Parce que le chiffrement symétrique utilise la même clé pour chiffrer et déchiffrer."}
+{"id":"ref-065","text":"Le protocole QUIC transporte plusieurs flux sur une connexion chiffrée."}
+{"id":"ref-066","text":"D'après le document, le protocole quic transporte plusieurs flux sur une connexion chiffrée."}
+{"id":"ref-067","text":"À retenir : le protocole quic transporte plusieurs flux sur une connexion chiffrée."}
+{"id":"ref-068","text":"Pourquoi ? Parce que le protocole quic transporte plusieurs flux sur une connexion chiffrée."}
+{"id":"ref-069","text":"Le cache HTTP réutilise une réponse encore valide."}
+{"id":"ref-070","text":"D'après le document, le cache http réutilise une réponse encore valide."}
+{"id":"ref-071","text":"À retenir : le cache http réutilise une réponse encore valide."}
+{"id":"ref-072","text":"Pourquoi ? Parce que le cache http réutilise une réponse encore valide."}
+{"id":"ref-073","text":"Le navigateur vérifie le nom d'hôte du certificat."}
+{"id":"ref-074","text":"D'après le document, le navigateur vérifie le nom d'hôte du certificat."}
+{"id":"ref-075","text":"À retenir : le navigateur vérifie le nom d'hôte du certificat."}
+{"id":"ref-076","text":"Pourquoi ? Parce que le navigateur vérifie le nom d'hôte du certificat."}
+{"id":"ref-077","text":"Le journal système consigne les événements utiles au diagnostic."}
+{"id":"ref-078","text":"D'après le document, le journal système consigne les événements utiles au diagnostic."}
+{"id":"ref-079","text":"À retenir : le journal système consigne les événements utiles au diagnostic."}
+{"id":"ref-080","text":"Pourquoi ? Parce que le journal système consigne les événements utiles au diagnostic."}
+{"id":"ref-081","text":"La racine absorbe l'eau et les sels minéraux du sol."}
+{"id":"ref-082","text":"D'après le document, la racine absorbe l'eau et les sels minéraux du sol."}
+{"id":"ref-083","text":"À retenir : la racine absorbe l'eau et les sels minéraux du sol."}
+{"id":"ref-084","text":"Pourquoi ? Parce que la racine absorbe l'eau et les sels minéraux du sol."}
+{"id":"ref-085","text":"Le xylème transporte l'eau vers les parties aériennes de la plante."}
+{"id":"ref-086","text":"D'après le document, le xylème transporte l'eau vers les parties aériennes de la plante."}
+{"id":"ref-087","text":"À retenir : le xylème transporte l'eau vers les parties aériennes de la plante."}
+{"id":"ref-088","text":"Pourquoi ? Parce que le xylème transporte l'eau vers les parties aériennes de la plante."}
+{"id":"ref-089","text":"La photosynthèse convertit l'énergie lumineuse en énergie chimique."}
+{"id":"ref-090","text":"D'après le document, la photosynthèse convertit l'énergie lumineuse en énergie chimique."}
+{"id":"ref-091","text":"À retenir : la photosynthèse convertit l'énergie lumineuse en énergie chimique."}
+{"id":"ref-092","text":"Pourquoi ? Parce que la photosynthèse convertit l'énergie lumineuse en énergie chimique."}
+{"id":"ref-093","text":"Une cellule contient des structures spécialisées."}
+{"id":"ref-094","text":"D'après le document, une cellule contient des structures spécialisées."}
+{"id":"ref-095","text":"À retenir : une cellule contient des structures spécialisées."}
+{"id":"ref-096","text":"Pourquoi ? Parce que une cellule contient des structures spécialisées."}
+{"id":"ref-097","text":"Le cœur propulse le sang dans la circulation."}
+{"id":"ref-098","text":"D'après le document, le cœur propulse le sang dans la circulation."}
+{"id":"ref-099","text":"À retenir : le cœur propulse le sang dans la circulation."}
+{"id":"ref-100","text":"Pourquoi ? Parce que le cœur propulse le sang dans la circulation."}
+{"id":"ref-101","text":"Les globules rouges transportent une grande partie de l'oxygène."}
+{"id":"ref-102","text":"D'après le document, les globules rouges transportent une grande partie de l'oxygène."}
+{"id":"ref-103","text":"À retenir : les globules rouges transportent une grande partie de l'oxygène."}
+{"id":"ref-104","text":"Pourquoi ? Parce que les globules rouges transportent une grande partie de l'oxygène."}
+{"id":"ref-105","text":"Un écosystème réunit des organismes et leur milieu."}
+{"id":"ref-106","text":"D'après le document, un écosystème réunit des organismes et leur milieu."}
+{"id":"ref-107","text":"À retenir : un écosystème réunit des organismes et leur milieu."}
+{"id":"ref-108","text":"Pourquoi ? Parce que un écosystème réunit des organismes et leur milieu."}
+{"id":"ref-109","text":"La pluie alimente les rivières et les nappes phréatiques."}
+{"id":"ref-110","text":"D'après le document, la pluie alimente les rivières et les nappes phréatiques."}
+{"id":"ref-111","text":"À retenir : la pluie alimente les rivières et les nappes phréatiques."}
+{"id":"ref-112","text":"Pourquoi ? Parce que la pluie alimente les rivières et les nappes phréatiques."}
+{"id":"ref-113","text":"Le bassin versant rassemble les eaux qui s'écoulent vers un même cours d'eau."}
+{"id":"ref-114","text":"D'après le document, le bassin versant rassemble les eaux qui s'écoulent vers un même cours d'eau."}
+{"id":"ref-115","text":"À retenir : le bassin versant rassemble les eaux qui s'écoulent vers un même cours d'eau."}
+{"id":"ref-116","text":"Pourquoi ? Parce que le bassin versant rassemble les eaux qui s'écoulent vers un même cours d'eau."}
+{"id":"ref-117","text":"Une faille peut être à l'origine d'un séisme."}
+{"id":"ref-118","text":"D'après le document, une faille peut être à l'origine d'un séisme."}
+{"id":"ref-119","text":"À retenir : une faille peut être à l'origine d'un séisme."}
+{"id":"ref-120","text":"Pourquoi ? Parce que une faille peut être à l'origine d'un séisme."}
+{"id":"ref-121","text":"La médiane partage une série ordonnée en deux groupes de même effectif."}
+{"id":"ref-122","text":"D'après le document, la médiane partage une série ordonnée en deux groupes de même effectif."}
+{"id":"ref-123","text":"À retenir : la médiane partage une série ordonnée en deux groupes de même effectif."}
+{"id":"ref-124","text":"Pourquoi ? Parce que la médiane partage une série ordonnée en deux groupes de même effectif."}
+{"id":"ref-125","text":"L'écart-type mesure la dispersion autour de la moyenne."}
+{"id":"ref-126","text":"D'après le document, l'écart-type mesure la dispersion autour de la moyenne."}
+{"id":"ref-127","text":"À retenir : l'écart-type mesure la dispersion autour de la moyenne."}
+{"id":"ref-128","text":"Pourquoi ? Parce que l'écart-type mesure la dispersion autour de la moyenne."}
+{"id":"ref-129","text":"Une fraction représente une partie d'un tout."}
+{"id":"ref-130","text":"D'après le document, une fraction représente une partie d'un tout."}
+{"id":"ref-131","text":"À retenir : une fraction représente une partie d'un tout."}
+{"id":"ref-132","text":"Pourquoi ? Parce que une fraction représente une partie d'un tout."}
+{"id":"ref-133","text":"Le périmètre correspond à la longueur du contour d'une figure."}
+{"id":"ref-134","text":"D'après le document, le périmètre correspond à la longueur du contour d'une figure."}
+{"id":"ref-135","text":"À retenir : le périmètre correspond à la longueur du contour d'une figure."}
+{"id":"ref-136","text":"Pourquoi ? Parce que le périmètre correspond à la longueur du contour d'une figure."}
+{"id":"ref-137","text":"Une équation exprime une égalité entre deux membres."}
+{"id":"ref-138","text":"D'après le document, une équation exprime une égalité entre deux membres."}
+{"id":"ref-139","text":"À retenir : une équation exprime une égalité entre deux membres."}
+{"id":"ref-140","text":"Pourquoi ? Parce que une équation exprime une égalité entre deux membres."}
+{"id":"ref-141","text":"Le graphique présente l'évolution des mesures au fil du temps."}
+{"id":"ref-142","text":"D'après le document, le graphique présente l'évolution des mesures au fil du temps."}
+{"id":"ref-143","text":"À retenir : le graphique présente l'évolution des mesures au fil du temps."}
+{"id":"ref-144","text":"Pourquoi ? Parce que le graphique présente l'évolution des mesures au fil du temps."}
+{"id":"ref-145","text":"Le thermomètre indique une température en degrés Celsius."}
+{"id":"ref-146","text":"D'après le document, le thermomètre indique une température en degrés Celsius."}
+{"id":"ref-147","text":"À retenir : le thermomètre indique une température en degrés Celsius."}
+{"id":"ref-148","text":"Pourquoi ? Parce que le thermomètre indique une température en degrés Celsius."}
+{"id":"ref-149","text":"La balance affiche une masse en grammes ou en kilogrammes."}
+{"id":"ref-150","text":"D'après le document, la balance affiche une masse en grammes ou en kilogrammes."}
+{"id":"ref-151","text":"À retenir : la balance affiche une masse en grammes ou en kilogrammes."}
+{"id":"ref-152","text":"Pourquoi ? Parce que la balance affiche une masse en grammes ou en kilogrammes."}
+{"id":"ref-153","text":"Le calendrier place une date dans une année."}
+{"id":"ref-154","text":"D'après le document, le calendrier place une date dans une année."}
+{"id":"ref-155","text":"À retenir : le calendrier place une date dans une année."}
+{"id":"ref-156","text":"Pourquoi ? Parce que le calendrier place une date dans une année."}
+{"id":"ref-157","text":"Le nombre zéro sert de repère dans plusieurs systèmes de numération."}
+{"id":"ref-158","text":"D'après le document, le nombre zéro sert de repère dans plusieurs systèmes de numération."}
+{"id":"ref-159","text":"À retenir : le nombre zéro sert de repère dans plusieurs systèmes de numération."}
+{"id":"ref-160","text":"Pourquoi ? Parce que le nombre zéro sert de repère dans plusieurs systèmes de numération."}
+{"id":"ref-161","text":"La bibliothèque prête des ouvrages aux habitants du quartier."}
+{"id":"ref-162","text":"D'après le document, la bibliothèque prête des ouvrages aux habitants du quartier."}
+{"id":"ref-163","text":"À retenir : la bibliothèque prête des ouvrages aux habitants du quartier."}
+{"id":"ref-164","text":"Pourquoi ? Parce que la bibliothèque prête des ouvrages aux habitants du quartier."}
+{"id":"ref-165","text":"Le professeur explique la consigne avant le début de l'exercice."}
+{"id":"ref-166","text":"D'après le document, le professeur explique la consigne avant le début de l'exercice."}
+{"id":"ref-167","text":"À retenir : le professeur explique la consigne avant le début de l'exercice."}
+{"id":"ref-168","text":"Pourquoi ? Parce que le professeur explique la consigne avant le début de l'exercice."}
+{"id":"ref-169","text":"L'élève relit son texte avant de le remettre."}
+{"id":"ref-170","text":"D'après le document, l'élève relit son texte avant de le remettre."}
+{"id":"ref-171","text":"À retenir : l'élève relit son texte avant de le remettre."}
+{"id":"ref-172","text":"Pourquoi ? Parce que l'élève relit son texte avant de le remettre."}
+{"id":"ref-173","text":"Le musée présente des objets accompagnés de notices."}
+{"id":"ref-174","text":"D'après le document, le musée présente des objets accompagnés de notices."}
+{"id":"ref-175","text":"À retenir : le musée présente des objets accompagnés de notices."}
+{"id":"ref-176","text":"Pourquoi ? Parce que le musée présente des objets accompagnés de notices."}
+{"id":"ref-177","text":"La mairie publie les horaires du service sur son site."}
+{"id":"ref-178","text":"D'après le document, la mairie publie les horaires du service sur son site."}
+{"id":"ref-179","text":"À retenir : la mairie publie les horaires du service sur son site."}
+{"id":"ref-180","text":"Pourquoi ? Parce que la mairie publie les horaires du service sur son site."}
+{"id":"ref-181","text":"Le marché réunit des vendeurs et des acheteurs chaque samedi."}
+{"id":"ref-182","text":"D'après le document, le marché réunit des vendeurs et des acheteurs chaque samedi."}
+{"id":"ref-183","text":"À retenir : le marché réunit des vendeurs et des acheteurs chaque samedi."}
+{"id":"ref-184","text":"Pourquoi ? Parce que le marché réunit des vendeurs et des acheteurs chaque samedi."}
+{"id":"ref-185","text":"Le train quitte la gare après la fermeture des portes."}
+{"id":"ref-186","text":"D'après le document, le train quitte la gare après la fermeture des portes."}
+{"id":"ref-187","text":"À retenir : le train quitte la gare après la fermeture des portes."}
+{"id":"ref-188","text":"Pourquoi ? Parce que le train quitte la gare après la fermeture des portes."}
+{"id":"ref-189","text":"Le village organise une réunion dans la salle commune."}
+{"id":"ref-190","text":"D'après le document, le village organise une réunion dans la salle commune."}
+{"id":"ref-191","text":"À retenir : le village organise une réunion dans la salle commune."}
+{"id":"ref-192","text":"Pourquoi ? Parce que le village organise une réunion dans la salle commune."}
+{"id":"ref-193","text":"La carte indique la distance entre deux localités."}
+{"id":"ref-194","text":"D'après le document, la carte indique la distance entre deux localités."}
+{"id":"ref-195","text":"À retenir : la carte indique la distance entre deux localités."}
+{"id":"ref-196","text":"Pourquoi ? Parce que la carte indique la distance entre deux localités."}
+{"id":"ref-197","text":"Le journal publie un compte rendu de la séance."}
+{"id":"ref-198","text":"D'après le document, le journal publie un compte rendu de la séance."}
+{"id":"ref-199","text":"À retenir : le journal publie un compte rendu de la séance."}
+{"id":"ref-200","text":"Pourquoi ? Parce que le journal publie un compte rendu de la séance."}
+{"id":"ref-201","text":"La pluie a commencé juste avant le départ du bus."}
+{"id":"ref-202","text":"D'après le document, la pluie a commencé juste avant le départ du bus."}
+{"id":"ref-203","text":"À retenir : la pluie a commencé juste avant le départ du bus."}
+{"id":"ref-204","text":"Pourquoi ? Parce que la pluie a commencé juste avant le départ du bus."}
+{"id":"ref-205","text":"Mariam a retrouvé son carnet près de la fenêtre."}
+{"id":"ref-206","text":"D'après le document, mariam a retrouvé son carnet près de la fenêtre."}
+{"id":"ref-207","text":"À retenir : mariam a retrouvé son carnet près de la fenêtre."}
+{"id":"ref-208","text":"Pourquoi ? Parce que mariam a retrouvé son carnet près de la fenêtre."}
+{"id":"ref-209","text":"Le gardien a refermé la porte après le dernier visiteur."}
+{"id":"ref-210","text":"D'après le document, le gardien a refermé la porte après le dernier visiteur."}
+{"id":"ref-211","text":"À retenir : le gardien a refermé la porte après le dernier visiteur."}
+{"id":"ref-212","text":"Pourquoi ? Parce que le gardien a refermé la porte après le dernier visiteur."}
+{"id":"ref-213","text":"Au petit matin les vendeuses installaient leurs paniers sous l'auvent."}
+{"id":"ref-214","text":"D'après le document, au petit matin les vendeuses installaient leurs paniers sous l'auvent."}
+{"id":"ref-215","text":"À retenir : au petit matin les vendeuses installaient leurs paniers sous l'auvent."}
+{"id":"ref-216","text":"Pourquoi ? Parce que au petit matin les vendeuses installaient leurs paniers sous l'auvent."}
+{"id":"ref-217","text":"Le chien a attendu calmement devant la boutique."}
+{"id":"ref-218","text":"D'après le document, le chien a attendu calmement devant la boutique."}
+{"id":"ref-219","text":"À retenir : le chien a attendu calmement devant la boutique."}
+{"id":"ref-220","text":"Pourquoi ? Parce que le chien a attendu calmement devant la boutique."}
+{"id":"ref-221","text":"Le vieux vélo a roulé jusqu'au pont malgré le vent."}
+{"id":"ref-222","text":"D'après le document, le vieux vélo a roulé jusqu'au pont malgré le vent."}
+{"id":"ref-223","text":"À retenir : le vieux vélo a roulé jusqu'au pont malgré le vent."}
+{"id":"ref-224","text":"Pourquoi ? Parce que le vieux vélo a roulé jusqu'au pont malgré le vent."}
+{"id":"ref-225","text":"La lettre est restée sur la table pendant trois jours."}
+{"id":"ref-226","text":"D'après le document, la lettre est restée sur la table pendant trois jours."}
+{"id":"ref-227","text":"À retenir : la lettre est restée sur la table pendant trois jours."}
+{"id":"ref-228","text":"Pourquoi ? Parce que la lettre est restée sur la table pendant trois jours."}
+{"id":"ref-229","text":"Après la réunion les voisins ont rangé les chaises ensemble."}
+{"id":"ref-230","text":"D'après le document, après la réunion les voisins ont rangé les chaises ensemble."}
+{"id":"ref-231","text":"À retenir : après la réunion les voisins ont rangé les chaises ensemble."}
+{"id":"ref-232","text":"Pourquoi ? Parce que après la réunion les voisins ont rangé les chaises ensemble."}
+{"id":"ref-233","text":"Le voyageur a demandé son chemin à la conductrice."}
+{"id":"ref-234","text":"D'après le document, le voyageur a demandé son chemin à la conductrice."}
+{"id":"ref-235","text":"À retenir : le voyageur a demandé son chemin à la conductrice."}
+{"id":"ref-236","text":"Pourquoi ? Parce que le voyageur a demandé son chemin à la conductrice."}
+{"id":"ref-237","text":"Dans la cour les enfants ont partagé les mangues mûres."}
+{"id":"ref-238","text":"D'après le document, dans la cour les enfants ont partagé les mangues mûres."}
+{"id":"ref-239","text":"À retenir : dans la cour les enfants ont partagé les mangues mûres."}
+{"id":"ref-240","text":"Pourquoi ? Parce que dans la cour les enfants ont partagé les mangues mûres."}
+{"id":"ref-241","text":"ÉTÉ, hiver, printemps : les saisons n'ont pas toutes la même durée apparente."}
+{"id":"ref-242","text":"L’adresse est https://exemple.org/guide?id=42 — vérifie le domaine avant de cliquer !"}
+{"id":"ref-243","text":"L'e-mail de l'élève n'est pas le même que l’e-mail de l’enseignante."}
+{"id":"ref-244","text":"En 2026, le rendez-vous est fixé à 08 h 05 ; arriver avant 8:00 est préférable."}
+{"id":"ref-245","text":"Version v2.7.1, port 443, IPv6 2001:db8::8 et code HTTP 404 : plusieurs formats coexistent."}
+{"id":"ref-246","text":"Bravo 🎉, le fichier est prêt ! Mais l’emoji 🧪 ne remplace pas une validation."}
+{"id":"ref-247","text":"Le mot « réseau » contient un accent ; RESEAU et réseau peuvent être normalisés différemment."}
+{"id":"ref-248","text":"On a noté : « C'est terminé », puis l’élève a demandé : « Vraiment ? »"}
+{"id":"ref-249","text":"Le raccourci Ctrl+C copie parfois le texte, mais dans un terminal il peut interrompre le programme."}
+{"id":"ref-250","text":"Le prix est de 12 500 F CFA (soit 12 500 francs), selon le taux indiqué le 3 juin 2025."}
+{"id":"ref-251","text":"Une phrase avec plusieurs espaces    et une tabulation\tentre les mots conserve ces caractères dans la source."}
+{"id":"ref-252","text":"La ligne suivante est volontairement vide dans le fichier de test."}
+{"id":"ref-253","text":"Fin de l’exemple — ponctuation : virgule, point-virgule ; deux-points : parenthèses (ici), crochets [là], accolades {ici}."}
+{"id":"ref-254","text":"N° 7 : Mme Traoré a envoyé le rapport à 14 h 30, puis a corrigé « l’ancien » en « l’ancienne »."}
+{"id":"ref-255","text":"Le robot a affiché 3.14159, -0,75 et 6,02 × 10²³ pendant la démonstration."}
+{"id":"ref-256","text":"Récit long de référence : Le processeur exécute les instructions en plusieurs étapes. Un commit Git enregistre un instantané de l'état du dépôt. La base de données applique une transaction de manière atomique. Le conteneur isole le processus sans émuler un système complet. Le DNS associe un nom de domaine à une adresse IP. Le chiffrement symétrique utilise la même clé pour chiffrer et déchiffrer. Le navigateur vérifie le nom d'hôte du certificat. Le xylème transporte l'eau vers les parties aériennes de la plante. Le cœur propulse le sang dans la circulation. La pluie alimente les rivières et les nappes phréatiques. La médiane partage une série ordonnée en deux groupes de même effectif. Le périmètre correspond à la longueur du contour d'une figure. Le thermomètre indique une température en degrés Celsius. Le nombre zéro sert de repère dans plusieurs systèmes de numération. L'élève relit son texte avant de le remettre. Le marché réunit des vendeurs et des acheteurs chaque samedi. La carte indique la distance entre deux localités. Mariam a retrouvé son carnet près de la fenêtre. Le chien a attendu calmement devant la boutique. Après la réunion les voisins ont rangé les chaises ensemble. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues."}
+{"id":"ref-257","text":"Récit long de référence : Un commit Git enregistre un instantané de l'état du dépôt. La base de données applique une transaction de manière atomique. Le conteneur isole le processus sans émuler un système complet. Le DNS associe un nom de domaine à une adresse IP. Le chiffrement symétrique utilise la même clé pour chiffrer et déchiffrer. Le navigateur vérifie le nom d'hôte du certificat. Le xylème transporte l'eau vers les parties aériennes de la plante. Le cœur propulse le sang dans la circulation. La pluie alimente les rivières et les nappes phréatiques. La médiane partage une série ordonnée en deux groupes de même effectif. Le périmètre correspond à la longueur du contour d'une figure. Le thermomètre indique une température en degrés Celsius. Le nombre zéro sert de repère dans plusieurs systèmes de numération. L'élève relit son texte avant de le remettre. Le marché réunit des vendeurs et des acheteurs chaque samedi. La carte indique la distance entre deux localités. Mariam a retrouvé son carnet près de la fenêtre. Le chien a attendu calmement devant la boutique. Après la réunion les voisins ont rangé les chaises ensemble. Le processeur exécute les instructions en plusieurs étapes. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues."}
+{"id":"ref-258","text":"Récit long de référence : La base de données applique une transaction de manière atomique. Le conteneur isole le processus sans émuler un système complet. Le DNS associe un nom de domaine à une adresse IP. Le chiffrement symétrique utilise la même clé pour chiffrer et déchiffrer. Le navigateur vérifie le nom d'hôte du certificat. Le xylème transporte l'eau vers les parties aériennes de la plante. Le cœur propulse le sang dans la circulation. La pluie alimente les rivières et les nappes phréatiques. La médiane partage une série ordonnée en deux groupes de même effectif. Le périmètre correspond à la longueur du contour d'une figure. Le thermomètre indique une température en degrés Celsius. Le nombre zéro sert de repère dans plusieurs systèmes de numération. L'élève relit son texte avant de le remettre. Le marché réunit des vendeurs et des acheteurs chaque samedi. La carte indique la distance entre deux localités. Mariam a retrouvé son carnet près de la fenêtre. Le chien a attendu calmement devant la boutique. Après la réunion les voisins ont rangé les chaises ensemble. Le processeur exécute les instructions en plusieurs étapes. Un commit Git enregistre un instantané de l'état du dépôt. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues."}
+{"id":"ref-259","text":"Récit long de référence : Le conteneur isole le processus sans émuler un système complet. Le DNS associe un nom de domaine à une adresse IP. Le chiffrement symétrique utilise la même clé pour chiffrer et déchiffrer. Le navigateur vérifie le nom d'hôte du certificat. Le xylème transporte l'eau vers les parties aériennes de la plante. Le cœur propulse le sang dans la circulation. La pluie alimente les rivières et les nappes phréatiques. La médiane partage une série ordonnée en deux groupes de même effectif. Le périmètre correspond à la longueur du contour d'une figure. Le thermomètre indique une température en degrés Celsius. Le nombre zéro sert de repère dans plusieurs systèmes de numération. L'élève relit son texte avant de le remettre. Le marché réunit des vendeurs et des acheteurs chaque samedi. La carte indique la distance entre deux localités. Mariam a retrouvé son carnet près de la fenêtre. Le chien a attendu calmement devant la boutique. Après la réunion les voisins ont rangé les chaises ensemble. Le processeur exécute les instructions en plusieurs étapes. Un commit Git enregistre un instantané de l'état du dépôt. La base de données applique une transaction de manière atomique. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues."}
+{"id":"ref-260","text":"Récit long de référence : Le DNS associe un nom de domaine à une adresse IP. Le chiffrement symétrique utilise la même clé pour chiffrer et déchiffrer. Le navigateur vérifie le nom d'hôte du certificat. Le xylème transporte l'eau vers les parties aériennes de la plante. Le cœur propulse le sang dans la circulation. La pluie alimente les rivières et les nappes phréatiques. La médiane partage une série ordonnée en deux groupes de même effectif. Le périmètre correspond à la longueur du contour d'une figure. Le thermomètre indique une température en degrés Celsius. Le nombre zéro sert de repère dans plusieurs systèmes de numération. L'élève relit son texte avant de le remettre. Le marché réunit des vendeurs et des acheteurs chaque samedi. La carte indique la distance entre deux localités. Mariam a retrouvé son carnet près de la fenêtre. Le chien a attendu calmement devant la boutique. Après la réunion les voisins ont rangé les chaises ensemble. Le processeur exécute les instructions en plusieurs étapes. Un commit Git enregistre un instantané de l'état du dépôt. La base de données applique une transaction de manière atomique. Le conteneur isole le processus sans émuler un système complet. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues. Le narrateur reprend son récit, décrit le lieu, précise l'heure et rapporte les paroles entendues."}
+{"id":"ref-261","text":"Note no 261 — la racine absorbe l'eau et les sels minéraux du sol."}
+{"id":"ref-262","text":"Observation 262: le xylème transporte l'eau vers les parties aériennes de la plante."}
+{"id":"ref-263","text":"Le compte rendu 263 rappelle que la photosynthèse convertit l'énergie lumineuse en énergie chimique."}
+{"id":"ref-264","text":"Note no 264 — une cellule contient des structures spécialisées."}
+{"id":"ref-265","text":"Observation 265: le cœur propulse le sang dans la circulation."}
+{"id":"ref-266","text":"Le compte rendu 266 rappelle que les globules rouges transportent une grande partie de l'oxygène."}
+{"id":"ref-267","text":"Note no 267 — un écosystème réunit des organismes et leur milieu."}
+{"id":"ref-268","text":"Observation 268: la pluie alimente les rivières et les nappes phréatiques."}
+{"id":"ref-269","text":"Le compte rendu 269 rappelle que le bassin versant rassemble les eaux qui s'écoulent vers un même cours d'eau."}
+{"id":"ref-270","text":"Note no 270 — une faille peut être à l'origine d'un séisme."}
+{"id":"ref-271","text":"Observation 271: la médiane partage une série ordonnée en deux groupes de même effectif."}
+{"id":"ref-272","text":"Le compte rendu 272 rappelle que l'écart-type mesure la dispersion autour de la moyenne."}
+{"id":"ref-273","text":"Note no 273 — une fraction représente une partie d'un tout."}
+{"id":"ref-274","text":"Observation 274: le périmètre correspond à la longueur du contour d'une figure."}
+{"id":"ref-275","text":"Le compte rendu 275 rappelle que une équation exprime une égalité entre deux membres."}
+{"id":"ref-276","text":"Note no 276 — le graphique présente l'évolution des mesures au fil du temps."}
+{"id":"ref-277","text":"Observation 277: le thermomètre indique une température en degrés Celsius."}
+{"id":"ref-278","text":"Le compte rendu 278 rappelle que la balance affiche une masse en grammes ou en kilogrammes."}
+{"id":"ref-279","text":"Note no 279 — le calendrier place une date dans une année."}
+{"id":"ref-280","text":"Observation 280: le nombre zéro sert de repère dans plusieurs systèmes de numération."}
+{"id":"ref-281","text":"Le compte rendu 281 rappelle que la bibliothèque prête des ouvrages aux habitants du quartier."}
+{"id":"ref-282","text":"Note no 282 — le professeur explique la consigne avant le début de l'exercice."}
+{"id":"ref-283","text":"Observation 283: l'élève relit son texte avant de le remettre."}
+{"id":"ref-284","text":"Le compte rendu 284 rappelle que le musée présente des objets accompagnés de notices."}
+{"id":"ref-285","text":"Note no 285 — la mairie publie les horaires du service sur son site."}
+{"id":"ref-286","text":"Observation 286: le marché réunit des vendeurs et des acheteurs chaque samedi."}
+{"id":"ref-287","text":"Le compte rendu 287 rappelle que le train quitte la gare après la fermeture des portes."}
+{"id":"ref-288","text":"Note no 288 — le village organise une réunion dans la salle commune."}
+{"id":"ref-289","text":"Observation 289: la carte indique la distance entre deux localités."}
+{"id":"ref-290","text":"Le compte rendu 290 rappelle que le journal publie un compte rendu de la séance."}
+{"id":"ref-291","text":"Note no 291 — la pluie a commencé juste avant le départ du bus."}
+{"id":"ref-292","text":"Observation 292: mariam a retrouvé son carnet près de la fenêtre."}
+{"id":"ref-293","text":"Le compte rendu 293 rappelle que le gardien a refermé la porte après le dernier visiteur."}
+{"id":"ref-294","text":"Note no 294 — au petit matin les vendeuses installaient leurs paniers sous l'auvent."}
+{"id":"ref-295","text":"Observation 295: le chien a attendu calmement devant la boutique."}
+{"id":"ref-296","text":"Le compte rendu 296 rappelle que le vieux vélo a roulé jusqu'au pont malgré le vent."}
+{"id":"ref-297","text":"Note no 297 — la lettre est restée sur la table pendant trois jours."}
+{"id":"ref-298","text":"Observation 298: après la réunion les voisins ont rangé les chaises ensemble."}
+{"id":"ref-299","text":"Le compte rendu 299 rappelle que le voyageur a demandé son chemin à la conductrice."}
+{"id":"ref-300","text":"Note no 300 — dans la cour les enfants ont partagé les mangues mûres."}
+{"id":"ref-301","text":""}
+{"id":"ref-302","text":"   \t  "}
