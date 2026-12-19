@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
 import re
 import sys
 import zipfile
+from collections import OrderedDict
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -72,13 +74,52 @@ def _metadata_items(source: Path) -> list[dict[str, Any]]:
     return [unique[key] for key in sorted(unique)]
 
 
-@lru_cache(maxsize=4)
-def _load_atlas_cached(source: str) -> tuple[dict[str, Any], ...]:
-    return tuple(_metadata_items(Path(source)))
+_ATLAS_CACHE: OrderedDict[str, tuple[dict[str, Any], ...]] = OrderedDict()
+_ATLAS_CACHE_MAXSIZE = 4
+
+
+def _atlas_content_sha256(source: Path) -> str:
+    """Empreinte des chemins et octets de tous les JSON (manifestes inclus)."""
+    if source.is_file() and zipfile.is_zipfile(source):
+        with zipfile.ZipFile(source) as archive:
+            files = [
+                (name, archive.read(name))
+                for name in sorted(archive.namelist())
+                if name.lower().endswith(".json")
+            ]
+    elif source.is_file() and source.suffix.lower() == ".json":
+        files = [(source.name, source.read_bytes())]
+    elif source.is_dir():
+        files = [
+            (str(path.relative_to(source)), path.read_bytes())
+            for path in sorted(source.rglob("*.json"))
+        ]
+    else:
+        raise FileNotFoundError(f"Atlas introuvable : {source}")
+
+    digest = hashlib.sha256()
+    for name, content in files:
+        digest.update(name.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(content)
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def _load_atlas_cached(source: Path, fingerprint: str) -> tuple[dict[str, Any], ...]:
+    if fingerprint not in _ATLAS_CACHE:
+        _ATLAS_CACHE[fingerprint] = tuple(_metadata_items(source))
+        if len(_ATLAS_CACHE) > _ATLAS_CACHE_MAXSIZE:
+            _ATLAS_CACHE.popitem(last=False)
+    else:
+        _ATLAS_CACHE.move_to_end(fingerprint)
+    return _ATLAS_CACHE[fingerprint]
 
 
 def load_atlas_cards(source: str | Path) -> list[dict[str, Any]]:
-    cards = list(_load_atlas_cached(str(Path(source).expanduser().resolve())))
+    path = Path(source).expanduser().resolve()
+    fingerprint = _atlas_content_sha256(path)
+    cards = list(_load_atlas_cached(path, fingerprint))
     if not cards:
         raise ValueError(f"Aucune fiche avec déclencheurs reconnue dans {source}")
     return cards

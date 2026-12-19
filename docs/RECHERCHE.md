@@ -237,3 +237,11 @@ Les six IDs NON de l'échantillon ont été rapprochés des annotations locales,
 Le point 3 est maintenant traité pour éviter une matrice trompeuse : `tools/triage_sample.py evaluate` annonce les labels de référence dans le périmètre (NON/BACKLOG), exclut explicitement OUI de la matrice et avertit qu'il s'agit d'un contrôle de cohérence sur cas construits avec les preuves de la règle, pas d'un score indépendant. Sur les 16 lignes actuelles : 10 dans le périmètre; NON 6/6 → NON, BACKLOG 4/4 → BACKLOG; 6 OUI hors périmètre → « à vérifier ».
 
 Ce résultat vérifie le câblage des preuves et l'abstention hors périmètre; il ne prouve pas la généralisation. Les six codes NON restent à confirmer par Rak, les labels BACKLOG s'appuient sur sa confirmation antérieure du lot 100 malgré le marquage local en attente conservé dans le fichier source. Le gold n'a pas été utilisé, aucun texte n'a été ajouté aux rapports, et aucun entraînement n'a été lancé.
+
+## Protocole indépendant — évolution, domaines et hors-périmètre
+
+Ce protocole est à exécuter seulement après choix et validation d’une source de phrases candidates indépendante des listes déjà classées, du lot 100 et des 16 cas. Les phrases du projet sont générées par IA et majoritairement techniques; les résultats ne doivent pas être interprétés comme représentatifs de la langue générale. Aucun tirage ni aucune évaluation n’est autorisé par cette note seule.
+
+- **(a) Évolution Atlas :** sur un Atlas de référence, retirer environ 50 fiches, évaluer sans régler modèle ou seuils, puis remettre ces fiches et recharger la version sans réglage manuel ni réentraînement. Vérifier la mise à jour d’empreinte/index et la péremption des preuves BACKLOG; rapporter qualité, latence et mémoire aux deux étapes.
+- **(b) Résultats par domaine :** publier effectifs, métriques, abstentions et erreurs par domaine Atlas, ainsi que les résultats agrégés. Le protocole ne doit pas coder en dur la liste des domaines et doit accepter leur croissance.
+- **(c) Hors domaines Atlas :** inclure des cas « story time » et non techniques. Étiqueter NON uniquement lorsqu’une preuve explicite le justifie; sinon l’attendu est « à vérifier ». Ne jamais classer BACKLOG par défaut au seul motif que le sujet est hors catalogue.
