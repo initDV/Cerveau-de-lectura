@@ -3,6 +3,7 @@ from cerveau.catalogue_triage import (
     Coverage,
     NegativeReason,
     TriageEvidence,
+    backlog_proof_is_current,
     classify_catalogue_status,
 )
 
@@ -26,10 +27,36 @@ def test_explicit_weak_trigger_is_negative_evidence():
 
 def test_topic_plus_confirmed_atlas_gap_yields_backlog():
     result = classify_catalogue_status(
-        TriageEvidence(topic_evidence="expository_trigger", coverage=Coverage.CONFIRMED_ABSENT)
+        TriageEvidence(
+            topic_evidence="expository_trigger",
+            coverage=Coverage.CONFIRMED_ABSENT,
+            atlas_sha256="atlas-a",
+        ),
+        current_atlas_sha256="atlas-a",
     )
     assert result.label is CatalogueLabel.BACKLOG_CATALOGUE
     assert "atlas_coverage_confirmed_absent" in result.evidence_codes
+
+
+def test_backlog_proof_expires_when_atlas_fingerprint_changes():
+    evidence = TriageEvidence(
+        topic_evidence="expository_trigger",
+        coverage=Coverage.CONFIRMED_ABSENT,
+        atlas_sha256="atlas-old",
+    )
+    assert backlog_proof_is_current(evidence, "atlas-old")
+    assert not backlog_proof_is_current(evidence, "atlas-new")
+    result = classify_catalogue_status(evidence, current_atlas_sha256="atlas-new")
+    assert result.label is CatalogueLabel.A_VERIFIER
+    assert result.rule_id == "abstain:stale-atlas-coverage"
+
+
+def test_unversioned_backlog_proof_abstains():
+    result = classify_catalogue_status(
+        TriageEvidence(topic_evidence="expository_trigger", coverage=Coverage.CONFIRMED_ABSENT),
+        current_atlas_sha256="atlas-current",
+    )
+    assert result.label is CatalogueLabel.A_VERIFIER
 
 
 def test_similarity_or_unknown_coverage_cannot_prove_backlog():

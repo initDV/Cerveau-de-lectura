@@ -46,6 +46,7 @@ class TriageEvidence:
     topic_evidence: str | None = None
     coverage: Coverage = Coverage.UNKNOWN
     matching_atlas_ids: tuple[str, ...] = ()
+    atlas_sha256: str | None = None
 
 
 @dataclass(frozen=True)
@@ -67,7 +68,19 @@ _NEGATIVE_REASONS = {
 }
 
 
-def classify_catalogue_status(evidence: TriageEvidence) -> TriageResult:
+def backlog_proof_is_current(evidence: TriageEvidence, current_atlas_sha256: str | None) -> bool:
+    """A confirmed absence is usable only for the exact Atlas content revision."""
+    return bool(
+        evidence.coverage is Coverage.CONFIRMED_ABSENT
+        and evidence.atlas_sha256
+        and current_atlas_sha256
+        and evidence.atlas_sha256 == current_atlas_sha256
+    )
+
+
+def classify_catalogue_status(
+    evidence: TriageEvidence, *, current_atlas_sha256: str | None = None
+) -> TriageResult:
     """Emit NON/BACKLOG only with direct, auditable evidence; otherwise abstain.
 
     Similarity scores, E5 top-k rank and low confidence are deliberately not
@@ -84,6 +97,15 @@ def classify_catalogue_status(evidence: TriageEvidence) -> TriageResult:
 
     topic_code = (evidence.topic_evidence or "").strip()
     has_topic = bool(topic_code and topic_code != "none")
+    if evidence.coverage is Coverage.CONFIRMED_ABSENT and not backlog_proof_is_current(
+        evidence, current_atlas_sha256
+    ):
+        return TriageResult(
+            label=CatalogueLabel.A_VERIFIER,
+            rule_id="abstain:stale-atlas-coverage",
+            reason_fr="La preuve d'absence Atlas est absente, périmée ou liée à une autre version.",
+            evidence_codes=("atlas_coverage_stale_or_unversioned",),
+        )
     if has_topic and evidence.coverage is Coverage.CONFIRMED_ABSENT and not evidence.matching_atlas_ids:
         return TriageResult(
             label=CatalogueLabel.BACKLOG_CATALOGUE,

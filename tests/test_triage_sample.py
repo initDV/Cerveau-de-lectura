@@ -51,6 +51,6 @@ def test_evaluate_excludes_oui_from_non_backlog_matrix(tmp_path, capsys):
     assert report["excluded_out_of_scope_reference_counts"] == {"OUI": 4}
     assert report["confusion_reference_by_prediction_in_scope"] == {
         "NON": {"NON": 3, "BACKLOG_CATALOGUE": 0, "à vérifier": 0},
-        "BACKLOG_CATALOGUE": {"NON": 0, "BACKLOG_CATALOGUE": 3, "à vérifier": 0},
+        "BACKLOG_CATALOGUE": {"NON": 0, "BACKLOG_CATALOGUE": 0, "à vérifier": 3},
     }
     assert "indépendante de qualité" in report["caveat"]

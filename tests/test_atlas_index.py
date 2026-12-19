@@ -1,0 +1,65 @@
+import json
+
+from cerveau.atlas_index import IndexStatus, load_or_rebuild_index
+
+
+class FakeEncoder:
+    model_sha256 = "fake-model-sha"
+    tokenizer_version = "fake-tokenizer-v1"
+
+    def embed(self, text, *, role):
+        # Déterministe et artificiel : vérifie le flux, pas la qualité sémantique.
+        return [float(len(text)), 1.0]
+
+
+def _write_atlas(root, card_id, title):
+    root.mkdir(exist_ok=True)
+    (root / "manifest.json").write_text(json.dumps({"release": card_id}), encoding="utf-8")
+    (root / "card.json").write_text(
+        json.dumps({"id": card_id, "title_fr": title, "triggers": [title]}),
+        encoding="utf-8",
+    )
+
+
+def test_missing_or_stale_index_abstains_without_encoder(tmp_path):
+    atlas = tmp_path / "atlas"
+    index_path = tmp_path / "index.json"
+    _write_atlas(atlas, "one", "Un sujet")
+
+    missing = load_or_rebuild_index(atlas, index_path, encoder=None)
+    assert missing.status is IndexStatus.VERIFY
+    assert not index_path.exists()
+
+    built = load_or_rebuild_index(atlas, index_path, encoder=FakeEncoder())
+    assert built.status is IndexStatus.REBUILT
+    _write_atlas(atlas, "two", "Un autre sujet")
+    stale = load_or_rebuild_index(atlas, index_path, encoder=None)
+    assert stale.status is IndexStatus.VERIFY
+
+
+def test_fake_encoder_rebuilds_after_atlas_change_and_checks_index_versions(tmp_path):
+    atlas = tmp_path / "atlas"
+    index_path = tmp_path / "cache" / "index.json"
+    _write_atlas(atlas, "one", "Premier thème")
+    encoder = FakeEncoder()
+
+    first = load_or_rebuild_index(atlas, index_path, encoder=encoder, query="une phrase")
+    assert first.status is IndexStatus.REBUILT
+    assert first.top3[0]["id"] == "one"
+    ready = load_or_rebuild_index(atlas, index_path, encoder=encoder)
+    assert ready.status is IndexStatus.READY
+
+    old_sha = first.atlas_sha256
+    _write_atlas(atlas, "two", "Deuxième thème")
+    updated = load_or_rebuild_index(atlas, index_path, encoder=encoder)
+    assert updated.status is IndexStatus.REBUILT
+    assert updated.atlas_sha256 != old_sha
+    assert json.loads(index_path.read_text(encoding="utf-8"))["cards"][0]["id"] == "two"
+
+    changed_encoder = FakeEncoder()
+    changed_encoder.model_sha256 = "different-model-sha"
+    model_stale = load_or_rebuild_index(atlas, index_path, encoder=changed_encoder)
+    assert model_stale.status is IndexStatus.REBUILT
+    changed_encoder.tokenizer_version = "different-tokenizer"
+    tokenizer_stale = load_or_rebuild_index(atlas, index_path, encoder=changed_encoder)
+    assert tokenizer_stale.status is IndexStatus.REBUILT
