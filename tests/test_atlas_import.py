@@ -20,6 +20,7 @@ def test_import_atlas_metadata_with_native_triggers(tmp_path):
             "id": "cpu-040-demo",
             "title": "CPU-040 — TLB",
             "triggers": ["TLB · table de pages"],
+            "description": "",
             "source": "domains/processor/holograms/cpu-040.json",
         }
     ]

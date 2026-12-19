@@ -66,6 +66,9 @@ def _metadata_items(source: Path) -> list[dict[str, Any]]:
                         "triggers": [
                             str(t).strip() for t in triggers if isinstance(t, str) and t.strip()
                         ],
+                        "description": str(
+                            item.get("description_fr", item.get("description", item.get("descriptionFr", ""))) or ""
+                        ).strip(),
                         "source": label,
                     }
                 )

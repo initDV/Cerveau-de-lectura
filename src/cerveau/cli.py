@@ -33,6 +33,18 @@ def _add_e5_commands(subparsers: argparse._SubParsersAction) -> None:
         default=Path.home() / ".local/share/cerveau/logs/analysis.txt",
     )
 
+    dev = subparsers.add_parser(
+        "benchmark-dev", help="benchmark exploratoire local des phrases de développement"
+    )
+    dev.add_argument("--phrases", type=Path, required=True)
+    dev.add_argument("--sortie", type=Path, required=True)
+    dev.add_argument("--atlas-dir", type=Path, default=Path(os.environ.get(
+        "CERVEAU_ATLAS_PATH", Path.home() / ".local/share/cerveau/atlas/v0.7.5"
+    )))
+    dev.add_argument("--index", type=Path, default=Path.home() / ".local/share/cerveau/index/atlas-e5-v0.7.5.json")
+    dev.add_argument("--k-voisins", type=int, default=10,
+                     help="k du centrage local CSLS-like (défaut: 10; aucun seuil de décision)")
+
     server = subparsers.add_parser("serveur", help="interface web locale de test E5")
     server.add_argument("--host", choices=("127.0.0.1",), default="127.0.0.1", help="loopback uniquement")
     server.add_argument("--port", type=int, default=8766)
@@ -61,7 +73,22 @@ def _add_e5_commands(subparsers: argparse._SubParsersAction) -> None:
 def _encoder():
     from cerveau.e5_onnx import E5OnnxEncoder
 
+    base = Path.home() / ".local/share/cerveau"
+    os.environ.setdefault("CERVEAU_E5_MODEL_PATH", str(base / "e5/model.onnx"))
+    os.environ.setdefault("CERVEAU_E5_TOKENIZER_PATH", str(base / "e5/tokenizer.json"))
     return E5OnnxEncoder()
+
+
+def _run_benchmark_dev(args: argparse.Namespace) -> int:
+    from cerveau.benchmark_dev import run_benchmark
+
+    if args.k_voisins < 1:
+        raise ValueError("--k-voisins doit être supérieur ou égal à 1")
+    run_benchmark(
+        args.phrases, args.sortie, args.atlas_dir, args.index,
+        _encoder(), k_neighbors=args.k_voisins,
+    )
+    return 0
 
 
 def _index_metadata(index_path: Path) -> dict:
@@ -189,6 +216,8 @@ def main() -> None:
         raise SystemExit(_run_index_validate(args))
     elif args.command == "analyser":
         raise SystemExit(_run_analysis(args))
+    elif args.command == "benchmark-dev":
+        raise SystemExit(_run_benchmark_dev(args))
     elif args.command == "serveur":
         from cerveau.serveur import LocalTestService, make_server
 

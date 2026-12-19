@@ -97,6 +97,16 @@ Sur téléphone, ne pas copier le pack d’index PC en supposant la compatibilit
 
 Après installation et configuration des chemins Atlas, index, poids et tokenizer, lancer :
 
+Pour le benchmark exploratoire du jeu de développement (pas un test indépendant), la commande `benchmark-dev` vérifie que l’index actif correspond aux poids/tokenizer/Atlas présents, puis crée trois index distincts sous le répertoire de sortie sans modifier l’index actif. Elle produit les top-10 à pleine précision, représentations titre / titre-déclencheurs / titre-déclencheurs-description, classement de base et centrage voisin (score moins densité moyenne des k voisins Atlas), fréquences top-3, métriques et rangs ciblés. Aucun entraînement ni corpus neutre externe n’est utilisé. Le `k` par défaut est 10; il est paramétrable avec `--k-voisins`. Les résultats et toutes les phrases restent dans le répertoire local hors Git :
+
+```bash
+cerveau benchmark-dev \\
+  --phrases tests/dev/phrases-dev-30.txt \\
+  --sortie ~/.local/share/cerveau/exports/benchmark-dev/
+```
+
+Atlas et index par défaut : `~/.local/share/cerveau/atlas/v0.7.5` et `~/.local/share/cerveau/index/atlas-e5-v0.7.5.json`; les chemins se surchargent avec `--atlas-dir` et `--index`. Le fichier JSON de détails contient les scores bruts et ajustés, le top-10 de chaque phrase par variante/correction et les rangs ciblés phrase par phrase; le fichier Markdown contient les tableaux complets.
+
 ```bash
 cerveau serveur --port 8766 \
   --atlas-dir "$ATLAS_DIR" \
