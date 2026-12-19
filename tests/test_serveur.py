@@ -45,15 +45,19 @@ def test_local_server_analysis_verdict_and_redacted_report(tmp_path):
         assert status["weights_loaded"] is True
         assert status["index_state"] == "absent"
 
-        body = json.dumps({"text": "Phrase privée de test"})
+        body = json.dumps({"text": "# B - test\nPhrase privée de test"})
         connection.request("POST", "/api/analyze", body, {"Content-Type": "application/json"})
         analyzed = json.loads(connection.getresponse().read())
+        assert len(analyzed["results"]) == 1
+        assert analyzed["results"][0]["line"] == 2
+        assert analyzed["results"][0]["group"] == "B"
         assert analyzed["results"][0]["top3"][0]["id"] == "card-1"
         assert analyzed["results"][0]["decision"] == "à vérifier"
         assert analyzed["results"][0]["top1_top2_gap"] is None
         assert analyzed["results"][0]["near_top1_count"] == 1
+        assert analyzed["results"][0]["ranking_uncertain"] is False
 
-        body = json.dumps({"line": 1, "verdict": "top1_correct"})
+        body = json.dumps({"line": 2, "verdict": "top1_correct"})
         connection.request("POST", "/api/verdict", body, {"Content-Type": "application/json"})
         assert json.loads(connection.getresponse().read())["saved"] is True
         saved = (tmp_path / "feedback.jsonl").read_text(encoding="utf-8")
@@ -64,13 +68,14 @@ def test_local_server_analysis_verdict_and_redacted_report(tmp_path):
         rows = [json.loads(line) for line in (tmp_path / "export.jsonl").read_text(encoding="utf-8").splitlines()]
         assert exported["rows"] == 1
         assert rows[0]["text"] == "Phrase privée de test"
+        assert rows[0]["group"] == "B"
         assert rows[0]["verdict"] == "top1_correct"
         assert "score" in rows[0]["top3"][0]
 
-        connection.request("POST", "/api/report",  json.dumps({"examples": [1]}), {"Content-Type": "application/json"})
+        connection.request("POST", "/api/report",  json.dumps({"examples": [2]}), {"Content-Type": "application/json"})
         report = json.loads(connection.getresponse().read())
         assert report["counts"]["top1_correct"] == 1
-        assert report["examples"][0]["line"] == 1
+        assert report["examples"][0]["line"] == 2
         assert "text" not in report["examples"][0]
         assert "Phrase privée" not in json.dumps(report)
     finally:

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import tempfile
 import threading
 from datetime import datetime, timezone
@@ -28,6 +29,8 @@ VERDICTS = {
 }
 MAX_BODY_BYTES = 2_000_000
 MAX_PHRASES = 300
+# Signal d'inspection seulement : ce seuil n'entraîne aucune décision automatique.
+NEAR_TOP1_UNCERTAIN_THRESHOLD = 10
 
 
 class LocalTestService:
@@ -99,9 +102,17 @@ class LocalTestService:
         if len(lines) > MAX_PHRASES:
             raise ValueError(f"Limite: {MAX_PHRASES} phrases par analyse.")
         output = []
+        group: str | None = None
         for line_number, line in enumerate(lines, start=1):
             phrase = line.strip()
             if not phrase:
+                continue
+            if phrase.startswith("#"):
+                heading = phrase[1:].strip()
+                # Format courant : « # A - intitulé »; autres commentaires restent ignorés.
+                match = re.match(r"^([A-D])(?:\s|$)", heading, re.IGNORECASE)
+                if match:
+                    group = match.group(1).upper()
                 continue
             if self.encoder is None:
                 state = IndexStatus.VERIFY
@@ -122,8 +133,10 @@ class LocalTestService:
                     if state is IndexStatus.VERIFY
                     else "E5 propose des fiches; aucune preuve de règle NON/BACKLOG n'est fournie."
                 )
+            uncertain = near_top1_count >= NEAR_TOP1_UNCERTAIN_THRESHOLD
             item = {
                 "line": line_number,
+                "group": group,
                 "text": phrase,
                 "top3": top3,
                 "decision": "à vérifier",
@@ -133,6 +146,8 @@ class LocalTestService:
                 "index_state": state.value,
                 "top1_top2_gap": top1_top2_gap,
                 "near_top1_count": near_top1_count,
+                "ranking_uncertain": uncertain,
+                "ranking_uncertain_threshold": NEAR_TOP1_UNCERTAIN_THRESHOLD,
                 "model_sha256": getattr(self.encoder, "model_sha256", None),
                 "tokenizer_sha256": getattr(self.encoder, "tokenizer_sha256", None),
                 "tokenizer_version": getattr(self.encoder, "tokenizer_version", None),
@@ -238,7 +253,7 @@ PAGE = r'''<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="view
 const $=id=>document.getElementById(id);let resultMap=new Map();
 async function refresh(){try{const s=await (await fetch('/api/status')).json();$('status').className='banner '+(s.index_state==='valide'?'good':'bad');$('status').textContent=`Atlas ${s.atlas_sha256||'indisponible'} (${s.atlas_message}) · index ${s.index_state}: ${s.index_message} · poids E5 ${s.weights_loaded?'chargés':'non chargés'}: ${s.weights_message||''}`}catch(e){$('status').textContent=e.message}}
 $('file').onchange=async e=>{if(e.target.files[0])$('text').value=await e.target.files[0].text()};
-$('analyze').onclick=async()=>{const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('text').value})});const d=await r.json();if(!r.ok){alert(d.error);return}const root=$('results');root.replaceChildren();resultMap.clear();for(const item of d.results){resultMap.set(item.line,item);const card=document.createElement('section');card.className='card';const title=document.createElement('h3');title.textContent=`Ligne ${item.line}: ${item.text}`;card.append(title);const list=document.createElement('ol');for(const candidate of item.top3){const li=document.createElement('li');li.textContent=`${candidate.id} — ${candidate.title} · score ${String(candidate.score)}`;list.append(li)}card.append(list);const metrics=document.createElement('p');metrics.textContent=`Écart top-1/top-2 : ${item.top1_top2_gap===null?'n/a':String(item.top1_top2_gap)} · fiches à moins de 0,01 du top-1 (top-1 inclus) : ${item.near_top1_count}`;card.append(metrics);const decision=document.createElement('p');decision.textContent=`Décision : ${item.decision} — ${item.reason}`;card.append(decision);for(const [v,label] of [['top1_correct','Top-1 bon'],['correct_in_top3','Bon dans le top-3'],['no_correct_but_exists','Aucune bonne alors qu’une fiche existait'],['no_card_exists','Aucune fiche n’existe']]){const b=document.createElement('button');b.textContent=label;b.onclick=async()=>{const res=await fetch('/api/verdict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({line:item.line,verdict:v})});const data=await res.json();if(!res.ok)alert(data.error);else b.textContent=label+' ✓'};card.append(b)}const label=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.dataset.example=String(item.line);label.append(check,document.createTextNode(' Inclure cet exemple expurgé dans l’export'));card.append(label);root.append(card)}await refresh()};
+$('analyze').onclick=async()=>{const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('text').value})});const d=await r.json();if(!r.ok){alert(d.error);return}const root=$('results');root.replaceChildren();resultMap.clear();for(const item of d.results){resultMap.set(item.line,item);const card=document.createElement('section');card.className='card';const title=document.createElement('h3');title.textContent=`${item.group?`Groupe ${item.group} · `:''}Ligne ${item.line}: ${item.text}`;card.append(title);const list=document.createElement('ol');for(const candidate of item.top3){const li=document.createElement('li');li.textContent=`${candidate.id} — ${candidate.title} · score ${String(candidate.score)}`;list.append(li)}card.append(list);const metrics=document.createElement('p');metrics.textContent=`Écart top-1/top-2 : ${item.top1_top2_gap===null?'n/a':String(item.top1_top2_gap)} · fiches à moins de 0,01 du top-1 (top-1 inclus) : ${item.near_top1_count}`;card.append(metrics);if(item.ranking_uncertain){const flag=document.createElement('p');flag.className='bad';flag.textContent=`Classement incertain : ${item.near_top1_count} fiches à moins de 0,01 (signal exploratoire; seuil d’affichage ${item.ranking_uncertain_threshold}).`;card.append(flag)}const decision=document.createElement('p');decision.textContent=`Décision : ${item.decision} — ${item.reason}`;card.append(decision);for(const [v,label] of [['top1_correct','Top-1 bon'],['correct_in_top3','Bon dans le top-3'],['no_correct_but_exists','Aucune bonne alors qu’une fiche existait'],['no_card_exists','Aucune fiche n’existe']]){const b=document.createElement('button');b.textContent=label;b.onclick=async()=>{const res=await fetch('/api/verdict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({line:item.line,verdict:v})});const data=await res.json();if(!res.ok)alert(data.error);else b.textContent=label+' ✓'};card.append(b)}const label=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.dataset.example=String(item.line);label.append(check,document.createTextNode(' Inclure cet exemple expurgé dans l’export'));card.append(label);root.append(card)}await refresh()};
 $('exportFull').onclick=async()=>{const r=await fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const d=await r.json();$('exportStatus').textContent=r.ok?`JSONL local : ${d.path} · ${d.rows} phrases (verdicts vides si non saisis).`:(d.error||'Export impossible')};$('report').onclick=async()=>{const examples=[...document.querySelectorAll('[data-example]:checked')].map(x=>Number(x.dataset.example));const r=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({examples})});const report=await r.json();const blob=new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'});const link=$('download');link.href=URL.createObjectURL(blob);link.download='rapport-test-cerveau-expurge.json';link.hidden=false;link.click()};refresh();
 </script></html>'''
 
