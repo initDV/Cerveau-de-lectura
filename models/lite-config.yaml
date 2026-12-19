@@ -1,0 +1,25 @@
+# Configuration de démarrage, checkpoint intentionnellement non sélectionné.
+model:
+  checkpoint: null # Rak doit choisir et valider licence + version.
+  tokenizer_revision: null
+  language: fr
+  max_length: 256
+training:
+  seed: 20261217
+  phase1_epochs: 8
+  phase2_epochs: 4
+  batch_size: 8
+  learning_rate_heads: 0.0002
+  learning_rate_encoder: 0.00002
+  unfreeze_last_layers: 2
+  class_weighting: true
+  temperature_calibration: true
+vocabulary:
+  min_frequency: 2
+  max_validation_unknown_rate: 0.10
+export:
+  format: onnx
+  quantization: dynamic_int8
+  opset: 17
+  parity_score_tolerance: 0.01
+  parity_decision_band: 0.02

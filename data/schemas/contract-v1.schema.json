@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cerveau-de-lectura.invalid/schemas/contract-v1.schema.json",
+  "title": "Cerveau de Lectura contract v1",
+  "type": "object",
+  "required": ["schema_version", "input", "output"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "input": {
+      "type": "object", "required": ["text", "context_mode", "candidates", "manual_decisions"],
+      "properties": {
+        "text": {"type": "string"},
+        "context_mode": {"enum": ["auto", "technique", "recit"]},
+        "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+        "manual_decisions": {"type": "array", "items": {"$ref": "#/$defs/manual"}}
+      }, "additionalProperties": false
+    },
+    "output": {
+      "type": "object", "required": ["placements", "abstentions", "conflicts", "model_version", "signature"],
+      "properties": {
+        "placements": {"type": "array", "items": {"$ref": "#/$defs/placement"}},
+        "abstentions": {"type": "array", "items": {"$ref": "#/$defs/abstention"}},
+        "conflicts": {"type": "array", "items": {"type": "object"}},
+        "model_version": {"type": "string"}, "signature": {"type": "string"}
+      }, "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "candidate": {"type": "object", "required": ["card_id", "domain", "triggers", "positions"], "properties": {"card_id": {"type": "string", "minLength": 1}, "domain": {"type": "string"}, "triggers": {"type": "array", "items": {"type": "string"}}, "positions": {"type": "array", "items": {"type": "integer", "minimum": 0}}}, "additionalProperties": false},
+    "manual": {"type": "object", "required": ["action", "card_id", "position", "timestamp"], "properties": {"action": {"enum": ["force", "block"]}, "card_id": {"type": "string"}, "position": {"type": "integer", "minimum": 0}, "timestamp": {"type": "string", "format": "date-time"}}, "additionalProperties": false},
+    "placement": {"type": "object", "required": ["sentence", "start", "end", "card_id", "score", "status"], "properties": {"sentence": {"type": "integer", "minimum": 0}, "start": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 0}, "card_id": {"type": "string"}, "score": {"type": "number", "minimum": 0, "maximum": 1}, "status": {"enum": ["model", "forced"]}}, "additionalProperties": false},
+    "abstention": {"type": "object", "required": ["position", "candidate_card_id", "reason_code", "reason_text"], "properties": {"position": {"type": "integer", "minimum": 0}, "candidate_card_id": {"type": "string"}, "reason_code": {"enum": ["simple_mention", "recently_shown", "too_close", "out_of_context", "weak_trigger", "ambiguity", "user_blocked", "force_conflict", "quota_reached"]}, "reason_text": {"type": "string", "minLength": 1}}, "additionalProperties": false}
+  }, "additionalProperties": false
+}

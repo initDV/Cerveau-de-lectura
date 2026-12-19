@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cerveau-de-lectura.local/schemas/triage-evidence-v1.schema.json",
+  "title": "Preuves de triage NON / BACKLOG_CATALOGUE",
+  "description": "Contrat de collecte à l'essai. Ce schéma documente des preuves, ne valide pas la décision humaine et ne déclenche aucune intégration.",
+  "type": "object",
+  "required": ["topic_evidence_code", "atlas_coverage"],
+  "properties": {
+    "topic_evidence_code": {
+      "type": ["string", "null"],
+      "description": "Code contrôlé du signal thématique observé. Null si aucun signal n'est établi; pas de prose générée.",
+      "enum": ["expository_trigger", "technical_explanation", "named_concept_explained", "none", null]
+    },
+    "negative_reason_code": {
+      "type": ["string", "null"],
+      "description": "Motif négatif observable. N'utiliser que les motifs de contenu définis dans DECISIONS.md; null en absence de preuve.",
+      "enum": ["simple_mention", "out_of_context", "weak_trigger", "quoted_only", "negated_trigger", "narrative_exclusion", "emotion_gate", null]
+    },
+    "atlas_coverage": {
+      "type": "object",
+      "required": ["status", "atlas_revision", "scope_code", "check_method", "matching_card_ids"],
+      "properties": {
+        "status": {"enum": ["confirmed_present", "confirmed_absent", "unknown"]},
+        "atlas_revision": {
+          "type": ["string", "null"],
+          "pattern": "^([0-9a-f]{40})$",
+          "description": "SHA complet du pack Atlas contrôlé; null interdit pour confirmed_present/confirmed_absent."
+        },
+        "scope_code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Domaine/sous-catalogue effectivement inspecté, code stable et défini par le protocole d'échantillonnage."
+        },
+        "check_method": {
+          "enum": ["atlas_id_lookup", "deterministic_scope_scan", "human_catalogue_review", "not_checked"]
+        },
+        "query_code": {
+          "type": ["string", "null"],
+          "description": "Code du concept ou de la requête de recherche consignée, sans phrase source."
+        },
+        "matching_card_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1},
+          "description": "IDs Atlas appropriés réellement trouvés; liste vide obligatoire pour confirmed_absent."
+        },
+        "reviewed_near_matches": {
+          "type": "array",
+          "description": "Fiches proches vérifiées mais jugées non équivalentes; leur présence rend l'audit d'absence traçable.",
+          "items": {
+            "type": "object",
+            "required": ["card_id", "nonmatch_reason_code"],
+            "properties": {
+              "card_id": {"type": "string", "minLength": 1},
+              "nonmatch_reason_code": {"enum": ["different_historical_scope", "different_core_concept", "only_surface_overlap"]}
+            },
+            "additionalProperties": false
+          }
+        },
+        "reviewer_code": {"type": ["string", "null"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"enum": ["confirmed_present", "confirmed_absent"]}}},
+          "then": {
+            "properties": {
+              "atlas_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+              "check_method": {"enum": ["atlas_id_lookup", "deterministic_scope_scan", "human_catalogue_review"]}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "confirmed_absent"}}},
+          "then": {"properties": {"matching_card_ids": {"maxItems": 0}}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "confirmed_present"}}},
+          "then": {"properties": {"matching_card_ids": {"minItems": 1}}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "unknown"}}},
+          "then": {"properties": {"check_method": {"const": "not_checked"}}}
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

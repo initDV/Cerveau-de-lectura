@@ -1,0 +1,200 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_model_smoke:
+        description: Télécharger le candidat MiniLM et lancer son test CPU
+        required: false
+        default: false
+        type: boolean
+      run_encoder_comparison:
+        description: Comparer E5-small et MiniLM sur le même runner CPU et le même index Atlas
+        required: false
+        default: false
+        type: boolean
+      phrases_jsonl:
+        description: Phrases à classer provisoirement contre les fiches Atlas (texte non conservé dans le dépôt)
+        required: false
+        type: string
+      quality_payload_b64:
+        description: Lot validé compressé/base64 pour évaluation exploratoire E5 (aucun texte dans logs/artefact)
+        required: false
+        default: ''
+        type: string
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: initDV/Lectura
+          ref: e563bbbdea5553ec62842a0e1a7b214bffeb1fd4
+          path: reference/lectura-planificateur
+      - uses: actions/checkout@v4
+        with:
+          repository: initDV/atlas
+          ref: f7a15fcd74fb4f472ed63bc72be768d9d086791c
+          path: reference/atlas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[dev]'
+      - run: make lint
+      - run: make test
+        env:
+          LECTURA_REFERENCE_DIR: reference/lectura-planificateur
+          LECTURA_ATLAS_DIR: reference/atlas
+      - run: make eval LECTURA_REFERENCE_DIR=reference/lectura-planificateur
+
+  model-smoke:
+    if: github.event_name == 'workflow_dispatch' && (inputs.run_model_smoke || inputs.phrases_jsonl != '')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: inputs.phrases_jsonl != ''
+        with:
+          repository: initDV/atlas
+          ref: f7a15fcd74fb4f472ed63bc72be768d9d086791c
+          path: reference/atlas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU runtime
+        run: python -m pip install 'numpy<2' 'tokenizers>=0.20,<1' tflite-runtime
+      - name: Download pinned model assets from GitHub release
+        env:
+          MODEL_DIR: ${{ runner.temp }}/lectura-model
+        run: |
+          mkdir -p "$MODEL_DIR"
+          curl --fail --location --retry 2 "https://github.com/blvcknwh1te/NeuroNotes-models/releases/download/ml-embeddings-v1/note_embedding.tflite" -o "$MODEL_DIR/note_embedding.tflite"
+          curl --fail --location --retry 2 "https://github.com/blvcknwh1te/NeuroNotes-models/releases/download/ml-embeddings-v1/tokenizer.json" -o "$MODEL_DIR/tokenizer.json"
+          echo "db28f4c89aea1760e2e4b450210a1186fe6b4bdd755b5fffa9f2c14528243a14  $MODEL_DIR/note_embedding.tflite" | sha256sum --check
+          echo "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8  $MODEL_DIR/tokenizer.json" | sha256sum --check
+      - name: Run CPU smoke and timing test on synthetic French text
+        if: inputs.run_model_smoke
+        env:
+          MODEL_PATH: ${{ runner.temp }}/lectura-model/note_embedding.tflite
+          TOKENIZER_PATH: ${{ runner.temp }}/lectura-model/tokenizer.json
+        run: python tools/model_smoke_test.py
+      - name: Rank Atlas OLO candidates for supplied phrases
+        if: inputs.phrases_jsonl != ''
+        env:
+          MODEL_PATH: ${{ runner.temp }}/lectura-model/note_embedding.tflite
+          TOKENIZER_PATH: ${{ runner.temp }}/lectura-model/tokenizer.json
+          ATLAS_DIR: reference/atlas
+          PHRASES_JSONL: ${{ inputs.phrases_jsonl }}
+        run: python tools/model_atlas_proposals.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: model-smoke-report
+          path: |
+            model-smoke-report.json
+            atlas-proposals-report.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  encoder-comparison:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_encoder_comparison
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: initDV/atlas
+          ref: f7a15fcd74fb4f472ed63bc72be768d9d086791c
+          path: reference/atlas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install inference runtime
+        run: python -m pip install 'numpy<2' 'onnxruntime>=1.18,<2' 'tokenizers>=0.20,<1' tflite-runtime
+      - name: Download pinned E5-small and MiniLM assets
+        env:
+          MODEL_DIR: ${{ runner.temp }}/encoder-comparison
+          MODEL_REVISION: 6a0d452a575215f80b8f66276dd4ee5d504942c6
+          TOKENIZER_REVISION: ffdcc22a9a5c973ef0470385cef91e1ecb461d9f
+        run: |
+          mkdir -p "$MODEL_DIR"
+          curl --fail --location --retry 3 "https://huggingface.co/intfloat/multilingual-e5-small/resolve/$MODEL_REVISION/onnx/model_qint8_avx512_vnni.onnx" -o "$MODEL_DIR/e5.onnx"
+          curl --fail --location --retry 3 "https://huggingface.co/intfloat/multilingual-e5-small/resolve/$TOKENIZER_REVISION/onnx/tokenizer.json" -o "$MODEL_DIR/e5-tokenizer.json"
+          curl --fail --location --retry 3 "https://github.com/blvcknwh1te/NeuroNotes-models/releases/download/ml-embeddings-v1/note_embedding.tflite" -o "$MODEL_DIR/minilm.tflite"
+          curl --fail --location --retry 3 "https://github.com/blvcknwh1te/NeuroNotes-models/releases/download/ml-embeddings-v1/tokenizer.json" -o "$MODEL_DIR/minilm-tokenizer.json"
+          echo "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88  $MODEL_DIR/e5.onnx" | sha256sum --check
+          echo "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39  $MODEL_DIR/e5-tokenizer.json" | sha256sum --check
+          echo "db28f4c89aea1760e2e4b450210a1186fe6b4bdd755b5fffa9f2c14528243a14  $MODEL_DIR/minilm.tflite" | sha256sum --check
+          echo "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8  $MODEL_DIR/minilm-tokenizer.json" | sha256sum --check
+      - name: Measure E5-small on CPU
+        env:
+          ENCODER: e5
+          E5_MODEL_PATH: ${{ runner.temp }}/encoder-comparison/e5.onnx
+          TOKENIZER_PATH: ${{ runner.temp }}/encoder-comparison/e5-tokenizer.json
+          ATLAS_DIR: reference/atlas
+        run: python tools/encoder_atlas_benchmark.py
+      - name: Measure MiniLM on the same CPU and Atlas index
+        env:
+          ENCODER: minilm
+          MINILM_MODEL_PATH: ${{ runner.temp }}/encoder-comparison/minilm.tflite
+          TOKENIZER_PATH: ${{ runner.temp }}/encoder-comparison/minilm-tokenizer.json
+          ATLAS_DIR: reference/atlas
+        run: python tools/encoder_atlas_benchmark.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: encoder-comparison
+          path: |
+            encoder-e5-benchmark.json
+            encoder-minilm-benchmark.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  e5-quality-eval:
+    if: github.event_name == 'workflow_dispatch' && inputs.quality_payload_b64 != ''
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: initDV/atlas
+          ref: f7a15fcd74fb4f472ed63bc72be768d9d086791c
+          path: reference/atlas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU inference runtime
+        run: python -m pip install 'numpy<2' 'onnxruntime>=1.18,<2' 'tokenizers>=0.20,<1'
+      - name: Download and verify pinned E5-small assets
+        env:
+          MODEL_DIR: ${{ runner.temp }}/e5-quality
+          MODEL_REVISION: 6a0d452a575215f80b8f66276dd4ee5d504942c6
+          TOKENIZER_REVISION: ffdcc22a9a5c973ef0470385cef91e1ecb461d9f
+        run: |
+          mkdir -p "$MODEL_DIR"
+          curl --fail --location --retry 3 "https://huggingface.co/intfloat/multilingual-e5-small/resolve/$MODEL_REVISION/onnx/model_qint8_avx512_vnni.onnx" -o "$MODEL_DIR/model.onnx"
+          curl --fail --location --retry 3 "https://huggingface.co/intfloat/multilingual-e5-small/resolve/$TOKENIZER_REVISION/onnx/tokenizer.json" -o "$MODEL_DIR/tokenizer.json"
+          echo "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88  $MODEL_DIR/model.onnx" | sha256sum --check
+          echo "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39  $MODEL_DIR/tokenizer.json" | sha256sum --check
+      - name: Evaluate ranking on user-approved labels without displaying phrases
+        env:
+          E5_MODEL_PATH: ${{ runner.temp }}/e5-quality/model.onnx
+          E5_TOKENIZER_PATH: ${{ runner.temp }}/e5-quality/tokenizer.json
+          ATLAS_DIR: reference/atlas
+          QUALITY_PAYLOAD_B64: ${{ inputs.quality_payload_b64 }}
+        run: python tools/e5_quality_eval.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e5-quality-aggregate
+          path: e5-quality-aggregate.json
+          if-no-files-found: ignore
+          retention-days: 7
