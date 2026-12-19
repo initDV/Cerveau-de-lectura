@@ -10,7 +10,7 @@ Le script `scripts/installer-test.sh` clone/met à jour la branche de la PR #1, 
 curl -fsSL 'https://raw.githubusercontent.com/initDV/Cerveau-de-lectura/arena/468778f3-cerveau-de-lectura/scripts/installer-test.sh' -o /tmp/installer-test.sh && bash /tmp/installer-test.sh
 ```
 
-Le serveur s’ouvre sur `http://127.0.0.1:8765/`; l’arrêter avec Ctrl+C. Les fichiers téléchargés, l’environnement et l’index sont sous `~/.local/share/cerveau/`, hors du clone et hors Git. Les variables `CERVEAU_E5_MODEL_PATH`, `CERVEAU_E5_TOKENIZER_PATH` et `CERVEAU_ATLAS_PATH` sont exportées pour les commandes lancées par le script.
+Le serveur s’ouvre sur `http://127.0.0.1:8765/`; l’arrêter avec Ctrl+C. Les fichiers téléchargés, l’environnement et l’index sont sous `~/.local/share/cerveau/`, hors du clone et hors Git. Le jeu de développement pourra être placé sous `tests/dev/phrases-dev-30.txt`; `tests/dev/` est ignoré par Git. Les variables `CERVEAU_E5_MODEL_PATH`, `CERVEAU_E5_TOKENIZER_PATH` et `CERVEAU_ATLAS_PATH` sont exportées pour les commandes lancées par le script.
 
 ### Source Atlas publiée et sommes de contrôle
 
@@ -104,6 +104,6 @@ cerveau serveur --port 8766 \
   --feedback "$HOME/.local/share/cerveau/logs/verdicts.jsonl"
 ```
 
-Le serveur se lie exclusivement à `127.0.0.1`; ouvrir `http://127.0.0.1:8766/` sur le même PC. Choisir un fichier texte ou coller une phrase par ligne, analyser, puis attribuer un verdict par phrase. Les verdicts persistent localement en JSONL sans le texte source. Le rapport exporté ne contient ni les phrases ni les champs textuels; les exemples restent décochés par défaut et, si cochés, n’exportent que numéro de ligne, verdict, identifiants/titres Atlas et scores. Les journaux/verdicts de travail ne doivent jamais être ajoutés à Git.
+Le serveur se lie exclusivement à `127.0.0.1`; ouvrir `http://127.0.0.1:8766/` sur le même PC. Choisir un fichier texte ou coller une phrase par ligne, analyser, puis attribuer un verdict par phrase. Les verdicts persistent localement en JSONL sans le texte source. Le bouton **Exporter JSONL complet (local)** écrit les phrases analysées, top-3 à pleine précision, écart top-1/top-2, nombre de fiches proches et verdict vide ou saisi dans `~/.local/share/cerveau/exports/phrases-dev-export.jsonl` par défaut; son chemin peut être passé avec `--export`. Cet export contient le texte fourni et doit rester hors Git. Le bouton **Télécharger le rapport expurgé** garde le comportement séparé : aucun texte source, exemples décochés par défaut.
 
 Pour arrêter le serveur, retourner au terminal où `cerveau serveur` tourne et faire **Ctrl+C**. Le serveur n’est pas un service d’arrière-plan et ne doit pas être exposé au réseau local.

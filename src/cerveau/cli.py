@@ -51,6 +51,11 @@ def _add_e5_commands(subparsers: argparse._SubParsersAction) -> None:
         type=Path,
         default=Path.home() / ".local/share/cerveau/logs/verdicts.jsonl",
     )
+    server.add_argument(
+        "--export",
+        type=Path,
+        default=Path.home() / ".local/share/cerveau/exports/phrases-dev-export.jsonl",
+    )
 
 
 def _encoder():
@@ -187,7 +192,7 @@ def main() -> None:
     elif args.command == "serveur":
         from cerveau.serveur import LocalTestService, make_server
 
-        service = LocalTestService(args.atlas_dir, args.index, args.feedback)
+        service = LocalTestService(args.atlas_dir, args.index, args.feedback, export_path=args.export)
         server = make_server(args.port, service)
         print(f"Cerveau écoute uniquement sur http://127.0.0.1:{args.port}/ (Ctrl+C pour arrêter)")
         try:

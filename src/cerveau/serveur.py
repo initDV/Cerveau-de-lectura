@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import threading
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,6 +17,7 @@ from cerveau.atlas_index import (
     _matches,
     _read_index,
     load_or_rebuild_index,
+    sha256_file,
 )
 
 VERDICTS = {
@@ -28,10 +31,23 @@ MAX_PHRASES = 300
 
 
 class LocalTestService:
-    def __init__(self, atlas_path: Path, index_path: Path, feedback_path: Path, encoder=None):
+    def __init__(
+        self,
+        atlas_path: Path,
+        index_path: Path,
+        feedback_path: Path,
+        encoder=None,
+        export_path: Path | None = None,
+    ):
         self.atlas_path = atlas_path.expanduser()
         self.index_path = index_path.expanduser()
         self.feedback_path = feedback_path.expanduser()
+        self.export_path = (export_path or (
+            Path.home() / ".local/share/cerveau/exports" / "phrases-dev-export.jsonl"
+        )).expanduser()
+        repository = Path(__file__).resolve().parents[2]
+        if self.export_path.resolve().is_relative_to(repository):
+            raise ValueError("L’export JSONL complet doit rester hors du dépôt Git.")
         self.encoder = encoder
         self.model_error: str | None = None
         self.session_id = uuid4().hex
@@ -91,12 +107,16 @@ class LocalTestService:
                 state = IndexStatus.VERIFY
                 top3 = []
                 atlas_sha = self.status()["atlas_sha256"]
+                top1_top2_gap = None
+                near_top1_count = 0
                 reason = "Poids E5 manquants ou refusés; abstention, aucune prédiction produite. " + (self.model_error or "")
             else:
                 result = load_or_rebuild_index(
                     self.atlas_path, self.index_path, encoder=self.encoder, query=phrase
                 )
                 state, atlas_sha, top3 = result.status, result.atlas_sha256, list(result.top3)
+                top1_top2_gap = result.top1_top2_gap
+                near_top1_count = result.near_top1_count
                 reason = (
                     result.reason
                     if state is IndexStatus.VERIFY
@@ -109,7 +129,14 @@ class LocalTestService:
                 "decision": "à vérifier",
                 "reason": reason,
                 "atlas_sha256": atlas_sha,
+                "index_sha256": sha256_file(self.index_path) if self.index_path.is_file() else None,
                 "index_state": state.value,
+                "top1_top2_gap": top1_top2_gap,
+                "near_top1_count": near_top1_count,
+                "model_sha256": getattr(self.encoder, "model_sha256", None),
+                "tokenizer_sha256": getattr(self.encoder, "tokenizer_sha256", None),
+                "tokenizer_version": getattr(self.encoder, "tokenizer_version", None),
+                "verdict": None,
             }
             output.append(item)
         with self.lock:
@@ -124,6 +151,8 @@ class LocalTestService:
         if item is None:
             raise ValueError("Phrase inconnue; relancer l'analyse")
         self.feedback_path.parent.mkdir(parents=True, exist_ok=True)
+        with self.lock:
+            self.results[line_number]["verdict"] = verdict
         record = {
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "session_id": self.session_id,
@@ -134,6 +163,24 @@ class LocalTestService:
         with self.feedback_path.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(record, ensure_ascii=False) + "\n")
         return record
+
+    def export_jsonl(self) -> dict[str, Any]:
+        """Persist the full local development set; this file must stay outside Git."""
+        with self.lock:
+            rows = [dict(item) for _, item in sorted(self.results.items())]
+        self.export_path.parent.mkdir(parents=True, exist_ok=True)
+        fd, temporary = tempfile.mkstemp(prefix=f".{self.export_path.name}.", dir=self.export_path.parent)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                for row in rows:
+                    stream.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, self.export_path)
+        finally:
+            if os.path.exists(temporary):
+                os.unlink(temporary)
+        return {"path": str(self.export_path.resolve()), "rows": len(rows)}
 
     def report(self, selected_examples: list[int]) -> dict[str, Any]:
         records = []
@@ -186,13 +233,13 @@ class LocalTestService:
 PAGE = r'''<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Test local Cerveau E5</title>
 <style>body{font:16px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#17212b}textarea{width:100%;min-height:150px}button{margin:.25rem;padding:.5rem}.banner,.card{border:1px solid #ccd5de;border-radius:8px;padding:1rem;margin:1rem 0}.bad{color:#a21d2d}.good{color:#176b42}pre{white-space:pre-wrap}</style>
 <h1>Test local Cerveau · E5</h1><section class="banner" id="status">Chargement de l’état…</section>
-<label>Fichier texte (.txt), une phrase par ligne <input id="file" type="file" accept="text/plain,.txt"></label><p>Ou coller les phrases ci-dessous :</p><textarea id="text"></textarea><p><button id="analyze">Analyser</button> <button id="report">Exporter le rapport expurgé</button></p><div id="results"></div><a id="download" hidden> Télécharger JSON rapport</a>
+<label>Fichier texte (.txt), une phrase par ligne <input id="file" type="file" accept="text/plain,.txt"></label><p>Ou coller les phrases ci-dessous :</p><textarea id="text"></textarea><p><button id="analyze">Analyser</button> <button id="exportFull">Exporter JSONL complet (local)</button> <button id="report">Télécharger le rapport expurgé</button></p><div id="exportStatus" role="status"></div><div id="results"></div><a id="download" hidden> Télécharger JSON rapport</a>
 <script>
 const $=id=>document.getElementById(id);let resultMap=new Map();
 async function refresh(){try{const s=await (await fetch('/api/status')).json();$('status').className='banner '+(s.index_state==='valide'?'good':'bad');$('status').textContent=`Atlas ${s.atlas_sha256||'indisponible'} (${s.atlas_message}) · index ${s.index_state}: ${s.index_message} · poids E5 ${s.weights_loaded?'chargés':'non chargés'}: ${s.weights_message||''}`}catch(e){$('status').textContent=e.message}}
 $('file').onchange=async e=>{if(e.target.files[0])$('text').value=await e.target.files[0].text()};
-$('analyze').onclick=async()=>{const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('text').value})});const d=await r.json();if(!r.ok){alert(d.error);return}const root=$('results');root.replaceChildren();resultMap.clear();for(const item of d.results){resultMap.set(item.line,item);const card=document.createElement('section');card.className='card';const title=document.createElement('h3');title.textContent=`Ligne ${item.line}: ${item.text}`;card.append(title);const list=document.createElement('ol');for(const candidate of item.top3){const li=document.createElement('li');li.textContent=`${candidate.id} — ${candidate.title} · ${Number(candidate.score).toFixed(4)}`;list.append(li)}card.append(list);const decision=document.createElement('p');decision.textContent=`Décision : ${item.decision} — ${item.reason}`;card.append(decision);for(const [v,label] of [['top1_correct','Top-1 bon'],['correct_in_top3','Bon dans le top-3'],['no_correct_but_exists','Aucune bonne alors qu’une fiche existait'],['no_card_exists','Aucune fiche n’existe']]){const b=document.createElement('button');b.textContent=label;b.onclick=async()=>{const res=await fetch('/api/verdict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({line:item.line,verdict:v})});const data=await res.json();if(!res.ok)alert(data.error);else b.textContent=label+' ✓'};card.append(b)}const label=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.dataset.example=String(item.line);label.append(check,document.createTextNode(' Inclure cet exemple expurgé dans l’export'));card.append(label);root.append(card)}await refresh()};
-$('report').onclick=async()=>{const examples=[...document.querySelectorAll('[data-example]:checked')].map(x=>Number(x.dataset.example));const r=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({examples})});const report=await r.json();const blob=new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'});const link=$('download');link.href=URL.createObjectURL(blob);link.download='rapport-test-cerveau-expurge.json';link.hidden=false;link.click()};refresh();
+$('analyze').onclick=async()=>{const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('text').value})});const d=await r.json();if(!r.ok){alert(d.error);return}const root=$('results');root.replaceChildren();resultMap.clear();for(const item of d.results){resultMap.set(item.line,item);const card=document.createElement('section');card.className='card';const title=document.createElement('h3');title.textContent=`Ligne ${item.line}: ${item.text}`;card.append(title);const list=document.createElement('ol');for(const candidate of item.top3){const li=document.createElement('li');li.textContent=`${candidate.id} — ${candidate.title} · score ${String(candidate.score)}`;list.append(li)}card.append(list);const metrics=document.createElement('p');metrics.textContent=`Écart top-1/top-2 : ${item.top1_top2_gap===null?'n/a':String(item.top1_top2_gap)} · fiches à moins de 0,01 du top-1 (top-1 inclus) : ${item.near_top1_count}`;card.append(metrics);const decision=document.createElement('p');decision.textContent=`Décision : ${item.decision} — ${item.reason}`;card.append(decision);for(const [v,label] of [['top1_correct','Top-1 bon'],['correct_in_top3','Bon dans le top-3'],['no_correct_but_exists','Aucune bonne alors qu’une fiche existait'],['no_card_exists','Aucune fiche n’existe']]){const b=document.createElement('button');b.textContent=label;b.onclick=async()=>{const res=await fetch('/api/verdict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({line:item.line,verdict:v})});const data=await res.json();if(!res.ok)alert(data.error);else b.textContent=label+' ✓'};card.append(b)}const label=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.dataset.example=String(item.line);label.append(check,document.createTextNode(' Inclure cet exemple expurgé dans l’export'));card.append(label);root.append(card)}await refresh()};
+$('exportFull').onclick=async()=>{const r=await fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const d=await r.json();$('exportStatus').textContent=r.ok?`JSONL local : ${d.path} · ${d.rows} phrases (verdicts vides si non saisis).`:(d.error||'Export impossible')};$('report').onclick=async()=>{const examples=[...document.querySelectorAll('[data-example]:checked')].map(x=>Number(x.dataset.example));const r=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({examples})});const report=await r.json();const blob=new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'});const link=$('download');link.href=URL.createObjectURL(blob);link.download='rapport-test-cerveau-expurge.json';link.hidden=false;link.click()};refresh();
 </script></html>'''
 
 
@@ -259,6 +306,8 @@ def make_server(port: int, service: LocalTestService) -> ThreadingHTTPServer:
                 elif self.path == "/api/verdict":
                     record = service.record_verdict(int(body.get("line", -1)), body.get("verdict", ""))
                     self._json({"saved": True, "record": record})
+                elif self.path == "/api/export":
+                    self._json(service.export_jsonl())
                 elif self.path == "/api/report":
                     examples = body.get("examples", [])
                     if not isinstance(examples, list) or any(not isinstance(item, int) for item in examples):

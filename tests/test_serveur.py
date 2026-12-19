@@ -17,7 +17,7 @@ class FakeEncoder:
 def test_status_does_not_report_empty_folder_as_atlas_version(tmp_path):
     atlas = tmp_path / "empty-atlas"
     atlas.mkdir()
-    service = LocalTestService(atlas, tmp_path / "index.json", tmp_path / "feedback.jsonl", FakeEncoder())
+    service = LocalTestService(atlas, tmp_path / "index.json", tmp_path / "feedback.jsonl", FakeEncoder(), tmp_path / "export.jsonl")
     status = service.status()
     assert status["atlas_sha256"] is None
     assert "Aucune fiche" in status["atlas_message"]
@@ -30,7 +30,7 @@ def test_local_server_analysis_verdict_and_redacted_report(tmp_path):
         json.dumps({"id": "card-1", "title_fr": "Sujet", "triggers": ["Sujet"]}),
         encoding="utf-8",
     )
-    service = LocalTestService(atlas, tmp_path / "index.json", tmp_path / "feedback.jsonl", FakeEncoder())
+    service = LocalTestService(atlas, tmp_path / "index.json", tmp_path / "feedback.jsonl", FakeEncoder(), tmp_path / "export.jsonl")
     server = make_server(0, service)
     assert server.server_address[0] == "127.0.0.1"
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -50,6 +50,8 @@ def test_local_server_analysis_verdict_and_redacted_report(tmp_path):
         analyzed = json.loads(connection.getresponse().read())
         assert analyzed["results"][0]["top3"][0]["id"] == "card-1"
         assert analyzed["results"][0]["decision"] == "à vérifier"
+        assert analyzed["results"][0]["top1_top2_gap"] is None
+        assert analyzed["results"][0]["near_top1_count"] == 1
 
         body = json.dumps({"line": 1, "verdict": "top1_correct"})
         connection.request("POST", "/api/verdict", body, {"Content-Type": "application/json"})
@@ -57,7 +59,15 @@ def test_local_server_analysis_verdict_and_redacted_report(tmp_path):
         saved = (tmp_path / "feedback.jsonl").read_text(encoding="utf-8")
         assert "Phrase privée" not in saved
 
-        connection.request("POST", "/api/report", json.dumps({"examples": [1]}), {"Content-Type": "application/json"})
+        connection.request("POST", "/api/export", "{}", {"Content-Type": "application/json"})
+        exported = json.loads(connection.getresponse().read())
+        rows = [json.loads(line) for line in (tmp_path / "export.jsonl").read_text(encoding="utf-8").splitlines()]
+        assert exported["rows"] == 1
+        assert rows[0]["text"] == "Phrase privée de test"
+        assert rows[0]["verdict"] == "top1_correct"
+        assert "score" in rows[0]["top3"][0]
+
+        connection.request("POST", "/api/report",  json.dumps({"examples": [1]}), {"Content-Type": "application/json"})
         report = json.loads(connection.getresponse().read())
         assert report["counts"]["top1_correct"] == 1
         assert report["examples"][0]["line"] == 1

@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from cerveau.atlas_index import IndexStatus, load_or_rebuild_index
 
 
@@ -36,6 +38,33 @@ def test_missing_or_stale_index_abstains_without_encoder(tmp_path):
     _write_atlas(atlas, "two", "Un autre sujet")
     stale = load_or_rebuild_index(atlas, index_path, encoder=None)
     assert stale.status is IndexStatus.VERIFY
+
+
+def test_index_reports_full_precision_gap_and_near_top1_count(tmp_path):
+    from cerveau.atlas_index import IndexStatus, load_or_rebuild_index
+
+    atlas = tmp_path / "atlas"
+    atlas.mkdir()
+    cards = [("a", "A", "one"), ("b", "B", "two"), ("c", "C", "three")]
+    for card_id, title, trigger in cards:
+        (atlas / f"{card_id}.json").write_text(
+            json.dumps({"id": card_id, "title_fr": title, "triggers": [trigger]}),
+            encoding="utf-8",
+        )
+
+    class RankedEncoder(FakeEncoder):
+        def embed(self, text, *, role):
+            return {
+                "query: query": [1.0, 0.0],
+                "A one": [1.0, 0.0],
+                "B two": [0.99995, 0.01],
+                "C three": [0.98, 0.2],
+            }["query: query" if role == "query" else text]
+
+    result = load_or_rebuild_index(atlas, tmp_path / "ranked.json", encoder=RankedEncoder(), query="query")
+    assert result.status is IndexStatus.REBUILT
+    assert result.top1_top2_gap == pytest.approx(0.00005)
+    assert result.near_top1_count == 2  # includes top-1; third differs by at least 0.01
 
 
 def test_fake_encoder_rebuilds_after_atlas_change_and_checks_index_versions(tmp_path):

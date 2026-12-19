@@ -21,3 +21,6 @@ data/reannotations.jsonl
 data/splits/
 data/gold/*.jsonl
 data/synthetic/*.jsonl
+
+# Local, user-provided model-development phrases
+tests/dev/

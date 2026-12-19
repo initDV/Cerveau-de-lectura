@@ -39,6 +39,8 @@ class IndexResult:
     index_path: Path
     reason: str
     top3: tuple[dict[str, str | float], ...] = ()
+    top1_top2_gap: float | None = None
+    near_top1_count: int = 0
 
 
 def _valid_vector(vector: list[float]) -> bool:
@@ -130,6 +132,8 @@ def load_or_rebuild_index(
         else:
             payload = existing
         top3: tuple[dict[str, str | float], ...] = ()
+        top1_top2_gap: float | None = None
+        near_top1_count = 0
         if query is not None:
             query_vector = encoder.embed(query, role="query")
             if not _valid_vector(query_vector):
@@ -141,7 +145,13 @@ def load_or_rebuild_index(
                     raise ValueError("dimensions incompatibles avec l'index")
                 score = sum(a * b for a, b in zip(query_vector, vector, strict=True))
                 ranked.append({"id": card["id"], "title": card["title"], "score": score})
-            top3 = tuple(sorted(ranked, key=lambda row: row["score"], reverse=True)[:3])
+            ranked.sort(key=lambda row: row["score"], reverse=True)
+            top3 = tuple(ranked[:3])
+            if ranked:
+                top1_score = float(ranked[0]["score"])
+                near_top1_count = sum(top1_score - float(row["score"]) < 0.01 for row in ranked)
+                if len(ranked) > 1:
+                    top1_top2_gap = top1_score - float(ranked[1]["score"])
     except (OSError, ValueError, RuntimeError) as error:
         return IndexResult(IndexStatus.VERIFY, atlas_sha, destination, f"index indisponible: {error}")
     return IndexResult(
@@ -150,6 +160,8 @@ def load_or_rebuild_index(
         destination,
         "index recalculé" if rebuilt else "index à jour",
         top3,
+        top1_top2_gap,
+        near_top1_count,
     )
 
 
