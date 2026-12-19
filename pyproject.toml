@@ -13,7 +13,7 @@ authors = [{name = "Cerveau de Lectura contributors"}]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "ruff>=0.5", "pre-commit>=3"]
+dev = ["pytest>=7", "ruff>=0.5", "pre-commit>=3", "numpy>=1.26,<2"]
 e5 = ["numpy>=1.26,<2", "onnxruntime>=1.18,<2", "tokenizers>=0.20,<1"]
 
 [project.scripts]
