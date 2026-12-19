@@ -39,43 +39,93 @@ def _load_phrases(path: Path) -> list[dict[str, str]]:
     return records
 
 
+def _vocabulary(model: dict[str, Any]) -> dict[str, int]:
+    """Normalize BPE/WordPiece maps and Unigram [piece, score] arrays to piece -> ID."""
+    vocab = model.get("vocab", {})
+    if isinstance(vocab, dict):
+        return {str(piece): int(token_id) for piece, token_id in vocab.items()}
+    if isinstance(vocab, list):
+        return {
+            str(pair[0]): index
+            for index, pair in enumerate(vocab)
+            if isinstance(pair, (list, tuple)) and pair and isinstance(pair[0], str)
+        }
+    raise ValueError("model.vocab doit être un objet BPE/WordPiece ou une liste Unigram")
+
+
 def _tokenizer_header(tokenizer_json: dict[str, Any], tokenizer: Any, sha: str) -> dict[str, Any]:
-    specials = []
+    model = tokenizer_json.get("model") or {}
+    vocab = _vocabulary(model)
+    specials: list[dict[str, Any]] = []
+    special_ids: dict[str, int] = {}
+
+    def register(content: Any, token_id: Any, source: str, **metadata: Any) -> None:
+        if not isinstance(content, str):
+            return
+        if token_id is None:
+            token_id = vocab.get(content)
+        if isinstance(token_id, int):
+            special_ids[content] = token_id
+        existing = next((entry for entry in specials if entry["content"] == content), None)
+        if existing is None:
+            specials.append({"content": content, "id": token_id, "special": True, "source": source, **metadata})
+
     for token in tokenizer_json.get("added_tokens", []):
-        if token.get("special"):
-            specials.append({
-                "id": token.get("id"),
-                "content": token.get("content"),
-                "single_word": token.get("single_word"),
-                "lstrip": token.get("lstrip"),
-                "rstrip": token.get("rstrip"),
-                "normalized": token.get("normalized"),
-                "special": True,
-            })
-    # Include special tokens used by the post-processor even if not flagged in added_tokens.
+        if isinstance(token, dict) and token.get("special"):
+            register(
+                token.get("content"), token.get("id"), "added_tokens",
+                single_word=token.get("single_word"), lstrip=token.get("lstrip"),
+                rstrip=token.get("rstrip"), normalized=token.get("normalized"),
+            )
+
+    unknown_token = model.get("unk_token")
+    unknown_id = model.get("unk_id")
+    if isinstance(unknown_id, str):
+        unknown_id = vocab.get(unknown_id)
+    elif unknown_id is None and isinstance(unknown_token, str):
+        unknown_id = vocab.get(unknown_token)
+    if isinstance(unknown_id, int) and not isinstance(unknown_token, str):
+        unknown_token = next((piece for piece, token_id in vocab.items() if token_id == unknown_id), None)
+    if isinstance(unknown_token, str):
+        register(unknown_token, unknown_id, "model.unk_token")
+
+    # Record post-processor special tokens in the configured sequence as well.
+    processor = tokenizer_json.get("post_processor") or {}
+    processor_specials = processor.get("special_tokens", {}) if isinstance(processor, dict) else {}
+    if isinstance(processor_specials, dict):
+        for content, info in processor_specials.items():
+            token_id = None
+            if isinstance(info, dict):
+                ids = info.get("ids")
+                token_id = ids[0] if isinstance(ids, list) and ids else info.get("id")
+            register(content, token_id, "post_processor")
+    if isinstance(processor, dict):
+        for name in ("cls", "sep"):
+            pair = processor.get(name)
+            if isinstance(pair, (list, tuple)) and len(pair) >= 2:
+                register(pair[0], pair[1], f"post_processor.{name}")
+
     effective = json.loads(tokenizer.to_str())
     config = {
         "normalizer": effective.get("normalizer"),
         "pre_tokenizer": effective.get("pre_tokenizer"),
         "post_processor": effective.get("post_processor"),
     }
-    ids = {}
-    for item in specials:
-        ids[item["content"]] = item["id"]
-    for name, value in (tokenizer_json.get("model") or {}).get("vocab", {}).items():
-        # Deliberately avoid walking the full vocabulary; special token ids come from the file config.
-        if name in ids:
-            ids[name] = value
+    vocab_size = len(vocab)
     return {
         "record_type": "header",
         "format": "cerveau-token-reference-v1",
         "tokenizer_sha256": sha,
+        "model_type": model.get("type"),
+        "vocabulary_size": vocab_size,
+        "unk_token": unknown_token,
+        "unk_id": unknown_id if isinstance(unknown_id, int) else None,
         "max_length": MAX_LENGTH,
         "truncation": {"direction": "Right", "strategy": "LongestFirst", "stride": 0},
         "add_special_tokens": True,
         "tokenizer_configuration": config,
         "special_tokens": specials,
-        "special_token_ids": ids,
+        "special_token_ids": special_ids,
     }
 
 

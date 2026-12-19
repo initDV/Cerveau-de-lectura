@@ -15,7 +15,7 @@ La commande vérifie d’abord SHA-256 `0b44a9d7b51c3c62626640cda0e2c2f70fdacdc2
 
 ## Chaîne exacte et source de vérité
 
-Ne pas inscrire en dur une hypothèse sur le normaliseur, le pré-tokeniseur ou les jetons spéciaux : le fichier épinglé est la source de vérité. L’en-tête de sortie enregistre l’état effectif renvoyé par la bibliothèque `tokenizers` (`normalizer`, `pre_tokenizer`, `post_processor`), les jetons marqués `special` dans `added_tokens` avec leurs options, leurs IDs, le SHA-256, l’activation des jetons spéciaux et la configuration de troncature. Pour chaque entrée, la chaîne appelée est :
+Ne pas inscrire en dur une hypothèse sur le normaliseur, le pré-tokeniseur ou les jetons spéciaux : le fichier épinglé est la source de vérité. L’en-tête de sortie enregistre le type du modèle tokenizer (`model.type`), la taille de son vocabulaire, `unk_token`/`unk_id`, l’état effectif renvoyé par la bibliothèque `tokenizers` (`normalizer`, `pre_tokenizer`, `post_processor`), les jetons marqués `special` dans `added_tokens` avec leurs options, leurs IDs, le SHA-256, l’activation des jetons spéciaux et la configuration de troncature. Le vocabulaire est lu aussi bien depuis une map BPE/WordPiece que depuis la liste ordonnée de paires pièce/score Unigram. Pour chaque entrée, la chaîne appelée est :
 
 1. concaténer littéralement le préfixe et le texte (aucune normalisation Python préalable);
 2. appeler `Tokenizer.encode(input, add_special_tokens=True)`, qui applique les composants configurés du tokenizer dans leur ordre opérationnel : normaliseur, pré-tokeniseur, modèle, puis post-processeur avec l’ordre et le nombre de jetons spéciaux qu’il décrit;
