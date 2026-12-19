@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from cerveau.atlas_index import IndexStatus, load_or_rebuild_index
+from cerveau.atlas_index import IndexStatus, _card_text, load_or_rebuild_index
 
 
 class FakeEncoder:
@@ -22,6 +22,13 @@ def _write_atlas(root, card_id, title):
         json.dumps({"id": card_id, "title_fr": title, "triggers": [title]}),
         encoding="utf-8",
     )
+
+
+def test_versioned_card_representations():
+    card = {"title": "Titre", "triggers": ["déclencheur"], "description": "Description"}
+    assert _card_text(card) == "Titre déclencheur Description"
+    assert _card_text(card, "titre") == "Titre"
+    assert _card_text(card, "titre_declencheurs") == "Titre déclencheur"
 
 
 def test_missing_or_stale_index_abstains_without_encoder(tmp_path):
@@ -87,6 +94,13 @@ def test_fake_encoder_rebuilds_after_atlas_change_and_checks_index_versions(tmp_
     stored = json.loads(index_path.read_text(encoding="utf-8"))
     assert stored["cards"][0]["id"] == "two"
     assert stored["tokenizer_sha256"] == encoder.tokenizer_sha256
+    assert stored["format"] == "cerveau-atlas-index-v2"
+    assert stored["representation"] == "titre_declencheurs_description"
+    title_only = load_or_rebuild_index(atlas, index_path, encoder=encoder, representation="titre")
+    assert title_only.status is IndexStatus.REBUILT
+    assert json.loads(index_path.read_text(encoding="utf-8"))["representation"] == "titre"
+    restored_default = load_or_rebuild_index(atlas, index_path, encoder=encoder)
+    assert restored_default.status is IndexStatus.REBUILT
 
     changed_encoder = FakeEncoder()
     changed_encoder.model_sha256 = "different-model-sha"

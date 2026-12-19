@@ -61,6 +61,23 @@ class E5OnnxEncoder:
             raise ValueError(f"Entrées ONNX E5 inattendues: {sorted(self._inputs)}")
         self._output_name = self._session.get_outputs()[0].name
 
+    def token_lengths(self, text: str, *, role: str) -> dict[str, int | bool]:
+        """Counts role-prefixed tokens before and after the pinned 256-token truncation."""
+        if role not in {"query", "passage"}:
+            raise ValueError("role doit être query ou passage")
+        prefixed = f"{role}: {text}"
+        truncated_count = len(self._tokenizer.encode(prefixed).ids)
+        try:
+            self._tokenizer.no_truncation()
+            full_count = len(self._tokenizer.encode(prefixed).ids)
+        finally:
+            self._tokenizer.enable_truncation(max_length=256)
+        return {
+            "tokens_before_truncation": full_count,
+            "tokens_after_truncation": truncated_count,
+            "truncated": full_count > truncated_count,
+        }
+
     def embed(self, text: str, *, role: str) -> list[float]:
         if role not in {"query", "passage"}:
             raise ValueError("role doit être query ou passage")

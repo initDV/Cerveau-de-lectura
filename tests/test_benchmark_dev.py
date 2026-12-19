@@ -57,12 +57,18 @@ def test_run_benchmark_writes_separate_indexes_and_full_precision_records(tmp_pa
     phrases = tmp_path / "phrases.txt"
     phrases.write_text("# A - tech\nphrase one\n# B - out\nphrase two\n", encoding="utf-8")
     output = tmp_path / "out"
-    report = run_benchmark(phrases, output, atlas, active_index, encoder, k_neighbors=1)
+    report = run_benchmark(
+        phrases, output, atlas, active_index, encoder, k_neighbors=1,
+        gold_targets={2: ["cpu-024"]},
+    )
     assert report["phrase_count"] == 2
     assert report["group_counts"]["A"] == 1
     assert report["group_counts"]["B"] == 1
-    assert len(list(output.glob("index-*.json"))) == 3
+    assert len(list(output.glob("index-*.json"))) == 4
     assert len(report["variants"]["titre"]["base"]["phrases"][0]["top10"]) == 3
+    assert report["variants"]["champs_max"]["base"]["gold_evaluation"]["phrases_scored"] == 1
+    assert report["variants"]["champs_max"]["base"]["gold_evaluation"]["top3_hits"] == 1
+    assert report["variants"]["champs_max"]["base"]["phrases"][0]["top10"][0]["winning_field"]
     assert report["variants"]["titre"]["base"]["phrases"][0]["top10"][0]["score_raw"] <= 1
     assert active_index.read_bytes() == active_before
     assert (output / "benchmark-dev.json").is_file()

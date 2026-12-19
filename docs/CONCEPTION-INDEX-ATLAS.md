@@ -2,7 +2,11 @@
 
 ## Version et empreintes
 
-Chaque publication Atlas fournit un manifeste et les métadonnées des fiches. Le build calcule une empreinte SHA-256 déterministe de ces contenus et publie avec l’index trois identifiants : SHA Atlas, SHA du modèle d’embedding et version du tokenizer. Le Cerveau compare ces identifiants à ceux du pack et des composants actifs avant toute recherche. Le cache de chargement est identifié par l’empreinte du contenu, jamais par le seul chemin du pack.
+Chaque publication Atlas fournit un manifeste et les métadonnées des fiches. Le build calcule une empreinte SHA-256 déterministe de ces contenus et publie avec l’index le SHA Atlas, le SHA du modèle, le SHA/la révision du tokenizer et la représentation textuelle. Le format `cerveau-atlas-index-v2` porte explicitement `representation`; l’index antérieur v1 est périmé et doit être reconstruit. Le défaut choisi est `titre_declencheurs_description`; `--representation titre` et `--representation titre_declencheurs` permettent des index alternatifs, chacun identifié et validé séparément. Une modification de représentation déclenche une reconstruction. Le Cerveau compare ces identifiants à ceux du pack et des composants actifs avant toute recherche. Le cache de chargement est identifié par l’empreinte du contenu, jamais par le seul chemin du pack.
+
+La représentation par défaut concatène le titre, les déclencheurs et la description disponibles, puis encode ce texte avec le préfixe `passage:` d’E5 et la troncature à 256 tokens du tokenizer épinglé. Le texte exact de la fiche n’est pas stocké dans l’index; seules ses métadonnées d’identité et son vecteur sont conservés. Une longue concaténation peut donc être tronquée : le diagnostic local de `benchmark-dev` expose le nombre de tokens avant/après troncature pour PLT-009 et INFO-084/085 afin de distinguer cette possibilité d’un échec sémantique. Les longueurs seules ne démontrent pas la cause d’un mauvais rang.
+
+L’expérience `champs_max` encode indépendamment titre, chaque déclencheur et description, puis attribue à une fiche le maximum de ses similarités de champ. Elle n’est pas la représentation de production : le maximum sur davantage de champs peut favoriser les fiches ayant plus de déclencheurs et doit être évalué sur les mêmes cas avec cibles connues. Le centrage par densité de voisins Atlas est retiré de la recherche par défaut; il ne reste qu’en option expérimentale `--experiment-centrage` pour benchmark et n’est pas une règle de décision.
 
 ## Index valide et abstention
 

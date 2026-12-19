@@ -69,7 +69,7 @@ export CERVEAU_INDEX_PATH="$HOME/.local/share/cerveau/index/atlas-e5.json"
 cerveau index-validate --atlas-dir "$ATLAS_DIR" --index "$CERVEAU_INDEX_PATH"
 ```
 
-La construction écrit atomiquement un index local portant l’empreinte Atlas, le SHA des poids, le SHA du tokenizer et sa révision. La validation doit afficher `valid: true`. Une empreinte différente, un tokenizer/modèle différent, un index absent ou invalide signifie « à vérifier »; relancer `index-build` reconstruit l’index sans entraînement ni réglage.
+La construction écrit atomiquement un index local v2 portant l’empreinte Atlas, les SHA des poids/tokenizer, la révision du tokenizer et la représentation textuelle. Le défaut est `titre_declencheurs_description`; tu peux choisir `titre` ou `titre_declencheurs` avec `--representation`. Une ancienne version v1, une autre représentation, une empreinte différente ou un index invalide force une reconstruction. La validation doit afficher `valid: true`. La construction ne fait aucun entraînement ni réglage.
 
 Pour des métadonnées Atlas d’environ 500 fiches, les benchmarks CPU Linux du projet donnent environ 3–7 secondes de calcul d’index et environ 570 MiB de RSS pour le processus complet de benchmark. Ce ne sont pas des garanties pour ton PC : conserve la sortie de `/usr/bin/time -v` (durée, RSS max) comme mesure réelle. Les poids seuls occupent environ 118 MB.
 
@@ -97,7 +97,7 @@ Sur téléphone, ne pas copier le pack d’index PC en supposant la compatibilit
 
 Après installation et configuration des chemins Atlas, index, poids et tokenizer, lancer :
 
-Pour le benchmark exploratoire du jeu de développement (pas un test indépendant), la commande `benchmark-dev` vérifie que l’index actif correspond aux poids/tokenizer/Atlas présents, puis crée trois index distincts sous le répertoire de sortie sans modifier l’index actif. Elle produit les top-10 à pleine précision, représentations titre / titre-déclencheurs / titre-déclencheurs-description, classement de base et centrage voisin (score moins densité moyenne des k voisins Atlas), fréquences top-3, métriques et rangs ciblés. Aucun entraînement ni corpus neutre externe n’est utilisé. Le `k` par défaut est 10; il est paramétrable avec `--k-voisins`. Les résultats et toutes les phrases restent dans le répertoire local hors Git :
+Le benchmark exploratoire vérifie l’index v2 actif et ne le modifie pas. Il crée des index temporaires dédiés sous le répertoire de sortie, compare concaténation et encodage multi-champs (maximum des cosinus titre / déclencheurs individuels / description), et mesure les longueurs tokenizer avant/après troncature pour PLT-009, INFO-084/085. Le centrage voisin est retiré par défaut; `--experiment-centrage` ne l’ajoute qu’en essai explicitement expérimental. Pour mesurer Top-1/Top-3 sur les 12 cas attendus, fournir un JSON local `--cibles` de forme `{"expected_by_line":{"2":["cpu-024"],"3":["cpu-cache"]}}`; les numéros sont les lignes physiques du fichier de phrases et les identifiants peuvent être des préfixes Atlas. Sans ce fichier de référence, le rapport donne les rangs ciblés mais pas une précision gold. Le `k` voisin par défaut est 10 et n’est pas un seuil de décision. Aucune donnée ne sort du PC.
 
 ```bash
 cerveau benchmark-dev \\
@@ -105,7 +105,7 @@ cerveau benchmark-dev \\
   --sortie ~/.local/share/cerveau/exports/benchmark-dev/
 ```
 
-Atlas et index par défaut : `~/.local/share/cerveau/atlas/v0.7.5` et `~/.local/share/cerveau/index/atlas-e5-v0.7.5.json`; les chemins se surchargent avec `--atlas-dir` et `--index`. Le fichier JSON de détails contient les scores bruts et ajustés, le top-10 de chaque phrase par variante/correction et les rangs ciblés phrase par phrase; le fichier Markdown contient les tableaux complets.
+Atlas et index par défaut : `~/.local/share/cerveau/atlas/v0.7.5` et `~/.local/share/cerveau/index/atlas-e5-v0.7.5.json`; les chemins se surchargent avec `--atlas-dir` et `--index`. `benchmark-dev.json` contient les scores et rangs complets; `benchmark-dev.md` les tableaux; quatre index d’expérimentation sont écrits hors Git. Les phrases restent locales.
 
 ```bash
 cerveau serveur --port 8766 \

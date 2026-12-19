@@ -49,8 +49,23 @@ def _valid_vector(vector: list[float]) -> bool:
     )
 
 
-def _card_text(card: dict) -> str:
-    return " ".join([card["title"], *card["triggers"]])
+CARD_REPRESENTATIONS = (
+    "titre",
+    "titre_declencheurs",
+    "titre_declencheurs_description",
+)
+DEFAULT_CARD_REPRESENTATION = "titre_declencheurs_description"
+
+
+def _card_text(card: dict, representation: str = DEFAULT_CARD_REPRESENTATION) -> str:
+    if representation not in CARD_REPRESENTATIONS:
+        raise ValueError(f"Représentation inconnue: {representation}")
+    parts = [card["title"]]
+    if representation != "titre":
+        parts.extend(card["triggers"])
+    if representation == "titre_declencheurs_description" and card.get("description"):
+        parts.append(card["description"])
+    return " ".join(parts)
 
 
 def _read_index(path: Path) -> dict | None:
@@ -75,10 +90,16 @@ def _save_index(path: Path, payload: dict) -> None:
             os.unlink(temporary)
 
 
-def _matches(index: dict | None, atlas_sha: str, encoder: TextEncoder) -> bool:
+def _matches(
+    index: dict | None,
+    atlas_sha: str,
+    encoder: TextEncoder,
+    representation: str = DEFAULT_CARD_REPRESENTATION,
+) -> bool:
     return bool(
         index
-        and index.get("format") == "cerveau-atlas-index-v1"
+        and index.get("format") == "cerveau-atlas-index-v2"
+        and index.get("representation") == representation
         and index.get("atlas_sha256") == atlas_sha
         and index.get("model_sha256") == encoder.model_sha256
         and index.get("tokenizer_version") == encoder.tokenizer_version
@@ -94,6 +115,7 @@ def load_or_rebuild_index(
     *,
     encoder: TextEncoder | None,
     query: str | None = None,
+    representation: str = DEFAULT_CARD_REPRESENTATION,
 ) -> IndexResult:
     """Charge l'index courant, le reconstruit si possible, sinon s'abstient.
 
@@ -110,18 +132,21 @@ def load_or_rebuild_index(
             return IndexResult(IndexStatus.VERIFY, atlas_sha, destination, "encodeur indisponible")
         return IndexResult(IndexStatus.VERIFY, atlas_sha, destination, "index absent ou Atlas modifié; encodeur indisponible")
 
-    rebuilt = not _matches(existing, atlas_sha, encoder)
+    if representation not in CARD_REPRESENTATIONS:
+        return IndexResult(IndexStatus.VERIFY, atlas_sha, destination, f"représentation inconnue: {representation}")
+    rebuilt = not _matches(existing, atlas_sha, encoder, representation)
     try:
         if rebuilt:
             cards = load_atlas_cards(source)
             indexed = []
             for card in cards:
-                vector = encoder.embed(_card_text(card), role="passage")
+                vector = encoder.embed(_card_text(card, representation), role="passage")
                 if not _valid_vector(vector):
                     raise ValueError("vecteur de fiche invalide")
                 indexed.append({"id": card["id"], "title": card["title"], "vector": vector})
             payload = {
-                "format": "cerveau-atlas-index-v1",
+                "format": "cerveau-atlas-index-v2",
+                "representation": representation,
                 "atlas_sha256": atlas_sha,
                 "model_sha256": encoder.model_sha256,
                 "tokenizer_version": encoder.tokenizer_version,

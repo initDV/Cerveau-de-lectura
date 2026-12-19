@@ -13,10 +13,16 @@ def _add_e5_commands(subparsers: argparse._SubParsersAction) -> None:
     build = subparsers.add_parser("index-build", help="construire ou mettre à jour l'index E5 local")
     build.add_argument("--atlas-dir", type=Path, required=True)
     build.add_argument("--index", type=Path, required=True)
+    build.add_argument("--representation", choices=(
+        "titre", "titre_declencheurs", "titre_declencheurs_description"
+    ), default="titre_declencheurs_description")
 
     validate = subparsers.add_parser("index-validate", help="valider les empreintes d'un index E5")
     validate.add_argument("--atlas-dir", type=Path, required=True)
     validate.add_argument("--index", type=Path, required=True)
+    validate.add_argument("--representation", choices=(
+        "titre", "titre_declencheurs", "titre_declencheurs_description"
+    ), default="titre_declencheurs_description")
 
     analyze = subparsers.add_parser("analyser", help="classer localement un fichier, une phrase par ligne")
     analyze.add_argument("input", type=Path)
@@ -43,7 +49,11 @@ def _add_e5_commands(subparsers: argparse._SubParsersAction) -> None:
     )))
     dev.add_argument("--index", type=Path, default=Path.home() / ".local/share/cerveau/index/atlas-e5-v0.7.5.json")
     dev.add_argument("--k-voisins", type=int, default=10,
-                     help="k du centrage local CSLS-like (défaut: 10; aucun seuil de décision)")
+                     help="k du centrage local (défaut: 10; aucun seuil de décision)")
+    dev.add_argument("--experiment-centrage", action="store_true",
+                     help="inclure le centrage voisin expérimental, non utilisé en production")
+    dev.add_argument("--cibles", type=Path,
+                     help="JSON local des lignes et fiches attendues pour top-1/top-3 gold")
 
     server = subparsers.add_parser("serveur", help="interface web locale de test E5")
     server.add_argument("--host", choices=("127.0.0.1",), default="127.0.0.1", help="loopback uniquement")
@@ -80,13 +90,15 @@ def _encoder():
 
 
 def _run_benchmark_dev(args: argparse.Namespace) -> int:
-    from cerveau.benchmark_dev import run_benchmark
+    from cerveau.benchmark_dev import _load_gold_targets, run_benchmark
 
     if args.k_voisins < 1:
         raise ValueError("--k-voisins doit être supérieur ou égal à 1")
     run_benchmark(
         args.phrases, args.sortie, args.atlas_dir, args.index,
         _encoder(), k_neighbors=args.k_voisins,
+        gold_targets=_load_gold_targets(args.cibles),
+        include_neighbor_experiment=args.experiment_centrage,
     )
     return 0
 
@@ -103,13 +115,16 @@ def _index_metadata(index_path: Path) -> dict:
         "tokenizer_sha256": payload["tokenizer_sha256"],
         "tokenizer_version": payload["tokenizer_version"],
         "atlas_sha256": payload["atlas_sha256"],
+        "representation": payload.get("representation"),
     }
 
 
 def _run_index_build(args: argparse.Namespace) -> int:
     from cerveau.atlas_index import IndexStatus, load_or_rebuild_index
 
-    result = load_or_rebuild_index(args.atlas_dir, args.index, encoder=_encoder())
+    result = load_or_rebuild_index(
+        args.atlas_dir, args.index, encoder=_encoder(), representation=args.representation
+    )
     metadata = _index_metadata(args.index) if args.index.is_file() else {}
     print(json.dumps({"status": result.status.value, "reason": result.reason, **metadata}, ensure_ascii=False))
     return 0 if result.status in {IndexStatus.READY, IndexStatus.REBUILT} else 2
@@ -121,7 +136,7 @@ def _run_index_validate(args: argparse.Namespace) -> int:
     encoder = _encoder()
     index = _read_index(args.index)
     atlas_sha = _atlas_content_sha256(args.atlas_dir.expanduser().resolve())
-    valid = _matches(index, atlas_sha, encoder)
+    valid = _matches(index, atlas_sha, encoder, args.representation)
     report = {
         "valid": valid,
         "status": "ready" if valid else "à vérifier",
@@ -131,6 +146,7 @@ def _run_index_validate(args: argparse.Namespace) -> int:
         "model_sha256_expected": encoder.model_sha256,
         "tokenizer_sha256_expected": encoder.tokenizer_sha256,
         "tokenizer_version_expected": encoder.tokenizer_version,
+        "representation_expected": args.representation,
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if valid else 1
