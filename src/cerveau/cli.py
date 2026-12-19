@@ -32,6 +32,20 @@ def _add_e5_commands(subparsers: argparse._SubParsersAction) -> None:
         default=Path.home() / ".local/share/cerveau/logs/analysis.txt",
     )
 
+    server = subparsers.add_parser("serveur", help="interface web locale de test E5")
+    server.add_argument("--port", type=int, default=8766)
+    server.add_argument("--atlas-dir", type=Path, default=Path("reference/atlas"))
+    server.add_argument(
+        "--index",
+        type=Path,
+        default=Path.home() / ".local/share/cerveau/index/atlas-e5.json",
+    )
+    server.add_argument(
+        "--feedback",
+        type=Path,
+        default=Path.home() / ".local/share/cerveau/logs/verdicts.jsonl",
+    )
+
 
 def _encoder():
     from cerveau.e5_onnx import E5OnnxEncoder
@@ -164,6 +178,18 @@ def main() -> None:
         raise SystemExit(_run_index_validate(args))
     elif args.command == "analyser":
         raise SystemExit(_run_analysis(args))
+    elif args.command == "serveur":
+        from cerveau.serveur import LocalTestService, make_server
+
+        service = LocalTestService(args.atlas_dir, args.index, args.feedback)
+        server = make_server(args.port, service)
+        print(f"Cerveau écoute uniquement sur http://127.0.0.1:{args.port}/ (Ctrl+C pour arrêter)")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print("\nArrêt du serveur local.")
+        finally:
+            server.server_close()
     else:
         parser.print_help()
 

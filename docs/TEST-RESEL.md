@@ -63,3 +63,18 @@ Chaque entrée journalise la phrase, le top-3 et les scores, l’état de l’in
 Pour le PC, renvoyer les empreintes rapportées par `index-validate`, versions OS/Python/ONNX Runtime, CPU et RAM, durée d’indexation, RSS max, nombre de fiches/phrases, éventuelles erreurs, et quelques exemples de rangs **après avoir retiré ou masqué les phrases sensibles**. Ne pas joindre `pc.jsonl` ou `pc.txt` bruts s’ils contiennent du texte privé; envoyer plutôt un résumé expurgé ou demander avant de partager les lignes.
 
 Sur téléphone, ne pas copier le pack d’index PC en supposant la compatibilité. Installer les mêmes révisions de modèle/tokenizer uniquement si le runtime ONNX et les instructions du modèle sont compatibles, construire/valider l’index contre l’Atlas installé, puis noter modèle/appareil, empreinte Atlas, temps froid/chaud, RSS ou mémoire disponible, durée et erreurs. L’export AVX512-VNNI doit être vérifié sur le CPU/runtime du téléphone; si l’exécution échoue, ne pas utiliser de top-3 et rapporter l’erreur. Aucun seuil ou décision n’est à régler à partir de cet essai.
+
+## Interface web locale
+
+Après installation et configuration des chemins Atlas, index, poids et tokenizer, lancer :
+
+```bash
+cerveau serveur --port 8766 \
+  --atlas-dir "$ATLAS_DIR" \
+  --index "$CERVEAU_INDEX_PATH" \
+  --feedback "$HOME/.local/share/cerveau/logs/verdicts.jsonl"
+```
+
+Le serveur se lie exclusivement à `127.0.0.1`; ouvrir `http://127.0.0.1:8766/` sur le même PC. Choisir un fichier texte ou coller une phrase par ligne, analyser, puis attribuer un verdict par phrase. Les verdicts persistent localement en JSONL sans le texte source. Le rapport exporté ne contient ni les phrases ni les champs textuels; les exemples restent décochés par défaut et, si cochés, n’exportent que numéro de ligne, verdict, identifiants/titres Atlas et scores. Les journaux/verdicts de travail ne doivent jamais être ajoutés à Git.
+
+Pour arrêter le serveur, retourner au terminal où `cerveau serveur` tourne et faire **Ctrl+C**. Le serveur n’est pas un service d’arrière-plan et ne doit pas être exposé au réseau local.

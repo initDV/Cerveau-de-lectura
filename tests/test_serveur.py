@@ -1,0 +1,61 @@
+import http.client
+import json
+import threading
+
+from cerveau.serveur import LocalTestService, make_server
+
+
+class FakeEncoder:
+    model_sha256 = "fake-model"
+    tokenizer_version = "fake-tokenizer-v1"
+    tokenizer_sha256 = "fake-tokenizer-sha"
+
+    def embed(self, text, *, role):
+        return [float(len(text)), 1.0]
+
+
+def test_local_server_analysis_verdict_and_redacted_report(tmp_path):
+    atlas = tmp_path / "atlas"
+    atlas.mkdir()
+    (atlas / "card.json").write_text(
+        json.dumps({"id": "card-1", "title_fr": "Sujet", "triggers": ["Sujet"]}),
+        encoding="utf-8",
+    )
+    service = LocalTestService(atlas, tmp_path / "index.json", tmp_path / "feedback.jsonl", FakeEncoder())
+    server = make_server(0, service)
+    assert server.server_address[0] == "127.0.0.1"
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    connection = http.client.HTTPConnection("127.0.0.1", server.server_address[1], timeout=3)
+    try:
+        connection.request("GET", "/", headers={"Host": "evil.example"})
+        assert connection.getresponse().status == 403
+
+        connection.request("GET", "/api/status")
+        status = json.loads(connection.getresponse().read())
+        assert status["weights_loaded"] is True
+        assert status["index_state"] == "absent"
+
+        body = json.dumps({"text": "Phrase privée de test"})
+        connection.request("POST", "/api/analyze", body, {"Content-Type": "application/json"})
+        analyzed = json.loads(connection.getresponse().read())
+        assert analyzed["results"][0]["top3"][0]["id"] == "card-1"
+        assert analyzed["results"][0]["decision"] == "à vérifier"
+
+        body = json.dumps({"line": 1, "verdict": "top1_correct"})
+        connection.request("POST", "/api/verdict", body, {"Content-Type": "application/json"})
+        assert json.loads(connection.getresponse().read())["saved"] is True
+        saved = (tmp_path / "feedback.jsonl").read_text(encoding="utf-8")
+        assert "Phrase privée" not in saved
+
+        connection.request("POST", "/api/report", json.dumps({"examples": [1]}), {"Content-Type": "application/json"})
+        report = json.loads(connection.getresponse().read())
+        assert report["counts"]["top1_correct"] == 1
+        assert report["examples"][0]["line"] == 1
+        assert "text" not in report["examples"][0]
+        assert "Phrase privée" not in json.dumps(report)
+    finally:
+        connection.close()
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
