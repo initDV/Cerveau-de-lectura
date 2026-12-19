@@ -14,6 +14,15 @@ class FakeEncoder:
         return [float(len(text)), 1.0]
 
 
+def test_status_does_not_report_empty_folder_as_atlas_version(tmp_path):
+    atlas = tmp_path / "empty-atlas"
+    atlas.mkdir()
+    service = LocalTestService(atlas, tmp_path / "index.json", tmp_path / "feedback.jsonl", FakeEncoder())
+    status = service.status()
+    assert status["atlas_sha256"] is None
+    assert "Aucune fiche" in status["atlas_message"]
+
+
 def test_local_server_analysis_verdict_and_redacted_report(tmp_path):
     atlas = tmp_path / "atlas"
     atlas.mkdir()

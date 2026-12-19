@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -33,8 +34,13 @@ def _add_e5_commands(subparsers: argparse._SubParsersAction) -> None:
     )
 
     server = subparsers.add_parser("serveur", help="interface web locale de test E5")
+    server.add_argument("--host", choices=("127.0.0.1",), default="127.0.0.1", help="loopback uniquement")
     server.add_argument("--port", type=int, default=8766)
-    server.add_argument("--atlas-dir", type=Path, default=Path("reference/atlas"))
+    server.add_argument(
+        "--atlas-dir",
+        type=Path,
+        default=Path(os.environ.get("CERVEAU_ATLAS_PATH", "reference/atlas")),
+    )
     server.add_argument(
         "--index",
         type=Path,

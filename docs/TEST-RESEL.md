@@ -2,7 +2,36 @@
 
 Cette procédure construit un index E5 local, valide ses empreintes puis analyse un texte d’essai. Elle n’évalue pas à elle seule la qualité du classement. Les poids et index restent hors du dépôt Git.
 
-## 1. Installation PC Ubuntu
+## 1. Installation PC Ubuntu en une commande
+
+Le script `scripts/installer-test.sh` clone/met à jour la branche de la PR #1, installe l’extra Python E5, télécharge et vérifie les artefacts, construit/valide l’index, puis démarre le serveur local. Depuis un terminal Ubuntu :
+
+```bash
+curl -fsSL 'https://raw.githubusercontent.com/initDV/Cerveau-de-lectura/arena/468778f3-cerveau-de-lectura/scripts/installer-test.sh' -o /tmp/installer-test.sh && bash /tmp/installer-test.sh
+```
+
+Le serveur s’ouvre sur `http://127.0.0.1:8765/`; l’arrêter avec Ctrl+C. Les fichiers téléchargés, l’environnement et l’index sont sous `~/.local/share/cerveau/`, hors du clone et hors Git. Les variables `CERVEAU_E5_MODEL_PATH`, `CERVEAU_E5_TOKENIZER_PATH` et `CERVEAU_ATLAS_PATH` sont exportées pour les commandes lancées par le script.
+
+### Source Atlas publiée et sommes de contrôle
+
+Le script utilise la release publique [Atlas v0.7.5 — Histoire et civilisations](https://github.com/initDV/atlas/releases/tag/v0.7.5), publiée le 15 décembre 2026. Il n’y a pas un ZIP monolithique : cette release distribue dix archives de domaine et `packs-index.json`. SHA-256 du `packs-index.json` : `2458edeb8ceaef19c3f6e0d02ec53b006db8db9879048d49fe6976fa0ac691ca`. Le script vérifie séparément chaque archive :
+
+| Asset v0.7.5 | SHA-256 |
+|---|---|
+| `001-processeur-latest.zip` | `0e325c5ea63b3c9aa2dc884702db0cd4abddcd6c7890adc44dce114ddc7cf11d` |
+| `002-electronique-latest.zip` | `efa19a86982f21cb2fedc9e88c7aa9afdeac165e3ed605cc221981f9fc310aaf` |
+| `003-informatique-latest.zip` | `2809488474e989934223dee9abd7c98f7769367840d921587cee3810ccaff155` |
+| `004-reseaux-latest.zip` | `3d5c0c00301d0ce8c0c4a39c168336c9e14750dea9318a708a448c5c6ce9895c` |
+| `005-cybersecurite-latest.zip` | `41802c075816a8232c915b3720eb884c4414134eb023535b2dad7fe766da77d3` |
+| `006-sante-latest.zip` | `20cfb152357cc21e82bcdc7dfe46a98596885dd94e2504c1d6992a44e7447960` |
+| `007-histoire-latest.zip` | `82efa2f861d9361e7792a1728f6e7a0ebd9477cbcc84eeaed8d4a41cccb75ca7` |
+| `008-geographie-latest.zip` | `6128fc2aea99d1c89bb590e35239feedcae167e927c5a80181ec6cc448b1c8fe` |
+| `009-mathematiques-statistiques-latest.zip` | `a0fd1f8a9babc68fe9b1f62e427383087f5389518f459a74d0151a19e314eb92` |
+| `010-plantes-latest.zip` | `82b9a1cdef34943a8da3d42481e4ff5e7ad797dac99b26f0c3cae96d193aa7d9` |
+
+Les URL de téléchargement exactes sont les assets attachés à la release ci-dessus; le script les compose sous `/releases/download/v0.7.5/`. En cas de 404, téléchargement impossible ou hash différent, il s’arrête sans lancer l’indexation. Si GitHub rend cette release inaccessible depuis ton réseau, obtenir les mêmes fichiers depuis cette page de release, vérifier les SHA ci-dessus, puis relancer après dépôt des fichiers sous `~/.local/share/cerveau/downloads/` n’est pas encore pris en charge par le script : il faut alors corriger l’accès réseau ou demander un miroir autorisé de ces mêmes assets.
+
+## 2. Installation manuelle PC Ubuntu
 
 Depuis la racine du dépôt Cerveau :
 
@@ -17,7 +46,7 @@ python -m pip install -e '.[e5]'
 
 Les dépendances de l’extra `e5` sont NumPy, ONNX Runtime et Tokenizers. Les poids E5 quantifiés mesurent environ 118 MB; prévoir une connexion et de l’espace disque supplémentaires pour le runtime et l’index.
 
-## 2. Poids, tokenizer et Atlas
+## 3. Artefacts modèle, tokenizer et Atlas
 
 Conserver tous les artefacts hors du dépôt :
 
@@ -31,7 +60,7 @@ Télécharger le modèle `intfloat/multilingual-e5-small`, ONNX `model_qint8_avx
 
 Fournir aussi le pack Atlas local à `--atlas-dir`. Pour reproduire le repère du projet, utiliser Atlas `f7a15fcd74fb4f472ed63bc72be768d9d086791c`; les tests réels ultérieurs devront utiliser le pack installé sur l’appareil et conserver son empreinte.
 
-## 3. Construire puis valider l’index
+## 4. Construire puis valider l’index
 
 ```bash
 export ATLAS_DIR="$HOME/atlas"
@@ -44,7 +73,7 @@ La construction écrit atomiquement un index local portant l’empreinte Atlas, 
 
 Pour des métadonnées Atlas d’environ 500 fiches, les benchmarks CPU Linux du projet donnent environ 3–7 secondes de calcul d’index et environ 570 MiB de RSS pour le processus complet de benchmark. Ce ne sont pas des garanties pour ton PC : conserve la sortie de `/usr/bin/time -v` (durée, RSS max) comme mesure réelle. Les poids seuls occupent environ 118 MB.
 
-## 4. Analyser un fichier et garder le journal local
+## 5. Analyser un fichier et garder le journal local
 
 Créer `phrases.txt`, une phrase par ligne, puis lancer :
 
@@ -58,7 +87,7 @@ cerveau analyser phrases.txt \
 
 Chaque entrée journalise la phrase, le top-3 et les scores, l’état de l’index, les empreintes Atlas/index/modèle/tokenizer, la décision et son motif. À ce stade, la décision est volontairement toujours « à vérifier » : E5 est un récupérateur de propositions, pas un classifieur NON/BACKLOG, et le CLI ne reçoit pas de preuve de triage. Les journaux contiennent les phrases en clair : ils restent locaux et ne doivent pas être commités.
 
-## 5. Rapport à renvoyer, puis essai téléphone
+## 6. Rapport à renvoyer, puis essai téléphone
 
 Pour le PC, renvoyer les empreintes rapportées par `index-validate`, versions OS/Python/ONNX Runtime, CPU et RAM, durée d’indexation, RSS max, nombre de fiches/phrases, éventuelles erreurs, et quelques exemples de rangs **après avoir retiré ou masqué les phrases sensibles**. Ne pas joindre `pc.jsonl` ou `pc.txt` bruts s’ils contiennent du texte privé; envoyer plutôt un résumé expurgé ou demander avant de partager les lignes.
 

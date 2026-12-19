@@ -48,6 +48,9 @@ class LocalTestService:
     def status(self) -> dict[str, Any]:
         try:
             atlas_sha = _atlas_content_sha256(self.atlas_path.resolve())
+            from cerveau.candidats.atlas import load_atlas_cards
+
+            load_atlas_cards(self.atlas_path)
             atlas_error = None
         except (OSError, ValueError) as error:
             atlas_sha = None
@@ -66,6 +69,7 @@ class LocalTestService:
             index_state, index_message = "périmé", "L'empreinte Atlas, les poids ou le tokenizer ne correspondent pas."
         return {
             "atlas_sha256": atlas_sha,
+            "atlas_message": atlas_error or "Atlas détecté.",
             "index_state": index_state,
             "index_message": index_message,
             "weights_loaded": self.encoder is not None,
@@ -185,7 +189,7 @@ PAGE = r'''<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="view
 <label>Fichier texte (.txt), une phrase par ligne <input id="file" type="file" accept="text/plain,.txt"></label><p>Ou coller les phrases ci-dessous :</p><textarea id="text"></textarea><p><button id="analyze">Analyser</button> <button id="report">Exporter le rapport expurgé</button></p><div id="results"></div><a id="download" hidden> Télécharger JSON rapport</a>
 <script>
 const $=id=>document.getElementById(id);let resultMap=new Map();
-async function refresh(){try{const s=await (await fetch('/api/status')).json();$('status').className='banner '+(s.index_state==='valide'?'good':'bad');$('status').textContent=`Atlas ${s.atlas_sha256||'indisponible'} · index ${s.index_state}: ${s.index_message} · poids E5 ${s.weights_loaded?'chargés':'non chargés'}: ${s.weights_message||''}`}catch(e){$('status').textContent=e.message}}
+async function refresh(){try{const s=await (await fetch('/api/status')).json();$('status').className='banner '+(s.index_state==='valide'?'good':'bad');$('status').textContent=`Atlas ${s.atlas_sha256||'indisponible'} (${s.atlas_message}) · index ${s.index_state}: ${s.index_message} · poids E5 ${s.weights_loaded?'chargés':'non chargés'}: ${s.weights_message||''}`}catch(e){$('status').textContent=e.message}}
 $('file').onchange=async e=>{if(e.target.files[0])$('text').value=await e.target.files[0].text()};
 $('analyze').onclick=async()=>{const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('text').value})});const d=await r.json();if(!r.ok){alert(d.error);return}const root=$('results');root.replaceChildren();resultMap.clear();for(const item of d.results){resultMap.set(item.line,item);const card=document.createElement('section');card.className='card';const title=document.createElement('h3');title.textContent=`Ligne ${item.line}: ${item.text}`;card.append(title);const list=document.createElement('ol');for(const candidate of item.top3){const li=document.createElement('li');li.textContent=`${candidate.id} — ${candidate.title} · ${Number(candidate.score).toFixed(4)}`;list.append(li)}card.append(list);const decision=document.createElement('p');decision.textContent=`Décision : ${item.decision} — ${item.reason}`;card.append(decision);for(const [v,label] of [['top1_correct','Top-1 bon'],['correct_in_top3','Bon dans le top-3'],['no_correct_but_exists','Aucune bonne alors qu’une fiche existait'],['no_card_exists','Aucune fiche n’existe']]){const b=document.createElement('button');b.textContent=label;b.onclick=async()=>{const res=await fetch('/api/verdict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({line:item.line,verdict:v})});const data=await res.json();if(!res.ok)alert(data.error);else b.textContent=label+' ✓'};card.append(b)}const label=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.dataset.example=String(item.line);label.append(check,document.createTextNode(' Inclure cet exemple expurgé dans l’export'));card.append(label);root.append(card)}await refresh()};
 $('report').onclick=async()=>{const examples=[...document.querySelectorAll('[data-example]:checked')].map(x=>Number(x.dataset.example));const r=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({examples})});const report=await r.json();const blob=new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'});const link=$('download');link.href=URL.createObjectURL(blob);link.download='rapport-test-cerveau-expurge.json';link.hidden=false;link.click()};refresh();
