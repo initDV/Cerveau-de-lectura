@@ -3,6 +3,139 @@
 from __future__ import annotations
 
 import argparse
+import json
+import sys
+from pathlib import Path
+
+
+def _add_e5_commands(subparsers: argparse._SubParsersAction) -> None:
+    build = subparsers.add_parser("index-build", help="construire ou mettre à jour l'index E5 local")
+    build.add_argument("--atlas-dir", type=Path, required=True)
+    build.add_argument("--index", type=Path, required=True)
+
+    validate = subparsers.add_parser("index-validate", help="valider les empreintes d'un index E5")
+    validate.add_argument("--atlas-dir", type=Path, required=True)
+    validate.add_argument("--index", type=Path, required=True)
+
+    analyze = subparsers.add_parser("analyser", help="classer localement un fichier, une phrase par ligne")
+    analyze.add_argument("input", type=Path)
+    analyze.add_argument("--atlas-dir", type=Path, required=True)
+    analyze.add_argument("--index", type=Path, required=True)
+    analyze.add_argument(
+        "--journal-jsonl",
+        type=Path,
+        default=Path.home() / ".local/share/cerveau/logs/analysis.jsonl",
+    )
+    analyze.add_argument(
+        "--journal-texte",
+        type=Path,
+        default=Path.home() / ".local/share/cerveau/logs/analysis.txt",
+    )
+
+
+def _encoder():
+    from cerveau.e5_onnx import E5OnnxEncoder
+
+    return E5OnnxEncoder()
+
+
+def _index_metadata(index_path: Path) -> dict:
+    import json
+
+    from cerveau.atlas_index import sha256_file
+
+    payload = json.loads(index_path.read_text(encoding="utf-8"))
+    return {
+        "index_sha256": sha256_file(index_path),
+        "model_sha256": payload["model_sha256"],
+        "tokenizer_sha256": payload["tokenizer_sha256"],
+        "tokenizer_version": payload["tokenizer_version"],
+        "atlas_sha256": payload["atlas_sha256"],
+    }
+
+
+def _run_index_build(args: argparse.Namespace) -> int:
+    from cerveau.atlas_index import IndexStatus, load_or_rebuild_index
+
+    result = load_or_rebuild_index(args.atlas_dir, args.index, encoder=_encoder())
+    metadata = _index_metadata(args.index) if args.index.is_file() else {}
+    print(json.dumps({"status": result.status.value, "reason": result.reason, **metadata}, ensure_ascii=False))
+    return 0 if result.status in {IndexStatus.READY, IndexStatus.REBUILT} else 2
+
+
+def _run_index_validate(args: argparse.Namespace) -> int:
+    from cerveau.atlas_index import _atlas_content_sha256, _matches, _read_index, sha256_file
+
+    encoder = _encoder()
+    index = _read_index(args.index)
+    atlas_sha = _atlas_content_sha256(args.atlas_dir.expanduser().resolve())
+    valid = _matches(index, atlas_sha, encoder)
+    report = {
+        "valid": valid,
+        "status": "ready" if valid else "à vérifier",
+        "atlas_sha256_current": atlas_sha,
+        "index_sha256": sha256_file(args.index) if args.index.is_file()
+        else None,
+        "model_sha256_expected": encoder.model_sha256,
+        "tokenizer_sha256_expected": encoder.tokenizer_sha256,
+        "tokenizer_version_expected": encoder.tokenizer_version,
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if valid else 1
+
+
+def _run_analysis(args: argparse.Namespace) -> int:
+    from cerveau.atlas_index import IndexStatus, load_or_rebuild_index
+
+    encoder = _encoder()
+    args.journal_jsonl.parent.mkdir(parents=True, exist_ok=True)
+    args.journal_texte.parent.mkdir(parents=True, exist_ok=True)
+    records = []
+    for line_number, line in enumerate(args.input.read_text(encoding="utf-8").splitlines(), start=1):
+        phrase = line.strip()
+        if not phrase:
+            continue
+        result = load_or_rebuild_index(
+            args.atlas_dir, args.index, encoder=encoder, query=phrase
+        )
+        if result.status is IndexStatus.VERIFY:
+            top3 = []
+            decision_reason = result.reason
+        else:
+            top3 = list(result.top3)
+            decision_reason = "E5 récupère des propositions mais ne décide pas NON/BACKLOG; preuve de règle absente."
+        # Abstention volontaire: aucune preuve triage n'est fournie par le fichier texte.
+        record = {
+            "line": line_number,
+            "text": phrase,
+            "top3": top3,
+            "decision": "à vérifier",
+            "reason": decision_reason,
+            "atlas_sha256": result.atlas_sha256,
+            "index_sha256": _index_metadata(args.index).get("index_sha256") if args.index.exists() else None,
+            "index_status": result.status.value,
+            "model_sha256": encoder.model_sha256,
+            "tokenizer_sha256": encoder.tokenizer_sha256,
+            "tokenizer_version": encoder.tokenizer_version,
+        }
+        records.append(record)
+    with args.journal_jsonl.open("w", encoding="utf-8") as stream:
+        for record in records:
+            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+    with args.journal_texte.open("w", encoding="utf-8") as stream:
+        for record in records:
+            top = "; ".join(
+                f"{item['id']} — {item['title']} ({item['score']:.4f})"
+                for item in record["top3"]
+            ) or "aucune proposition (index absent/périmé)"
+            stream.write(
+                f"L{record['line']}: {record['text']}\n"
+                f"  Top-3: {top}\n"
+                f"  Décision: {record['decision']} — {record['reason']}\n"
+                f"  Atlas: {record['atlas_sha256']} | index: {record['index_sha256']}\n"
+            )
+    print(f"{len(records)} phrases; journaux locaux écrits sous {args.journal_jsonl.parent}")
+    return 0
 
 
 def main() -> None:
@@ -14,26 +147,23 @@ def main() -> None:
     annotate.add_argument("--output", default="data/annotations.jsonl")
     annotate.add_argument("--atlas-dir", default="reference/atlas")
     annotate.add_argument("--lectura-root", default="reference/lectura-planificateur")
+    _add_e5_commands(subparsers)
     args = parser.parse_args()
     if args.command == "annoter":
         from cerveau.annoter import main as annotate_main
 
-        annotate_main_args = [
-            "--host",
-            args.host,
-            "--port",
-            str(args.port),
-            "--output",
-            args.output,
-            "--atlas-dir",
-            args.atlas_dir,
-            "--lectura-root",
-            args.lectura_root,
+        sys.argv = [
+            "cerveau annoter", "--host", args.host, "--port", str(args.port),
+            "--output", args.output, "--atlas-dir", args.atlas_dir,
+            "--lectura-root", args.lectura_root,
         ]
-        import sys
-
-        sys.argv = ["cerveau annoter", *annotate_main_args]
         annotate_main()
+    elif args.command == "index-build":
+        raise SystemExit(_run_index_build(args))
+    elif args.command == "index-validate":
+        raise SystemExit(_run_index_validate(args))
+    elif args.command == "analyser":
+        raise SystemExit(_run_analysis(args))
     else:
         parser.print_help()
 

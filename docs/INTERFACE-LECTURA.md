@@ -26,7 +26,7 @@ Réponse JSON versionnée, sans modifier le texte source :
 
 - `contract_version` : version du contrat;
 - `status` : `ready`, `rebuilt` ou `à vérifier`;
-- `atlas_sha256`, `model_sha256`, `tokenizer_version` : versions réellement utilisées;
+- `atlas_sha256`, `model_sha256`, `tokenizer_sha256`, `tokenizer_version` : versions réellement utilisées;
 - `proposals` : zéro à trois identifiants/titres Atlas et scores de similarité, seulement si l’index est valide;
 - `triage` : `NON`, `BACKLOG_CATALOGUE` ou `à vérifier`, avec code de règle et références de preuve;
 - `reason_code` : motif stable d’abstention ou d’échec, sans prose générée présentée comme preuve.

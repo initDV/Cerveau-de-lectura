@@ -6,6 +6,7 @@ from cerveau.atlas_index import IndexStatus, load_or_rebuild_index
 class FakeEncoder:
     model_sha256 = "fake-model-sha"
     tokenizer_version = "fake-tokenizer-v1"
+    tokenizer_sha256 = "fake-tokenizer-sha"
 
     def embed(self, text, *, role):
         # Déterministe et artificiel : vérifie le flux, pas la qualité sémantique.
@@ -54,7 +55,9 @@ def test_fake_encoder_rebuilds_after_atlas_change_and_checks_index_versions(tmp_
     updated = load_or_rebuild_index(atlas, index_path, encoder=encoder)
     assert updated.status is IndexStatus.REBUILT
     assert updated.atlas_sha256 != old_sha
-    assert json.loads(index_path.read_text(encoding="utf-8"))["cards"][0]["id"] == "two"
+    stored = json.loads(index_path.read_text(encoding="utf-8"))
+    assert stored["cards"][0]["id"] == "two"
+    assert stored["tokenizer_sha256"] == encoder.tokenizer_sha256
 
     changed_encoder = FakeEncoder()
     changed_encoder.model_sha256 = "different-model-sha"
@@ -63,3 +66,6 @@ def test_fake_encoder_rebuilds_after_atlas_change_and_checks_index_versions(tmp_
     changed_encoder.tokenizer_version = "different-tokenizer"
     tokenizer_stale = load_or_rebuild_index(atlas, index_path, encoder=changed_encoder)
     assert tokenizer_stale.status is IndexStatus.REBUILT
+    changed_encoder.tokenizer_sha256 = "different-tokenizer-sha"
+    tokenizer_hash_stale = load_or_rebuild_index(atlas, index_path, encoder=changed_encoder)
+    assert tokenizer_hash_stale.status is IndexStatus.REBUILT

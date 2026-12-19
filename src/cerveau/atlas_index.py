@@ -21,6 +21,7 @@ from cerveau.candidats.atlas import _atlas_content_sha256, load_atlas_cards
 class TextEncoder(Protocol):
     model_sha256: str
     tokenizer_version: str
+    tokenizer_sha256: str
 
     def embed(self, text: str, *, role: str) -> list[float]: ...
 
@@ -79,6 +80,7 @@ def _matches(index: dict | None, atlas_sha: str, encoder: TextEncoder) -> bool:
         and index.get("atlas_sha256") == atlas_sha
         and index.get("model_sha256") == encoder.model_sha256
         and index.get("tokenizer_version") == encoder.tokenizer_version
+        and index.get("tokenizer_sha256") == encoder.tokenizer_sha256
         and isinstance(index.get("cards"), list)
         and all(isinstance(card, dict) and _valid_vector(card.get("vector", [])) for card in index["cards"])
     )
@@ -121,6 +123,7 @@ def load_or_rebuild_index(
                 "atlas_sha256": atlas_sha,
                 "model_sha256": encoder.model_sha256,
                 "tokenizer_version": encoder.tokenizer_version,
+                "tokenizer_sha256": encoder.tokenizer_sha256,
                 "cards": indexed,
             }
             _save_index(destination, payload)
