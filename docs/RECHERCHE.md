@@ -217,7 +217,7 @@ Les recherches lexicales complètes n’ont trouvé aucun terme explicite de soc
 
 ## R17 — Quatre preuves de couverture Atlas jointes à l'échantillon local (2026-12-17)
 
-Après examen des formulations de quatre lignes du lot 100 et du catalogue complet épinglé, quatre copies ont été ajoutées uniquement dans le JSONL privé/ignoré `data/triage-sample-local.jsonl`. Le JSONL source `data/backlog/manque_catalogue.jsonl` n'a été ni modifié ni réécrit. Les labels BACKLOG reprennent le lot de 100 précédemment confirmé par Rak; la source conserve néanmoins son ancien marquage de brouillon, divergence consignée et non masquée.
+Après examen des formulations de quatre lignes du lot 100 et du catalogue complet épinglé, quatre copies ont été ajoutées uniquement dans le JSONL privé/ignoré `data/triage-sample-local.jsonl`. Après confirmation explicite de Rak, le champ `marquage` des phrases 1, 13, 19 et 47 dans le fichier source `data/backlog/manque_catalogue.jsonl` a été mis localement à `validation_humaine_confirmee`; seuls ces quatre champs ont changé. Le fichier source reste ignoré par Git et n'est pas commité. Les labels BACKLOG sont donc résolus localement, sans modification des autres lignes ou champs.
 
 | ID échantillon | Source lot | Code thématique | Fiches proches revues mais non équivalentes |
 |---|---:|---|---|
