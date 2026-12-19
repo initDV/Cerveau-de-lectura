@@ -15,7 +15,8 @@ def _add_e5_commands(subparsers: argparse._SubParsersAction) -> None:
     build.add_argument("--index", type=Path, required=True)
     build.add_argument("--representation", choices=(
         "titre", "titre_declencheurs", "titre_declencheurs_description"
-    ), default="titre_declencheurs_description")
+    ), default="titre_declencheurs_description",
+        help="seule titre_declencheurs_description est production; les autres sont des ablations")
 
     validate = subparsers.add_parser("index-validate", help="valider les empreintes d'un index E5")
     validate.add_argument("--atlas-dir", type=Path, required=True)

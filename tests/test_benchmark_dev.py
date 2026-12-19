@@ -5,6 +5,7 @@ import pytest
 
 from cerveau.atlas_index import load_or_rebuild_index
 from cerveau.benchmark_dev import (
+    _load_gold_targets,
     _nearest_density,
     _representation_text,
     read_phrases,
@@ -28,6 +29,14 @@ def test_read_phrases_ignores_headers_and_preserves_groups(tmp_path):
     phrases.write_text("# A - tech\nphrase a\n# note\n# D - récit\nphrase d\n", encoding="utf-8")
     result = read_phrases(phrases)
     assert [(row["group"], row["text"]) for row in result] == [("A", "phrase a"), ("D", "phrase d")]
+
+
+def test_gold_targets_allow_explicit_no_card(tmp_path):
+    targets = tmp_path / "cibles.json"
+    targets.write_text(
+        json.dumps({"expected_by_line": {"2": ["cpu-024"], "4": []}}), encoding="utf-8"
+    )
+    assert _load_gold_targets(targets) == {2: ["cpu-024"], 4: []}
 
 
 def test_card_representations_and_neighbor_density():
@@ -64,6 +73,9 @@ def test_run_benchmark_writes_separate_indexes_and_full_precision_records(tmp_pa
     assert report["phrase_count"] == 2
     assert report["group_counts"]["A"] == 1
     assert report["group_counts"]["B"] == 1
+    assert report["neighbor_experiment_enabled"] is False
+    assert "centrage_voisin_experimental" not in report["variants"]["titre"]
+    assert "dégrade" in report["experiments"]["champs_max"]
     assert len(list(output.glob("index-*.json"))) == 4
     assert len(report["variants"]["titre"]["base"]["phrases"][0]["top10"]) == 3
     assert report["variants"]["champs_max"]["base"]["gold_evaluation"]["phrases_scored"] == 1

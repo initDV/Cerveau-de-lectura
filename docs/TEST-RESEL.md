@@ -69,7 +69,7 @@ export CERVEAU_INDEX_PATH="$HOME/.local/share/cerveau/index/atlas-e5.json"
 cerveau index-validate --atlas-dir "$ATLAS_DIR" --index "$CERVEAU_INDEX_PATH"
 ```
 
-La construction écrit atomiquement un index local v2 portant l’empreinte Atlas, les SHA des poids/tokenizer, la révision du tokenizer et la représentation textuelle. Le défaut est `titre_declencheurs_description`; tu peux choisir `titre` ou `titre_declencheurs` avec `--representation`. Une ancienne version v1, une autre représentation, une empreinte différente ou un index invalide force une reconstruction. La validation doit afficher `valid: true`. La construction ne fait aucun entraînement ni réglage.
+La construction écrit atomiquement un index local v2 portant l’empreinte Atlas, les SHA des poids/tokenizer, la révision du tokenizer et la représentation textuelle. La seule représentation de production est `titre_declencheurs_description`; `titre` et `titre_declencheurs` via `--representation` ne sont que des ablations locales et ne conviennent pas au serveur de production. Une ancienne version v1, une autre représentation, une empreinte différente ou un index invalide force une reconstruction. La validation doit afficher `valid: true`. La construction ne fait aucun entraînement ni réglage.
 
 Pour des métadonnées Atlas d’environ 500 fiches, les benchmarks CPU Linux du projet donnent environ 3–7 secondes de calcul d’index et environ 570 MiB de RSS pour le processus complet de benchmark. Ce ne sont pas des garanties pour ton PC : conserve la sortie de `/usr/bin/time -v` (durée, RSS max) comme mesure réelle. Les poids seuls occupent environ 118 MB.
 

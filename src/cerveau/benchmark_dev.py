@@ -20,6 +20,11 @@ from cerveau.atlas_index import (
 )
 from cerveau.candidats.atlas import load_atlas_cards
 
+EXPERIMENT_STATUS = {
+    "champs_max": "expérimental; dégrade sur le jeu de développement rapporté par l’utilisateur",
+    "centrage_voisin": "expérimental; dégrade sur le jeu de développement rapporté par l’utilisateur",
+}
+
 TARGET_IDS = (
     "CPU-024", "CPU-071", "CPU-072", "INFO-084", "INFO-085",
     "HIS-048", "HIS-049", "NET-043", "PLT-003", "MAT-043", "INFO-071",
@@ -112,9 +117,11 @@ def _summarize(
                 target_ranks[target] = int(np.where(ranking == matches[0])[0][0]) + 1
         expected = gold_targets.get(int(query["line"])) if gold_targets else None
         gold_top1 = gold_top3 = None
-        if expected:
-            gold_top1 = _matches_expected(card_ids[int(ranking[0])], expected)
-            gold_top3 = any(_matches_expected(card_ids[int(idx)], expected) for idx in ranking[:3])
+        if expected is not None:
+            gold_top1 = bool(expected) and _matches_expected(card_ids[int(ranking[0])], expected)
+            gold_top3 = bool(expected) and any(
+                _matches_expected(card_ids[int(idx)], expected) for idx in ranking[:3]
+            )
         records.append({
             **query,
             "expected_ids": expected,
@@ -144,6 +151,7 @@ def _summarize(
             "phrases_scored": sum(record["gold_top1"] is not None for record in records),
             "top1_hits": sum(record["gold_top1"] is True for record in records),
             "top3_hits": sum(record["gold_top3"] is True for record in records),
+            "no_card_expected": sum(record["expected_ids"] == [] for record in records),
         },
         "top3_frequency": frequency,
         "target_rank_summary": {
@@ -166,8 +174,8 @@ def _load_gold_targets(path: Path | None) -> dict[int, list[str]] | None:
     for line, ids in mapping.items():
         if isinstance(ids, str):
             ids = [ids]
-        if not isinstance(ids, list) or not ids or not all(isinstance(item, str) for item in ids):
-            raise ValueError(f"Cibles invalides pour la ligne {line}")
+        if not isinstance(ids, list) or not all(isinstance(item, str) for item in ids):
+            raise ValueError(f"Cibles invalides pour la ligne {line}; utiliser [] pour une phrase sans fiche attendue")
         result[int(line)] = ids
     return result
 
@@ -261,7 +269,8 @@ def run_benchmark(
                 densities, gold_targets,
             )
 
-    # Encode each field independently; per-card score is max cosine over its fields.
+    # EXPERIMENTAL ONLY: multi-field max degraded on the reported development set;
+    # never used by the production index or query path.
     fields_by_card: list[list[tuple[str, list[float]]]] = []
     for card in cards:
         field_texts = [("titre", card["title"])]
@@ -309,7 +318,9 @@ def run_benchmark(
         "active_index_path": str(active_index_path), "active_index_sha256": sha256_file(active_index_path),
         "model_sha256": encoder.model_sha256, "tokenizer_sha256": encoder.tokenizer_sha256,
         "tokenizer_version": encoder.tokenizer_version, "k_neighbors": min(k_neighbors, len(cards)-1),
+        "production_representation": DEFAULT_CARD_REPRESENTATION,
         "neighbor_experiment_enabled": include_neighbor_experiment,
+        "experiments": EXPERIMENT_STATUS,
         "target_ids": list(TARGET_IDS), "variants": variants,
         "token_lengths_targets": _diagnose_card_lengths(encoder, cards),
         "gold_target_source": "local mapping" if gold_targets else None,
@@ -332,7 +343,9 @@ def _markdown(result: dict[str, Any]) -> str:
             gold = summary["gold_evaluation"]
             top1 = "—" if gold is None else f"{gold['top1_hits']}/{gold['phrases_scored']}"
             top3 = "—" if gold is None else f"{gold['top3_hits']}/{gold['phrases_scored']}"
-            lines.append(f"| {rep} | {method} | {metrics['near_top1_count_median']:.1f} | {metrics['top1_top2_gap_median']:.8f} | {top1} | {top3} |")
+            label = f"{rep} (expérimental; dégrade sur dev)" if rep == "champs_max" else rep
+            method_label = f"{method} (expérimental; dégrade sur dev)" if method == "centrage_voisin_experimental" else method
+            lines.append(f"| {label} | {method_label} | {metrics['near_top1_count_median']:.1f} | {metrics['top1_top2_gap_median']:.8f} | {top1} | {top3} |")
     lines += ["", "| Variante | Méthode | ID | Fiche | Top-3 fréquence |", "|---|---|---|---|---:|"]
     for rep, data in result["variants"].items():
         for method, summary in data.items():
@@ -348,6 +361,9 @@ def _markdown(result: dict[str, Any]) -> str:
             for card_id, stats in summary["target_rank_summary"].items():
                 val = "—" if stats["median_rank"] is None else f"{stats['median_rank']:.1f} / {stats['min_rank']}–{stats['max_rank']}"
                 lines.append(f"| {rep} | {method} | {card_id} | {val} |")
+    lines += ["", "### Statut des variantes\n"]
+    for name, note in result["experiments"].items():
+        lines.append(f"- `{name}` : {note}.")
     lines += ["", "### Longueurs tokenizer des fiches ciblées\n", "```json", json.dumps(result["token_lengths_targets"], ensure_ascii=False, indent=2), "```"]
     return "\n".join(lines) + "\n"
 
@@ -370,5 +386,7 @@ def _print_markdown(result: dict[str, Any]) -> None:
             metrics, gold = summary["metrics"], summary["gold_evaluation"]
             top1 = "—" if gold is None else f"{gold['top1_hits']}/{gold['phrases_scored']}"
             top3 = "—" if gold is None else f"{gold['top3_hits']}/{gold['phrases_scored']}"
-            print(f"| {rep} | {method} | {metrics['near_top1_count_median']:.1f} | {metrics['top1_top2_gap_median']:.8f} | {top1} | {top3} |")
+            label = f"{rep} (expérimental; dégrade sur dev)" if rep == "champs_max" else rep
+            method_label = f"{method} (expérimental; dégrade sur dev)" if method == "centrage_voisin_experimental" else method
+            print(f"| {label} | {method_label} | {metrics['near_top1_count_median']:.1f} | {metrics['top1_top2_gap_median']:.8f} | {top1} | {top3} |")
     print("Top-3 complets, rangs et diagnostics de longueur : benchmark-dev.md / benchmark-dev.json.")
