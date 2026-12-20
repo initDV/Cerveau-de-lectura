@@ -2,6 +2,7 @@ import json
 
 import numpy as np
 import pytest
+from atlas_fixture import write_complete_atlas
 
 from cerveau.atlas_index import load_or_rebuild_index
 from cerveau.benchmark_dev import (
@@ -57,14 +58,12 @@ def test_card_representations_and_neighbor_density():
 
 def test_run_benchmark_writes_separate_indexes_and_full_precision_records(tmp_path):
     atlas = tmp_path / "atlas"
-    atlas.mkdir()
     cards = [
         {"id": "cpu-024-cycle", "title_fr": "Cycle", "triggers": ["processeur"], "description": "Instructions."},
         {"id": "info-084-chiffrement", "title_fr": "Chiffrement", "triggers": ["clé"], "description": "Données protégées."},
         {"id": "plantes-001", "title_fr": "Plante", "triggers": ["racine"], "description": "Croissance."},
     ]
-    for number, card in enumerate(cards):
-        (atlas / f"{number}.json").write_text(json.dumps(card), encoding="utf-8")
+    write_complete_atlas(atlas, cards)
     encoder = FakeEncoder()
     active_index = tmp_path / "active.json"
     assert load_or_rebuild_index(atlas, active_index, encoder=encoder).status.value == "rebuilt"

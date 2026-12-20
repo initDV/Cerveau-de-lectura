@@ -81,30 +81,158 @@ _ATLAS_CACHE: OrderedDict[str, tuple[dict[str, Any], ...]] = OrderedDict()
 _ATLAS_CACHE_MAXSIZE = 4
 
 
-def _atlas_content_sha256(source: Path) -> str:
-    """Empreinte des chemins et octets de tous les JSON (manifestes inclus)."""
-    if source.is_file() and zipfile.is_zipfile(source):
-        with zipfile.ZipFile(source) as archive:
-            files = [
-                (name, archive.read(name))
-                for name in sorted(archive.namelist())
-                if name.lower().endswith(".json")
-            ]
-    elif source.is_file() and source.suffix.lower() == ".json":
-        files = [(source.name, source.read_bytes())]
-    elif source.is_dir():
-        files = [
-            (str(path.relative_to(source)), path.read_bytes())
-            for path in sorted(source.rglob("*.json"))
-        ]
+ATLAS_V075_SLUGS = (
+    "001-processeur",
+    "002-electronique",
+    "003-informatique",
+    "004-reseaux",
+    "005-cybersecurite",
+    "006-sante",
+    "007-histoire",
+    "008-geographie",
+    "009-mathematiques-statistiques",
+    "010-plantes",
+)
+
+
+def _canonical_json_path(name: str, slug: str) -> str:
+    """Normalize ZIP paths and prefix each flat pack member with its manifest slug."""
+    if name.startswith("/") or "\\" in name:
+        raise ValueError(f"Chemin JSON Atlas non sûr: {name!r}")
+    parts = [part for part in name.split("/") if part not in {"", "."}]
+    if not parts or ".." in parts:
+        raise ValueError(f"Chemin JSON Atlas non sûr: {name!r}")
+    if parts[0] == "domains":
+        if len(parts) < 3 or parts[1] != slug:
+            raise ValueError(f"Slug incohérent dans le chemin Atlas: {name!r}")
+        parts = parts[2:]
+    elif parts[0] == slug:
+        parts = parts[1:]
+    if not parts or not parts[-1].lower().endswith(".json"):
+        raise ValueError(f"Chemin JSON Atlas invalide: {name!r}")
+    return f"{slug}/{'/'.join(parts)}"
+
+
+def _read_packs_index(source: Path) -> tuple[bytes, dict[str, Any]]:
+    candidates = (
+        source / "packs-index.json",
+        source / "packs-index-v0.7.5.json",
+        source / "catalog" / "packs-index.json",
+    )
+    for path in candidates:
+        if path.is_file():
+            raw = path.read_bytes()
+            break
     else:
-        raise FileNotFoundError(f"Atlas introuvable : {source}")
+        raise ValueError("packs-index.json absent; empreinte Atlas partielle refusée")
+    try:
+        index = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ValueError("packs-index.json invalide") from error
+    packs = index.get("packs") if isinstance(index, dict) else None
+    if not isinstance(packs, list) or len(packs) != len(ATLAS_V075_SLUGS):
+        raise ValueError("packs-index.json doit déclarer exactement les dix packs Atlas attendus")
+    slugs = [pack.get("slug") for pack in packs if isinstance(pack, dict)]
+    if tuple(sorted(slugs)) != tuple(sorted(ATLAS_V075_SLUGS)):
+        raise ValueError("Les slugs Atlas ne correspondent pas aux dix packs v0.7.5")
+    return raw, index
+
+
+def _zip_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _add_domain_files(
+    files: dict[str, bytes], slug: str, members: list[tuple[str, bytes]], expected_cards: int
+) -> None:
+    count = 0
+    has_manifest = False
+    for member_name, content in members:
+        if not member_name.lower().endswith(".json"):
+            continue
+        canonical = _canonical_json_path(member_name, slug)
+        if canonical in files:
+            raise ValueError(f"Chemin JSON Atlas dupliqué: {canonical}")
+        files[canonical] = content
+        if canonical == f"{slug}/manifest.json":
+            has_manifest = True
+        else:
+            count += 1
+    if not has_manifest or count != expected_cards:
+        raise ValueError(
+            f"Pack {slug} incomplet: manifeste={has_manifest}, fiches={count}, attendu={expected_cards}"
+        )
+
+
+def _collect_unpacked(source: Path, packs: list[dict[str, Any]]) -> dict[str, bytes] | None:
+    domain_base = source / "domains" if (source / "domains").is_dir() else source
+    domain_dirs = [domain_base / pack["slug"] for pack in packs]
+    if not all(path.is_dir() for path in domain_dirs):
+        return None
+    files: dict[str, bytes] = {}
+    for pack, domain_dir in zip(packs, domain_dirs, strict=True):
+        members = [
+            (path.relative_to(domain_dir).as_posix(), path.read_bytes())
+            for path in sorted(domain_dir.rglob("*.json"))
+        ]
+        _add_domain_files(files, pack["slug"], members, int(pack["hologram_count"]))
+    return files
+
+
+def _collect_flat_zip_set(source: Path, packs: list[dict[str, Any]]) -> dict[str, bytes]:
+    archives = {path.name: path for path in source.glob("*.zip")}
+    files: dict[str, bytes] = {}
+    found: set[str] = set()
+    for pack in packs:
+        slug = pack["slug"]
+        aliases = {str(pack.get("file", "")), f"{slug}-latest.zip"}
+        matched = [(name, path) for name, path in archives.items() if name in aliases]
+        if len(matched) != 1:
+            raise ValueError(f"ZIP absent ou ambigu pour le pack {slug}")
+        filename, archive_path = matched[0]
+        if filename in found:
+            raise ValueError(f"ZIP réutilisé pour plusieurs packs: {filename}")
+        found.add(filename)
+        if _zip_sha256(archive_path) != pack.get("sha256"):
+            raise ValueError(f"SHA-256 ZIP incorrect pour {filename}")
+        with zipfile.ZipFile(archive_path) as archive:
+            members = [
+                (name, archive.read(name))
+                for name in archive.namelist()
+                if not name.endswith("/")
+            ]
+        _add_domain_files(files, slug, members, int(pack["hologram_count"]))
+    return files
+
+
+def _atlas_content_sha256(source: Path) -> str:
+    """Hash canonical du dossier décompressé ou du lot complet des dix ZIP plats.
+
+    Le flux contient les JSON de domaines sous ``slug/path``, puis le
+    ``packs-index.json`` inchangé. Les entrées sont triées par octets UTF-8;
+    chaque chemin et contenu est suivi d'un NUL. Tout jeu incomplet échoue fermé.
+    """
+    source = Path(source).expanduser().resolve()
+    if source.is_file() and zipfile.is_zipfile(source):
+        raise ValueError("Un ZIP plat isolé est partiel; fournir le dossier des dix ZIP et packs-index.json")
+    if not source.is_dir():
+        raise FileNotFoundError(f"Répertoire Atlas ou lot de ZIP introuvable : {source}")
+    index_bytes, index = _read_packs_index(source)
+    packs = index["packs"]
+    files = _collect_unpacked(source, packs)
+    if files is None:
+        files = _collect_flat_zip_set(source, packs)
+    files["packs-index.json"] = index_bytes
 
     digest = hashlib.sha256()
-    for name, content in files:
+    for name in sorted(files, key=lambda value: value.encode("utf-8")):
         digest.update(name.encode("utf-8"))
         digest.update(b"\0")
-        digest.update(content)
+        digest.update(files[name])
         digest.update(b"\0")
     return digest.hexdigest()
 
@@ -119,9 +247,29 @@ def _load_atlas_cached(source: Path, fingerprint: str) -> tuple[dict[str, Any], 
     return _ATLAS_CACHE[fingerprint]
 
 
+def _metadata_only_cache_key(source: Path) -> str:
+    """Cache key for legacy single-pack import; never an Atlas release fingerprint."""
+    digest = hashlib.sha256()
+    if source.is_file():
+        digest.update(source.read_bytes())
+    elif source.is_dir():
+        for path in sorted(source.rglob("*.json")):
+            digest.update(path.relative_to(source).as_posix().encode("utf-8"))
+            digest.update(b"\0")
+            digest.update(path.read_bytes())
+            digest.update(b"\0")
+    else:
+        raise FileNotFoundError(f"Atlas introuvable : {source}")
+    return f"metadata-only:{digest.hexdigest()}"
+
+
 def load_atlas_cards(source: str | Path) -> list[dict[str, Any]]:
     path = Path(source).expanduser().resolve()
-    fingerprint = _atlas_content_sha256(path)
+    try:
+        fingerprint = _atlas_content_sha256(path)
+    except ValueError:
+        # Import/search tools may read a single pack, but its key can never validate an index.
+        fingerprint = _metadata_only_cache_key(path)
     cards = list(_load_atlas_cached(path, fingerprint))
     if not cards:
         raise ValueError(f"Aucune fiche avec déclencheurs reconnue dans {source}")

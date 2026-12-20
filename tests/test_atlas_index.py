@@ -1,8 +1,10 @@
 import json
+import zipfile
 
 import pytest
 
 from cerveau.atlas_index import IndexStatus, _card_text, load_or_rebuild_index
+from cerveau.candidats.atlas import _atlas_content_sha256
 
 
 class FakeEncoder:
@@ -15,13 +17,83 @@ class FakeEncoder:
         return [float(len(text)), 1.0]
 
 
+def _write_atlas_cards(root, cards):
+    from cerveau.candidats.atlas import ATLAS_V075_SLUGS
+
+    domain_root = root / "domains"
+    pack_index = []
+    for slug in ATLAS_V075_SLUGS:
+        domain = domain_root / slug
+        (domain / "holograms").mkdir(parents=True, exist_ok=True)
+        (domain / "manifest.json").write_text(json.dumps({"slug": slug}), encoding="utf-8")
+        domain_cards = cards if slug == ATLAS_V075_SLUGS[0] else []
+        for index, card in enumerate(domain_cards):
+            (domain / "holograms" / f"{index}.json").write_text(json.dumps(card), encoding="utf-8")
+        pack_index.append({
+            "slug": slug,
+            "file": f"{slug}-latest.zip",
+            "sha256": "test-only",
+            "hologram_count": len(domain_cards),
+        })
+    (root / "packs-index.json").write_text(json.dumps({"packs": pack_index}), encoding="utf-8")
+
+
 def _write_atlas(root, card_id, title):
-    root.mkdir(exist_ok=True)
-    (root / "manifest.json").write_text(json.dumps({"release": card_id}), encoding="utf-8")
-    (root / "card.json").write_text(
-        json.dumps({"id": card_id, "title_fr": title, "triggers": [title]}),
+    _write_atlas_cards(root, [{"id": card_id, "title_fr": title, "triggers": [title]}])
+
+
+def test_canonical_atlas_fingerprint_matches_unpacked_tree_and_flat_zip_set(tmp_path):
+    from cerveau.candidats.atlas import ATLAS_V075_SLUGS, _zip_sha256
+
+    unpacked = tmp_path / "unpacked"
+    domain_root = unpacked / "domains"
+    zip_set = tmp_path / "release-zips"
+    domain_root.mkdir(parents=True)
+    zip_set.mkdir()
+    packs = []
+    for slug in ATLAS_V075_SLUGS:
+        manifest = json.dumps({"domain": slug}, separators=(",", ":")).encode()
+        card = json.dumps({"id": slug, "title_fr": slug, "triggers": [slug]}, separators=(",", ":")).encode()
+        target = domain_root / slug
+        (target / "holograms").mkdir(parents=True)
+        (target / "manifest.json").write_bytes(manifest)
+        (target / "holograms" / "card.json").write_bytes(card)
+        filename = f"{slug}-latest.zip"
+        archive_path = zip_set / filename
+        with zipfile.ZipFile(archive_path, "w") as archive:
+            archive.writestr("./manifest.json", manifest)
+            archive.writestr("./holograms/./card.json", card)
+        packs.append({
+            "slug": slug,
+            "file": filename,
+            "sha256": _zip_sha256(archive_path),
+            "hologram_count": 1,
+        })
+    index = json.dumps({"schema_version": 1, "packs": packs}, separators=(",", ":")).encode()
+    (unpacked / "packs-index.json").write_bytes(index)
+    (zip_set / "packs-index-v0.7.5.json").write_bytes(index)
+
+    assert _atlas_content_sha256(unpacked) == _atlas_content_sha256(zip_set)
+
+
+def test_canonical_atlas_fingerprint_rejects_missing_index_or_pack(tmp_path):
+    missing = tmp_path / "missing-index"
+    missing.mkdir()
+    with pytest.raises(ValueError, match="packs-index.json absent"):
+        _atlas_content_sha256(missing)
+
+    incomplete = tmp_path / "incomplete-zip-set"
+    incomplete.mkdir()
+    (incomplete / "packs-index.json").write_text(
+        json.dumps({"packs": [{"slug": slug} for slug in (
+            "001-processeur", "002-electronique", "003-informatique", "004-reseaux",
+            "005-cybersecurite", "006-sante", "007-histoire", "008-geographie",
+            "009-mathematiques-statistiques", "010-plantes",
+        )]}),
         encoding="utf-8",
     )
+    with pytest.raises(ValueError, match="ZIP absent ou ambigu"):
+        _atlas_content_sha256(incomplete)
 
 
 def test_versioned_card_representations():
@@ -51,13 +123,10 @@ def test_index_reports_full_precision_gap_and_near_top1_count(tmp_path):
     from cerveau.atlas_index import IndexStatus, load_or_rebuild_index
 
     atlas = tmp_path / "atlas"
-    atlas.mkdir()
-    cards = [("a", "A", "one"), ("b", "B", "two"), ("c", "C", "three")]
-    for card_id, title, trigger in cards:
-        (atlas / f"{card_id}.json").write_text(
-            json.dumps({"id": card_id, "title_fr": title, "triggers": [trigger]}),
-            encoding="utf-8",
-        )
+    _write_atlas_cards(atlas, [
+        {"id": card_id, "title_fr": title, "triggers": [trigger]}
+        for card_id, title, trigger in (("a", "A", "one"), ("b", "B", "two"), ("c", "C", "three"))
+    ])
 
     class RankedEncoder(FakeEncoder):
         def embed(self, text, *, role):

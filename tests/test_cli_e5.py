@@ -1,6 +1,8 @@
 import json
 from argparse import Namespace
 
+from atlas_fixture import write_complete_atlas
+
 from cerveau import cli
 
 
@@ -15,11 +17,7 @@ class FakeEncoder:
 
 def test_analyse_writes_local_jsonl_with_top3_version_and_safe_decision(tmp_path, monkeypatch):
     atlas = tmp_path / "atlas"
-    atlas.mkdir()
-    (atlas / "card.json").write_text(
-        json.dumps({"id": "c1", "title_fr": "Sujet", "triggers": ["Sujet"]}),
-        encoding="utf-8",
-    )
+    write_complete_atlas(atlas, [{"id": "c1", "title_fr": "Sujet", "triggers": ["Sujet"]}])
     text_file = tmp_path / "input.txt"
     text_file.write_text("Phrase de test\nAutre phrase\n", encoding="utf-8")
     jsonl = tmp_path / "logs" / "run.jsonl"

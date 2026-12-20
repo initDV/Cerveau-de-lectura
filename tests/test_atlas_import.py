@@ -1,6 +1,8 @@
 import json
 import zipfile
 
+import pytest
+
 from cerveau.candidats.atlas import (
     _ATLAS_CACHE,
     _ATLAS_CACHE_MAXSIZE,
@@ -38,7 +40,7 @@ def test_import_released_pack_zip_with_lectura_fiche_format(tmp_path):
     assert load_atlas_cards(archive)[0]["id"] == "android-example"
 
 
-def test_replacing_zip_pack_at_same_path_invalidates_cache_and_hashes_manifest(tmp_path):
+def test_single_pack_zip_is_importable_but_never_a_complete_atlas_fingerprint(tmp_path):
     archive = tmp_path / "pack.zip"
 
     def write_pack(card_id, version):
@@ -50,15 +52,11 @@ def test_replacing_zip_pack_at_same_path_invalidates_cache_and_hashes_manifest(t
             )
 
     write_pack("first", 1)
-    first_hash = _atlas_content_sha256(archive)
+    with pytest.raises(ValueError, match="ZIP plat isolé est partiel"):
+        _atlas_content_sha256(archive)
     assert load_atlas_cards(archive)[0]["id"] == "first"
 
-    write_pack("first", 2)
-    assert _atlas_content_sha256(archive) != first_hash  # manifest seul mis à jour
-    assert load_atlas_cards(archive)[0]["id"] == "first"
-
-    write_pack("second", 3)
-    assert _atlas_content_sha256(archive) != first_hash
+    write_pack("second", 2)
     assert load_atlas_cards(archive)[0]["id"] == "second"
 
 

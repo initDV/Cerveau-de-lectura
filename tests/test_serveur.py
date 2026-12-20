@@ -2,6 +2,8 @@ import http.client
 import json
 import threading
 
+from atlas_fixture import write_complete_atlas
+
 from cerveau.serveur import LocalTestService, make_server
 
 
@@ -20,16 +22,12 @@ def test_status_does_not_report_empty_folder_as_atlas_version(tmp_path):
     service = LocalTestService(atlas, tmp_path / "index.json", tmp_path / "feedback.jsonl", FakeEncoder(), tmp_path / "export.jsonl")
     status = service.status()
     assert status["atlas_sha256"] is None
-    assert "Aucune fiche" in status["atlas_message"]
+    assert "packs-index.json absent" in status["atlas_message"]
 
 
 def test_local_server_analysis_verdict_and_redacted_report(tmp_path):
     atlas = tmp_path / "atlas"
-    atlas.mkdir()
-    (atlas / "card.json").write_text(
-        json.dumps({"id": "card-1", "title_fr": "Sujet", "triggers": ["Sujet"]}),
-        encoding="utf-8",
-    )
+    write_complete_atlas(atlas, [{"id": "card-1", "title_fr": "Sujet", "triggers": ["Sujet"]}])
     service = LocalTestService(atlas, tmp_path / "index.json", tmp_path / "feedback.jsonl", FakeEncoder(), tmp_path / "export.jsonl")
     server = make_server(0, service)
     assert server.server_address[0] == "127.0.0.1"
