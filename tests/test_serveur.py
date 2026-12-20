@@ -43,7 +43,7 @@ def test_local_server_analysis_verdict_and_redacted_report(tmp_path):
         assert status["weights_loaded"] is True
         assert status["index_state"] == "absent"
 
-        body = json.dumps({"text": "# B - test\nPhrase privée de test"})
+        body = json.dumps({"text": "# B - test\nTexte synthétique de test"})
         connection.request("POST", "/api/analyze", body, {"Content-Type": "application/json"})
         analyzed = json.loads(connection.getresponse().read())
         assert len(analyzed["results"]) == 1
@@ -55,17 +55,32 @@ def test_local_server_analysis_verdict_and_redacted_report(tmp_path):
         assert analyzed["results"][0]["near_top1_count"] == 1
         assert analyzed["results"][0]["ranking_uncertain"] is False
 
+        body = json.dumps({"phrase": "Texte synthétique pour l'API", "selected_card_id": "card-1"})
+        connection.request("POST", "/api/v1/second-opinion", body, {"Content-Type": "application/json"})
+        opinion = json.loads(connection.getresponse().read())["results"][0]
+        assert opinion["top3"][0]["id"] == "card-1"
+        assert opinion["near_top1_count"] == 1
+        assert opinion["second_opinion"]["status"] == "à vérifier"
+        assert opinion["second_opinion"]["selected_in_top3"] is True
+        assert not (tmp_path / "feedback.jsonl").exists()
+
+        body = json.dumps({"phrases": ["Un", {"phrase": "Deux", "selected_card_id": "other"}]})
+        connection.request("POST", "/api/v1/second-opinion", body, {"Content-Type": "application/json"})
+        batch = json.loads(connection.getresponse().read())["results"]
+        assert len(batch) == 2
+        assert batch[1]["second_opinion"]["selected_in_top3"] is False
+
         body = json.dumps({"line": 2, "verdict": "top1_correct"})
         connection.request("POST", "/api/verdict", body, {"Content-Type": "application/json"})
         assert json.loads(connection.getresponse().read())["saved"] is True
         saved = (tmp_path / "feedback.jsonl").read_text(encoding="utf-8")
-        assert "Phrase privée" not in saved
+        assert "Texte synthétique" not in saved
 
         connection.request("POST", "/api/export", "{}", {"Content-Type": "application/json"})
         exported = json.loads(connection.getresponse().read())
         rows = [json.loads(line) for line in (tmp_path / "export.jsonl").read_text(encoding="utf-8").splitlines()]
         assert exported["rows"] == 1
-        assert rows[0]["text"] == "Phrase privée de test"
+        assert rows[0]["text"] == "Texte synthétique de test"
         assert rows[0]["group"] == "B"
         assert rows[0]["verdict"] == "top1_correct"
         assert "score" in rows[0]["top3"][0]
@@ -75,7 +90,7 @@ def test_local_server_analysis_verdict_and_redacted_report(tmp_path):
         assert report["counts"]["top1_correct"] == 1
         assert report["examples"][0]["line"] == 2
         assert "text" not in report["examples"][0]
-        assert "Phrase privée" not in json.dumps(report)
+        assert "Texte synthétique" not in json.dumps(report)
     finally:
         connection.close()
         server.shutdown()

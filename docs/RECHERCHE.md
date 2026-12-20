@@ -238,6 +238,28 @@ Le point 3 est maintenant traité pour éviter une matrice trompeuse : `tools/tr
 
 Ce résultat vérifie le câblage des preuves et l'abstention hors périmètre; il ne prouve pas la généralisation. Les six codes NON restent à confirmer par Rak, les labels BACKLOG s'appuient sur sa confirmation antérieure du lot 100 malgré le marquage local en attente conservé dans le fichier source. Le gold n'a pas été utilisé, aucun texte n'a été ajouté aux rapports, et aucun entraînement n'a été lancé.
 
+## R19 — Jeux exploratoires de récupération Atlas et règle de second avis (2026-12-19)
+
+### Résultats transmis, sans nouvel examen du benchmark
+
+Jeu 1 (résultat antérieur communiqué) : concaténation, 8/12 Top-1, 10/12 Top-3 et 11/12 Top-10 sur les 12 phrases ciblables. Jeu 2 : concaténation, 14/21 Top-1 et 19/21 Top-3; erreurs Top-3 rapportées : ligne physique 15, PLT-009 absente (PLT-011 Top-1), et ligne 23, INFO-071 absente (CYB-011 Top-1). Les deux cas « indécidable » sont exclus, les treize cas « aucune fiche » n’entrent pas dans les métriques de rappel positif. Le hash de cibles déclaré utilisé par Rak est `305d96be…`; le fichier local disponible ici a le hash `bb1bbcfcd40fc27f929ead1ae5cdc230a6c9f222271d5471ee502d3b825f15fe`. Le fichier de Rak n’étant pas présent dans l’espace de travail, l’égalité de leurs JSON parsés n’a pas pu être vérifiée; le hash déclaré est consigné, pas authentifié.
+
+Rak rapporte pour les phrases de récit des Top-1 de 0,796 à 0,812, tandis que les hits corrects rapportés sont à 0,8285 ou plus. Rust (0,834) et Kubernetes (0,832), qui n’ont pas de fiche attendue, chevauchent cette plage. Cet écart observé sur ce jeu construit n’est ni un seuil de confiance ni une règle de décision. Les phrases des deux jeux sont générées par IA; plusieurs ont été partiellement rédigées à partir de titres de fiches. Ce biais de proximité lexicale rend les jeux optimistes et non représentatifs; aucun réglage ou généralisation n’en découle.
+
+### Règle proposée : second avis, jamais décision automatique
+
+Entrées : phrase, candidats Atlas et leur rang/similarité, texte exact des fiches (titre, déclencheurs, description), et statut de couverture Atlas validé indépendamment. Sortie **confirmé** seulement si un humain confirme que la fiche répond au sens de la phrase; sortie **à vérifier** dans tous les autres cas, notamment scores proches, candidats contradictoires, faible couverture, absence de fiche, négation ou contexte insuffisant. Le Cerveau peut signaler des candidats et leurs éléments textuels, mais ne propose jamais seul une étiquette, un rejet, une abstention finale ou une modification de catalogue. L’utilisateur/annotateur garde la décision; incertitude ou désaccord => « à vérifier ».
+
+| Erreur possible dans les 66 phrases des deux jeux | Indice / constat disponible | Garde-fou du second avis |
+|---|---|---|
+| Bonne fiche classée sous le Top-3 (faux négatif de récupération) | Jeu 1 : 2/12 cibles hors Top-3; jeu 2 : 2/21, lignes 15 et 23. | Montrer la couverture/rang et permettre recherche manuelle; aucun « absent » automatique. |
+| Fiche voisine choisie à la place de la cible (faux positif sémantique) | Ligne 15 : PLT-011 devant PLT-009; ligne 23 : CYB-011 devant INFO-071. | Comparer phrase et description/déclencheurs des deux fiches; sortie « à vérifier » si portée différente. |
+| Score élevé pour une phrase sans fiche | Rust 0,834 et Kubernetes 0,832 chevauchent les scores des hits rapportés. | Similarité seule ne confirme jamais une fiche ni ne crée un seuil. |
+| Ambiguïté/cible multiple ou indécidable | Jeu 2 comprend alternatives conservées et 2 cas explicitement indécidables, exclus des métriques. | Préserver alternatives; indécidable reste à part et demande revue humaine. |
+| Biais de formulation et de sélection des exemples | Phrases IA, certaines partiellement dérivées des titres Atlas; récit construit. | Résultats exploratoires, compléter ultérieurement par un échantillon indépendant et humain. |
+
+Ce tableau décrit les modes d’erreur observables/possibles et les cas explicitement rapportés, pas une matrice exhaustive par ligne : les sorties concaténées complètes des 66 phrases ne sont pas disponibles dans le dépôt. Ne pas inventer les comptes manquants. Aucun nouveau benchmark n’a été lancé, aucun seuil déduit et aucun fichier Atlas modifié. PR #1 demeure ouverte, non fusionnée.
+
 ## Protocole indépendant — évolution, domaines et hors-périmètre
 
 Ce protocole est à exécuter seulement après choix et validation d’une source de phrases candidates indépendante des listes déjà classées, du lot 100 et des 16 cas. Les phrases du projet sont générées par IA et majoritairement techniques; les résultats ne doivent pas être interprétés comme représentatifs de la langue générale. Aucun tirage ni aucune évaluation n’est autorisé par cette note seule.

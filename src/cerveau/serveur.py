@@ -97,7 +97,7 @@ class LocalTestService:
             "session_id": self.session_id,
         }
 
-    def analyze(self, text: str) -> list[dict[str, Any]]:
+    def analyze(self, text: str, *, remember: bool = True) -> list[dict[str, Any]]:
         lines = text.splitlines()
         if len(lines) > MAX_PHRASES:
             raise ValueError(f"Limite: {MAX_PHRASES} phrases par analyse.")
@@ -154,8 +154,46 @@ class LocalTestService:
                 "verdict": None,
             }
             output.append(item)
-        with self.lock:
-            self.results = {item["line"]: item for item in output}
+        if remember:
+            with self.lock:
+                self.results = {item["line"]: item for item in output}
+        return output
+
+    def second_opinion(self, requests: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Return retrieval evidence; the service never confirms a Lectura choice itself."""
+        if not requests or len(requests) > MAX_PHRASES:
+            raise ValueError(f"Fournir de 1 à {MAX_PHRASES} phrases.")
+        phrases = []
+        for item in requests:
+            phrase = item.get("phrase")
+            selected = item.get("selected_card_id")
+            if not isinstance(phrase, str) or not phrase.strip() or "\n" in phrase or "\r" in phrase:
+                raise ValueError("Chaque phrase doit être une chaîne non vide sur une seule ligne.")
+            if selected is not None and (not isinstance(selected, str) or not selected.strip()):
+                raise ValueError("selected_card_id doit être une chaîne non vide.")
+            phrases.append(phrase.strip())
+        ranked = self.analyze("\n".join(phrases), remember=False)
+        output = []
+        for request, result in zip(requests, ranked, strict=True):
+            selected_id = request.get("selected_card_id")
+            candidates = result["top3"]
+            found = next((row for row in candidates if row["id"] == selected_id), None) if selected_id else None
+            output.append({
+                "phrase": result["text"],
+                "selected_card_id": selected_id,
+                "top3": candidates,
+                "near_top1_count": result["near_top1_count"],
+                "ranking_uncertain": result["ranking_uncertain"],
+                "second_opinion": {
+                    "status": "à vérifier",
+                    "selected_in_top3": found is not None if selected_id else None,
+                    "selected_rank": candidates.index(found) + 1 if found else None,
+                    "reason": (
+                        "Le Cerveau fournit un second avis de récupération, pas une confirmation humaine. "
+                        "La fiche et son adéquation au contexte doivent être vérifiées."
+                    ),
+                },
+            })
         return output
 
     def record_verdict(self, line_number: int, verdict: str) -> dict[str, Any]:
@@ -315,7 +353,21 @@ def make_server(port: int, service: LocalTestService) -> ThreadingHTTPServer:
                 return
             try:
                 body = self._body()
-                if self.path == "/api/analyze":
+                if self.path == "/api/v1/second-opinion":
+                    raw = body.get("phrases", body.get("phrase"))
+                    if isinstance(raw, str):
+                        requests = [{"phrase": raw, "selected_card_id": body.get("selected_card_id")}]
+                    elif isinstance(raw, list):
+                        requests = [
+                            {"phrase": item} if isinstance(item, str) else item
+                            for item in raw
+                        ]
+                        if any(not isinstance(item, dict) for item in requests):
+                            raise ValueError("phrases doit contenir des chaînes ou des objets phrase/selected_card_id")
+                    else:
+                        raise ValueError("Fournir phrase (chaîne) ou phrases (liste).")
+                    self._json({"results": service.second_opinion(requests)})
+                elif self.path == "/api/analyze":
                     results = service.analyze(body.get("text", ""))
                     self._json({"results": results})
                 elif self.path == "/api/verdict":
