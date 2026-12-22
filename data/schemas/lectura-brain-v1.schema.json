@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/initDV/Cerveau-de-lectura/blob/main/data/schemas/lectura-brain-v1.schema.json",
+  "title": "Lectura ↔ Cerveau exchange v1",
+  "oneOf": [
+    {"$ref": "#/$defs/proposalRequest"},
+    {"$ref": "#/$defs/proposalResponse"},
+    {"$ref": "#/$defs/feedback"},
+    {"$ref": "#/$defs/searchRequest"},
+    {"$ref": "#/$defs/downloadRequest"}
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "proposalRequest": {
+      "type": "object", "required": ["contract_version", "request_id", "text", "context", "atlas_sha256", "limit"],
+      "properties": {
+        "contract_version": {"const": "lectura-brain-v1"},
+        "request_id": {"type": "string", "minLength": 1},
+        "text": {"type": "string", "minLength": 1},
+        "context": {"type": "object", "properties": {"before": {"type": "string"}, "after": {"type": "string"}}, "additionalProperties": false},
+        "locale": {"type": "string", "default": "fr"},
+        "atlas_sha256": {"$ref": "#/$defs/sha256"},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 20}
+      }, "additionalProperties": false
+    },
+    "proposalResponse": {
+      "type": "object", "required": ["contract_version", "request_id", "status", "atlas_sha256", "index_format", "representation", "proposals", "selection"],
+      "properties": {
+        "contract_version": {"const": "lectura-brain-v1"},
+        "request_id": {"type": "string"},
+        "status": {"enum": ["ready", "model_missing", "index_rebuilding", "atlas_mismatch", "error"]},
+        "atlas_sha256": {"$ref": "#/$defs/sha256"},
+        "index_format": {"const": "cerveau-atlas-index-v2"},
+        "model_sha256": {"$ref": "#/$defs/sha256"},
+        "tokenizer_sha256": {"$ref": "#/$defs/sha256"},
+        "tokenizer_version": {"type": "string"},
+        "representation": {"const": "titre_declencheurs_description"},
+        "proposals": {"type": "array", "items": {"$ref": "#/$defs/card"}},
+        "selection": {"type": "null"}
+      }, "additionalProperties": false
+    },
+    "card": {
+      "type": "object", "required": ["hologram_id", "name", "image", "what_is_it", "when_to_use", "rank"],
+      "properties": {
+        "hologram_id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "image": {"type": "object", "required": ["asset_id", "mime_type"], "properties": {"asset_id": {"type": "string", "minLength": 1}, "mime_type": {"type": "string", "minLength": 1}}, "additionalProperties": false},
+        "what_is_it": {"type": "string", "minLength": 1},
+        "when_to_use": {"type": "string", "minLength": 1},
+        "pitfalls": {"type": "array", "items": {"type": "string"}, "default": []},
+        "search_words": {"type": "array", "items": {"type": "string"}, "default": []},
+        "rank": {"type": "integer", "minimum": 1}
+      }, "additionalProperties": false
+    },
+    "feedback": {
+      "type": "object", "required": ["contract_version", "request_id", "action", "source", "shown_proposal_ids", "shown_atlas_sha256"],
+      "properties": {
+        "contract_version": {"const": "lectura-brain-v1"},
+        "request_id": {"type": "string"},
+        "action": {"enum": ["choose", "none", "unknown"]},
+        "hologram_id": {"type": "string"},
+        "source": {"enum": ["suggestions", "search"]},
+        "shown_proposal_ids": {"type": "array", "items": {"type": "string"}},
+        "shown_atlas_sha256": {"$ref": "#/$defs/sha256"},
+        "corrects_event_id": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"action": {"const": "choose"}}, "required": ["action"]}, "then": {"required": ["hologram_id"]}},
+        {"if": {"properties": {"action": {"enum": ["none", "unknown"]}}, "required": ["action"]}, "then": {"not": {"required": ["hologram_id"]}}}
+      ],
+      "additionalProperties": false
+    },
+    "searchRequest": {
+      "type": "object", "required": ["contract_version", "request_id", "action", "query", "atlas_sha256"],
+      "properties": {
+        "contract_version": {"const": "lectura-brain-v1"},
+        "request_id": {"type": "string"}, "action": {"const": "search"},
+        "query": {"type": "string", "minLength": 1}, "atlas_sha256": {"$ref": "#/$defs/sha256"}
+      }, "additionalProperties": false
+    },
+    "downloadRequest": {
+      "type": "object", "required": ["contract_version", "action"],
+      "properties": {"contract_version": {"const": "lectura-brain-v1"}, "action": {"const": "download_model"}},
+      "additionalProperties": false
+    }
+  }
+}

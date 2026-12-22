@@ -1,4 +1,4 @@
-name: Android learning pilot
+name: Android Cerveau core
 
 on:
   push:
@@ -32,23 +32,23 @@ jobs:
           echo "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Install Android SDK packages
         run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-      - name: Build offline-only debug APK
+      - name: Test Kotlin core and compile Android modules
         working-directory: android-learning-pilot
         shell: bash
         run: |
           set +e
-          gradle --no-daemon assembleDebug --stacktrace > /tmp/pilot-gradle.log 2>&1
+          gradle --no-daemon :core:testDebugUnitTest :core:assembleRelease :app:assembleDebug --stacktrace > /tmp/core-gradle.log 2>&1
           result=$?
-          tail -n 60 /tmp/pilot-gradle.log >> "$GITHUB_STEP_SUMMARY"
+          tail -n 60 /tmp/core-gradle.log >> "$GITHUB_STEP_SUMMARY"
           if [[ $result -ne 0 ]]; then
-            detail=$(grep -E '(^e: |^\* What went wrong:|^> |^Execution failed|^FAILURE:)' /tmp/pilot-gradle.log | tail -n 8 | tr '\n' ' ')
-            echo "::error title=Gradle build diagnostic::$detail"
-            tail -n 60 /tmp/pilot-gradle.log
+            detail=$(grep -E '(^e: |^\* What went wrong:|^> |^Execution failed|^FAILURE:)' /tmp/core-gradle.log | tail -n 8 | tr '\n' ' ')
+            echo "::error title=Android core build diagnostic::$detail"
+            tail -n 60 /tmp/core-gradle.log
           fi
           exit "$result"
       - uses: actions/upload-artifact@v4
         with:
-          name: cerveau-learning-pilot-debug-apk
-          path: android-learning-pilot/app/build/outputs/apk/debug/app-debug.apk
+          name: cerveau-android-core-aar
+          path: android-learning-pilot/core/build/outputs/aar/core-release.aar
           if-no-files-found: error
           retention-days: 30

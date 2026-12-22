@@ -21,3 +21,9 @@ android {
         versionName = "0.1.0"
     }
 }
+
+dependencies {
+    implementation(project(":core"))
+    testImplementation("junit:junit:4.13.2")
+    implementation("androidx.core:core-ktx:1.15.0")
+}
