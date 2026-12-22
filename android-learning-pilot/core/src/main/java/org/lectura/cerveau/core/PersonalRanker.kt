@@ -29,8 +29,8 @@ data class ProposalSet(
 )
 
 /**
- * Deterministic user-local pairwise perceptron. The E5 encoder stays frozen.
- * Scores start as exact E5 cosine scores; feedback adds a small learned linear
+ * Deterministic user-local pairwise perceptron. The text encoder stays frozen.
+ * Scores start as exact encoder cosine scores; feedback adds a small learned linear
  * preference over the same 384-dimensional query vector for each card.
  */
 class PersonalRanker(

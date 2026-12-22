@@ -52,7 +52,7 @@ class LocalCerveauEngine(
         val key = requestKey(text, before, after, locale)
         val cached = ledger.cachedProposal(key, atlasSha256, embedder.modelSha256, embedder.tokenizerSha256)
         if (cached != null) {
-            requestReceipts[requestId] = cached
+            ledger.bindRequest(requestId, cached)
             return response(requestId, cached)
         }
 
@@ -73,7 +73,7 @@ class LocalCerveauEngine(
         // insert-or-ignore means a racing/duplicate call must return the canonical cached display.
         val canonical = ledger.cachedProposal(key, atlasSha256, embedder.modelSha256, embedder.tokenizerSha256)
             ?: error("Échec de mise en cache locale")
-        requestReceipts[requestId] = canonical
+        ledger.bindRequest(requestId, canonical)
         return response(requestId, canonical)
     }
 
@@ -96,7 +96,6 @@ class LocalCerveauEngine(
             embedder.modelSha256, embedder.tokenizerSha256, correctsEventId
         )
         if (action != "unknown") rebuildFromLedger()
-        requestReceipts.remove(requestId)
         return id
     }
 
@@ -112,13 +111,9 @@ class LocalCerveauEngine(
         return id
     }
 
-    private fun findReceipt(requestId: String): LocalLearningStore.ProposalReceipt {
-        // Request IDs are opaque; derive the stable key from the local request map populated by propose.
-        // A long-lived cache accessor below lets Lectura reissue the same request after process restart.
-        return requestReceipts[requestId] ?: throw IllegalArgumentException("Rejouer la requête locale avant son feedback")
-    }
-
-    private val requestReceipts = mutableMapOf<String, LocalLearningStore.ProposalReceipt>()
+    private fun findReceipt(requestId: String): LocalLearningStore.ProposalReceipt =
+        ledger.cachedProposalForRequest(requestId, atlasSha256, embedder.modelSha256, embedder.tokenizerSha256)
+            ?: throw IllegalArgumentException("Proposition locale absente ou empreintes obsolètes")
 
     private fun response(requestId: String, receipt: LocalLearningStore.ProposalReceipt): ProposalResponse {
         val proposalRows = receipt.shownIds.mapIndexedNotNull { index, id -> cardsById[id]?.let { CardProposal(it, index + 1) } }

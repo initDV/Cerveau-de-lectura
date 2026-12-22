@@ -5,11 +5,12 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import org.json.JSONArray
+import java.security.MessageDigest
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /** Private, on-device append-preserving feedback history. It never stores source text. */
-class LocalLearningStore(context: Context) : SQLiteOpenHelper(context, "cerveau-learning-v1.db", null, 1) {
+class LocalLearningStore(context: Context) : SQLiteOpenHelper(context, "cerveau-learning-v1.db", null, 2) {
     data class ProposalReceipt(
         val requestKey: String, val atlasSha256: String, val modelSha256: String, val tokenizerSha256: String,
         val queryVector: FloatArray, val candidateIds: List<String>, val shownIds: List<String>, val silentPrediction: String
@@ -58,10 +59,29 @@ class LocalLearningStore(context: Context) : SQLiteOpenHelper(context, "cerveau-
             silent_prediction TEXT NOT NULL,
             created_at INTEGER NOT NULL
         )""".trimIndent())
+        db.execSQL("""CREATE TABLE request_binding (
+            request_hash TEXT PRIMARY KEY,
+            request_key TEXT NOT NULL,
+            atlas_sha256 TEXT NOT NULL,
+            model_sha256 TEXT NOT NULL,
+            tokenizer_sha256 TEXT NOT NULL,
+            created_at INTEGER NOT NULL,
+            FOREIGN KEY(request_key) REFERENCES proposal_cache(request_key) ON DELETE CASCADE
+        )""".trimIndent())
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        error("Migration obligatoire avant de changer le schéma de feedback")
+        if (oldVersion < 2) {
+            db.execSQL("""CREATE TABLE request_binding (
+                request_hash TEXT PRIMARY KEY,
+                request_key TEXT NOT NULL,
+                atlas_sha256 TEXT NOT NULL,
+                model_sha256 TEXT NOT NULL,
+                tokenizer_sha256 TEXT NOT NULL,
+                created_at INTEGER NOT NULL,
+                FOREIGN KEY(request_key) REFERENCES proposal_cache(request_key) ON DELETE CASCADE
+            )""".trimIndent())
+        }
     }
 
     @Synchronized
@@ -135,6 +155,40 @@ class LocalLearningStore(context: Context) : SQLiteOpenHelper(context, "cerveau-
             )
         }
 
+    /** Bind opaque caller request IDs to cached proposals without persisting source text. */
+    @Synchronized
+    fun bindRequest(requestId: String, receipt: ProposalReceipt) {
+        require(requestId.isNotBlank())
+        val requestHash = sha256(requestId)
+        val values = ContentValues().apply {
+            put("request_hash", requestHash); put("request_key", receipt.requestKey)
+            put("atlas_sha256", receipt.atlasSha256); put("model_sha256", receipt.modelSha256)
+            put("tokenizer_sha256", receipt.tokenizerSha256); put("created_at", System.currentTimeMillis())
+        }
+        writableDatabase.insertWithOnConflict("request_binding", null, values, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    @Synchronized
+    fun cachedProposalForRequest(
+        requestId: String, atlasSha256: String, modelSha256: String, tokenizerSha256: String
+    ): ProposalReceipt? {
+        require(requestId.isNotBlank())
+        return readableDatabase.rawQuery(
+            """SELECT p.request_key,p.atlas_sha256,p.model_sha256,p.tokenizer_sha256,p.query_vector,
+                p.candidate_ids,p.shown_ids,p.silent_prediction
+                FROM proposal_cache p JOIN request_binding r ON r.request_key=p.request_key
+                WHERE r.request_hash=? AND p.atlas_sha256=? AND p.model_sha256=? AND p.tokenizer_sha256=?
+                AND r.atlas_sha256=? AND r.model_sha256=? AND r.tokenizer_sha256=? LIMIT 1""".trimIndent(),
+            arrayOf(sha256(requestId), atlasSha256, modelSha256, tokenizerSha256, atlasSha256, modelSha256, tokenizerSha256)
+        ).use { c ->
+            if (!c.moveToFirst()) return@use null
+            ProposalReceipt(
+                c.getString(0), c.getString(1), c.getString(2), c.getString(3), bytesToFloats(c.getBlob(4)),
+                parseIds(c.getString(5)), parseIds(c.getString(6)), c.getString(7)
+            )
+        }
+    }
+
     @Synchronized
     fun history(): List<Event> = readEvents("1 = 1", emptyArray())
 
@@ -185,6 +239,9 @@ class LocalLearningStore(context: Context) : SQLiteOpenHelper(context, "cerveau-
         }
         return rows
     }
+
+    private fun sha256(value: String): String = MessageDigest.getInstance("SHA-256")
+        .digest(value.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
 
     private fun parseIds(value: String): List<String> =
         runCatching { JSONArray(value).let { arr -> (0 until arr.length()).map(arr::getString) } }.getOrDefault(emptyList())

@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="11">
+<title>CPU-019 — Unité vectorielle SIMD</title><desc>Une instruction distribue plusieurs paires de valeurs dans quatre voies parallèles.</desc><defs>
+<linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5ffff" /><stop offset=".45" stop-color="#38d7df" /><stop offset="1" stop-color="#176278" /></linearGradient>
+<linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#235b65" /><stop offset="1" stop-color="#071822" /></linearGradient>
+<filter id="cpu-019-simd-lanes-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="cpu-019-simd-lanes-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="depth-cpu-019-simd-lanes-1" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#366d71" /><stop offset="48%" stop-color="#01070c" /><stop offset="100%" stop-color="#01080d" /></linearGradient><linearGradient id="depth-cpu-019-simd-lanes-3" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#376d73" /><stop offset="48%" stop-color="#071720" /><stop offset="100%" stop-color="#06131c" /></linearGradient><linearGradient id="depth-cpu-019-simd-lanes-4" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#081b24" /><stop offset="100%" stop-color="#06151d" /></linearGradient><linearGradient id="depth-cpu-019-simd-lanes-11" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#446d73" /><stop offset="48%" stop-color="#0a2731" /><stop offset="100%" stop-color="#081f28" /></linearGradient><linearGradient id="depth-cpu-019-simd-lanes-12" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#071d27" /><stop offset="100%" stop-color="#05161f" /></linearGradient><linearGradient id="depth-cpu-019-simd-lanes-13" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-019-simd-lanes-14" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#55bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-019-simd-lanes-35" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3b717a" /><stop offset="48%" stop-color="#0b202b" /><stop offset="100%" stop-color="#081a24" /></linearGradient><linearGradient id="depth-cpu-019-simd-lanes-49" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3b717a" /><stop offset="48%" stop-color="#0b202b" /><stop offset="100%" stop-color="#081a24" /></linearGradient><linearGradient id="depth-cpu-019-simd-lanes-63" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3b717a" /><stop offset="48%" stop-color="#0b202b" /><stop offset="100%" stop-color="#081a24" /></linearGradient><linearGradient id="depth-cpu-019-simd-lanes-77" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3b717a" /><stop offset="48%" stop-color="#0b202b" /><stop offset="100%" stop-color="#081a24" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#55dce8" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#55dce8" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#178da8" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#178da8" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#178da8" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes flow{from{stroke-dashoffset:0;opacity:.32}50%{opacity:1}to{stroke-dashoffset:-32;opacity:.42}}
+@keyframes bit{0%{transform:translateX(0);opacity:0}12%{opacity:1}82%{transform:translateX(82px);opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes result{0%,65%{opacity:.16}82%,100%{opacity:1}}
+@keyframes gentle-parallax{0%,100%{transform:translateY(0px)}50%{transform:translateY(-1.5px)}}
+.atlas-motion{animation:flow 2s linear infinite}
+.atlas-motion.parallax{animation:gentle-parallax 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.bit{animation:bit 2.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.result{animation:result 2.5s ease-in-out infinite}
+.atlas-motion-off .atlas-motion{animation:none!important}
+</style>
+<g class="depth-scene" data-safe-bounds="46.000 72.130 388.000 168.740" transform="translate(-2.5000 -1.6302) scale(1.0104)"><ellipse cx="240" cy="235" rx="140" ry="5" fill="url(#depth-cpu-019-simd-lanes-1)" opacity=".72" class="depth-ground-shadow" filter="url(#cpu-019-simd-lanes-soft-shadow)" />
+<g class="atlas-motion parallax" data-safe-bounds="42 32 396 234"><polygon points="48,218 355,218 432,173 125,173" fill="url(#board)" stroke="#39828d" stroke-width="1.8" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<polygon points="48,218 355,218 355,229 48,229" fill="url(#depth-cpu-019-simd-lanes-3)" stroke="#306d78" stroke-width="1.65" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<polygon points="355,218 432,173 432,184 355,229" fill="url(#depth-cpu-019-simd-lanes-4)" stroke="#306d78" stroke-width="1.65" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<path d="M 69 215 L 115 190 L 150 190" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 220 L 115 195 L 150 195" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 225 L 115 200 L 150 200" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 230 L 115 205 L 150 205" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 235 L 115 210 L 150 210" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 240 L 115 215 L 150 215" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<polygon points="56,175.56 128,175.56 140.96,167.64 68.96,167.64" fill="url(#depth-cpu-019-simd-lanes-11)" stroke="#ffc36b" stroke-width="1.8" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<polygon points="128,159 140.96,151.08 140.96,167.64 128,175.56" fill="url(#depth-cpu-019-simd-lanes-12)" stroke="#ffc36b" stroke-width="1.65" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<polygon points="56,159 128,159 128,175.56 56,175.56" fill="url(#depth-cpu-019-simd-lanes-13)" stroke="#ffc36b" stroke-width="1.8" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<polygon points="56,159 128,159 140.96,151.08 68.96,151.08" fill="url(#depth-cpu-019-simd-lanes-14)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<polygon points="71.84,155.76 112.16,155.76 118.64,151.8 78.32,151.8" fill="url(#die)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<line x1="79.04" y1="154.68" x2="80.48" y2="152.988" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="89.12" y1="154.68" x2="90.56" y2="152.988" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="99.2" y1="154.68" x2="100.64" y2="152.988" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="109.28" y1="154.68" x2="110.72" y2="152.988" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<rect x="59.24" y="171.96" width="3.96" height="2.88" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="67.304" y="171.96" width="3.96" height="2.88" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="75.368" y="171.96" width="3.96" height="2.88" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="83.432" y="171.96" width="3.96" height="2.88" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="91.496" y="171.96" width="3.96" height="2.88" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="99.56" y="171.96" width="3.96" height="2.88" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="107.624" y="171.96" width="3.96" height="2.88" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="115.688" y="171.96" width="3.96" height="2.88" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="123.752" y="171.96" width="3.96" height="2.88" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<circle cx="132.32" cy="171.96" r="1.152" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="132.32" cy="166.56" r="1.152" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="132.32" cy="161.16" r="1.152" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="132.32" cy="155.76" r="1.152" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="132.32" cy="150.36" r="1.152" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="132.32" cy="144.96" r="1.152" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<rect x="157" y="73" width="257" height="31" rx="5" fill="url(#depth-cpu-019-simd-lanes-35)" stroke="#69a7ff" stroke-width="1.65" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<rect x="218" y="80" width="14" height="17" rx="2" fill="#123b47" stroke="#69a7ff" stroke-width="1.15" opacity="1" />
+<rect x="287" y="80" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<rect x="238" y="80" width="14" height="17" rx="2" fill="#123b47" stroke="#69a7ff" stroke-width="1.15" opacity="1" />
+<rect x="307" y="80" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<rect x="258" y="80" width="14" height="17" rx="2" fill="#123b47" stroke="#69a7ff" stroke-width="1.15" opacity="1" />
+<rect x="327" y="80" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<path d="M 167 88 L 202 88 L 215 88" fill="none" stroke="#69a7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="167" cy="88" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="215" cy="88" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 350 88 L 382 88 L 400 88" fill="none" stroke="#ffc36b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="350" cy="88" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="400" cy="88" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="198" cy="88" r="2.8" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="1" class="atlas-motion bit" />
+<rect x="157" y="110" width="257" height="31" rx="5" fill="url(#depth-cpu-019-simd-lanes-49)" stroke="#55e7ec" stroke-width="1.65" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<rect x="218" y="117" width="14" height="17" rx="2" fill="#123b47" stroke="#55e7ec" stroke-width="1.15" opacity="1" />
+<rect x="287" y="117" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<rect x="238" y="117" width="14" height="17" rx="2" fill="#123b47" stroke="#55e7ec" stroke-width="1.15" opacity="1" />
+<rect x="307" y="117" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<rect x="258" y="117" width="14" height="17" rx="2" fill="#123b47" stroke="#55e7ec" stroke-width="1.15" opacity="1" />
+<rect x="327" y="117" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<path d="M 167 125 L 202 125 L 215 125" fill="none" stroke="#55e7ec" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="167" cy="125" r="3" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="215" cy="125" r="3" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 350 125 L 382 125 L 400 125" fill="none" stroke="#ffc36b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="350" cy="125" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="400" cy="125" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="198" cy="125" r="2.8" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="1" class="atlas-motion bit" />
+<rect x="157" y="147" width="257" height="31" rx="5" fill="url(#depth-cpu-019-simd-lanes-63)" stroke="#ff78bd" stroke-width="1.65" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<rect x="218" y="154" width="14" height="17" rx="2" fill="#123b47" stroke="#ff78bd" stroke-width="1.15" opacity="1" />
+<rect x="287" y="154" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<rect x="238" y="154" width="14" height="17" rx="2" fill="#123b47" stroke="#ff78bd" stroke-width="1.15" opacity="1" />
+<rect x="307" y="154" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<rect x="258" y="154" width="14" height="17" rx="2" fill="#123b47" stroke="#ff78bd" stroke-width="1.15" opacity="1" />
+<rect x="327" y="154" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<path d="M 167 162 L 202 162 L 215 162" fill="none" stroke="#ff78bd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="167" cy="162" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="215" cy="162" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 350 162 L 382 162 L 400 162" fill="none" stroke="#ffc36b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="350" cy="162" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="400" cy="162" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="198" cy="162" r="2.8" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="1" class="atlas-motion bit" />
+<rect x="157" y="184" width="257" height="31" rx="5" fill="url(#depth-cpu-019-simd-lanes-77)" stroke="#88efbd" stroke-width="1.65" opacity="1" filter="url(#cpu-019-simd-lanes-edge-glow)" class="depth-emphasis" />
+<rect x="218" y="191" width="14" height="17" rx="2" fill="#123b47" stroke="#88efbd" stroke-width="1.15" opacity="1" />
+<rect x="287" y="191" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<rect x="238" y="191" width="14" height="17" rx="2" fill="#123b47" stroke="#88efbd" stroke-width="1.15" opacity="1" />
+<rect x="307" y="191" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<rect x="258" y="191" width="14" height="17" rx="2" fill="#123b47" stroke="#88efbd" stroke-width="1.15" opacity="1" />
+<rect x="327" y="191" width="14" height="17" rx="2" fill="#15343e" stroke="#ffc36b" stroke-width="1.15" opacity="1" />
+<path d="M 167 199 L 202 199 L 215 199" fill="none" stroke="#88efbd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="167" cy="199" r="3" fill="#88efbd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="215" cy="199" r="3" fill="#88efbd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 350 199 L 382 199 L 400 199" fill="none" stroke="#ffc36b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="350" cy="199" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="400" cy="199" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="198" cy="199" r="2.8" fill="#88efbd" stroke="#e8fcff" stroke-width="1.15" opacity="1" class="atlas-motion bit" />
+<path d="M 128 169 L 144 169 L 144 88 L 157 88" fill="none" stroke="#ffc36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="128" cy="169" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="157" cy="88" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" /></g>
+</g><text x="240.000" y="46.400" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#e8fcff" stroke="#06141d" stroke-width="2" paint-order="stroke">SIMD</text>
+<text x="145.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#69a7ff" stroke="#06141d" stroke-width="2" paint-order="stroke">Une instruction</text>
+<text x="335.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#ffc36b" stroke="#06141d" stroke-width="2" paint-order="stroke">Voies parallèles</text></svg>

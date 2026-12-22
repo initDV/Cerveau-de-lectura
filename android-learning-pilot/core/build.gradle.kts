@@ -15,4 +15,9 @@ android {
     testOptions { unitTests.isReturnDefaultValues = true }
 }
 
-dependencies { testImplementation("junit:junit:4.13.2") }
+dependencies {
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
+    implementation("ai.djl.huggingface:tokenizers:0.34.0")
+    implementation("ai.djl.android:tokenizer-native:0.33.0")
+    testImplementation("junit:junit:4.13.2")
+}

@@ -1,0 +1,2117 @@
+{
+  "schema": "lectura-processor-index-v1",
+  "source": {
+    "repository": "https://github.com/initDV/atlas",
+    "commit": "657c75136f4415d654934968552e0cf03b4e551f",
+    "domain": "001-processeur",
+    "source_version": "0.7.3"
+  },
+  "count": 100,
+  "cards": [
+    {
+      "id": "cpu-001-system-overview",
+      "title_fr": "Les composants d’un ordinateur",
+      "description_fr": "Un ordinateur rassemble un processeur, de la mémoire, une carte graphique et un disque qui échangent des informations.",
+      "when_to_use": "« Comment les composants d’un ordinateur travaillent-ils ensemble ? »",
+      "triggers": [
+        "processeur ordinateur RAM GPU SSD"
+      ],
+      "pitfalls": [
+        "Ne pas l’utiliser si le texte ne parle que d’un composant isolé, comme le disque ou la carte graphique."
+      ],
+      "search_terms": [
+        "ordinateur",
+        "processeur",
+        "mémoire",
+        "carte graphique",
+        "disque",
+        "carte mère",
+        "composants"
+      ],
+      "image": "cpu-001-system-overview.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "a1a4716a7e923d0084fdea3f27b5e0b6e73630c369f9ac3482b61edad1055a93",
+      "animation_description_fr": "Les signaux quittent le processeur vers la mémoire, le GPU et le stockage pour montrer leurs échanges."
+    },
+    {
+      "id": "cpu-002-package-isometrique",
+      "title_fr": "Les couches d’un processeur",
+      "description_fr": "Un processeur réunit une puce de calcul, un support et une plaque qui aide à évacuer la chaleur.",
+      "when_to_use": "« Qu’y a-t-il sous la plaque métallique d’un processeur ? »",
+      "triggers": [
+        "package CPU",
+        "puce et dissipateur",
+        "contacts du processeur"
+      ],
+      "pitfalls": [
+        "Ne pas l’utiliser pour les couches d’un logiciel ou le boîtier d’un appareil sans lien avec un processeur."
+      ],
+      "search_terms": [
+        "processeur",
+        "puce",
+        "support",
+        "couches",
+        "plaque métallique",
+        "dissipateur",
+        "chaleur"
+      ],
+      "image": "cpu-002-package-isometrique.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "07eeae6961963cb015a065584908c7d93ebf01a766d215a5ce4014caef0dd1b4",
+      "animation_description_fr": "Les couches du boîtier se soulèvent l’une après l’autre pour révéler le die et ses contacts."
+    },
+    {
+      "id": "cpu-003-substrat-interposeur",
+      "title_fr": "Comment les puces sont reliées",
+      "description_fr": "Plusieurs petites puces peuvent être posées sur un même support et reliées pour fonctionner ensemble.",
+      "when_to_use": "« Comment plusieurs puces communiquent-elles à l’intérieur d’un processeur ? »",
+      "triggers": [
+        "substrat interposeur EMIB pont silicium chiplets"
+      ],
+      "pitfalls": [
+        "Ne pas l’utiliser pour des connexions entre ordinateurs ou des fils sur une carte qui ne relient pas des puces d’un même processeur."
+      ],
+      "search_terms": [
+        "puces reliées",
+        "petites puces",
+        "support de puces",
+        "liaison entre puces",
+        "pont local",
+        "interposeur"
+      ],
+      "image": "cpu-003-substrat-interposeur.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "6f02cffb306c1702a3a5259bf5d2ecb8638d14ed6bfa985009972aea35ef6289",
+      "animation_description_fr": "Les liens passent par le pont silicium pour relier les dies au substrat."
+    },
+    {
+      "id": "cpu-004-monolithique-chiplets",
+      "title_fr": "Une seule puce ou plusieurs",
+      "description_fr": "Un processeur peut contenir une seule grande puce ou plusieurs petites puces spécialisées.",
+      "when_to_use": "« Compare un processeur construit sur une seule puce à un modèle qui en réunit plusieurs. »",
+      "triggers": [
+        "monolithique chiplets die package interconnexion"
+      ],
+      "pitfalls": [
+        "Ne pas l’utiliser pour comparer des processeurs complets entre eux; ici, on compare leur organisation interne."
+      ],
+      "search_terms": [
+        "une puce",
+        "plusieurs puces",
+        "puce unique",
+        "petites puces",
+        "chiplets",
+        "processeur modulaire"
+      ],
+      "image": "cpu-004-monolithique-chiplets.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "175758f3471ea797bf1d5300d2e2d754a37c5b21902a941428ab0df678528c9c",
+      "animation_description_fr": "Le die monolithique reste entier tandis que les chiplets s’écartent puis se reconnectent."
+    },
+    {
+      "id": "cpu-005-contacts-pga-lga",
+      "title_fr": "Les contacts du processeur",
+      "description_fr": "Des contacts relient le processeur à son support; ils peuvent être des broches ou des surfaces plates.",
+      "when_to_use": "« Comment les contacts d’un processeur le relient-ils à la carte mère ? »",
+      "triggers": [
+        "PGA LGA broches plages contacts processeur"
+      ],
+      "pitfalls": [
+        "Ne pas l’utiliser pour les contacts d’une prise électrique ou d’un câble sans lien avec un processeur."
+      ],
+      "search_terms": [
+        "contacts du processeur",
+        "broches",
+        "petites pastilles",
+        "connexion",
+        "support du processeur",
+        "PGA",
+        "LGA"
+      ],
+      "image": "cpu-005-contacts-pga-lga.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "0fea8e32cb502bac2458ce014dacaec7401c11a1c47c15f7382627de6a941564",
+      "animation_description_fr": "Les broches PGA avancent vers le socket tandis que les plages LGA restent alignées sous le processeur."
+    },
+    {
+      "id": "cpu-006-socket-detrompeur",
+      "title_fr": "Installer un processeur",
+      "description_fr": "Le processeur s’aligne sur son support, puis un mécanisme le maintient en place.",
+      "when_to_use": "« Comment placer et verrouiller un processeur sur sa carte mère ? »",
+      "triggers": [
+        "socket detrompeur orientation plaque charge retention"
+      ],
+      "pitfalls": [
+        "Ne pas l’utiliser pour installer une barrette mémoire, une carte graphique ou un autre composant."
+      ],
+      "search_terms": [
+        "installer un processeur",
+        "placer le processeur",
+        "support",
+        "levier",
+        "verrouillage",
+        "repère d’angle",
+        "socket"
+      ],
+      "image": "cpu-006-socket-detrompeur.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "708c02ea8d3af6e77361a1a0301812737676c7fcb682a03e227e54ef92cf6fba",
+      "animation_description_fr": "Le levier pivote, la plaque se ferme et le repère maintient l’orientation du processeur."
+    },
+    {
+      "id": "cpu-007-wafer-dies-rendement",
+      "title_fr": "Fabriquer et tester les puces",
+      "description_fr": "Une plaque de silicium est découpée en puces; chaque puce est ensuite testée et classée.",
+      "when_to_use": "« Comment les petites puces sont-elles découpées puis testées en usine ? »",
+      "triggers": [
+        "wafer dies découpe rendement test défauts"
+      ],
+      "pitfalls": [
+        "Ne pas l’utiliser pour la fabrication d’un appareil complet ou le test d’un processeur déjà assemblé."
+      ],
+      "search_terms": [
+        "fabrication de puces",
+        "plaque de silicium",
+        "découpe",
+        "test des puces",
+        "rendement",
+        "wafer",
+        "tri"
+      ],
+      "image": "cpu-007-wafer-dies-rendement.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "7a3078897d8d38f9bae7fc599f54e50f7fd297fad9a2d89dcad74bdec92288a7",
+      "animation_description_fr": "La galette tourne pendant que les dies se détachent et que le défectueux est écarté."
+    },
+    {
+      "id": "cpu-008-noeud-procede",
+      "title_fr": "La taille de fabrication des puces",
+      "description_fr": "Le nombre de nanomètres désigne une génération de fabrication; il ne mesure pas une seule partie de la puce.",
+      "when_to_use": "« Que signifie la mention “3 nanomètres” dans le nom d’un processeur ? »",
+      "triggers": [
+        "noeud technologie nanometres transistor dimensions"
+      ],
+      "pitfalls": [
+        "Ne pas l’utiliser pour une longueur ordinaire en nanomètres ou la taille physique du processeur."
+      ],
+      "search_terms": [
+        "nanomètres",
+        "taille de fabrication",
+        "génération de puce",
+        "procédé de fabrication",
+        "nœud technologique",
+        "3 nm"
+      ],
+      "image": "cpu-008-noeud-procede.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "d7bdc2733fae3ac1b0566f9334e0437669784bc7ea71cc5e9ed1306791a361a0",
+      "animation_description_fr": "Les noms de générations défilent au-dessus de transistors de tailles différentes pour dissocier nom et mesure."
+    },
+    {
+      "id": "cpu-009-binning",
+      "title_fr": "Classer les puces après les tests",
+      "description_fr": "Après fabrication, les puces sont testées et regroupées selon leur vitesse et les fonctions disponibles.",
+      "when_to_use": "« Pourquoi deux puces d’une même famille ne sont-elles pas toujours vendues à la même vitesse ? »",
+      "triggers": [
+        "binning tri fréquence tension puissance cores"
+      ],
+      "pitfalls": [
+        "Ne pas l’utiliser pour comparer des processeurs avec un test de performance ordinaire, sans parler de leur tri après fabrication."
+      ],
+      "search_terms": [
+        "tri des puces",
+        "classement",
+        "vitesse",
+        "fréquence",
+        "test en usine",
+        "binning",
+        "cœurs actifs"
+      ],
+      "image": "cpu-009-binning.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "0bf305be6e8aaff1b09d9d17c4e207389156b036e60905a456574cad8eea166d",
+      "animation_description_fr": "Chaque puce testée rejoint un bac selon sa fréquence et ses fonctions validées."
+    },
+    {
+      "id": "cpu-010-histoire-moore",
+      "title_fr": "L’évolution des composants dans les puces",
+      "description_fr": "Cette tendance historique décrit l’augmentation du nombre de minuscules éléments de calcul dans les puces.",
+      "when_to_use": "« Comment le nombre de composants dans les puces a-t-il évolué au fil du temps ? »",
+      "triggers": [
+        "histoire processeur Moore tendance intégration"
+      ],
+      "pitfalls": [
+        "Ne pas l’utiliser pour toute croissance informatique ni présenter cette tendance passée comme une loi garantie pour l’avenir."
+      ],
+      "search_terms": [
+        "loi de Moore",
+        "évolution des puces",
+        "transistors",
+        "nombre de composants",
+        "miniaturisation",
+        "histoire des processeurs"
+      ],
+      "image": "cpu-010-histoire-moore.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "5f06ef2666b6cf3b2efd971bc3a84d631534cbbc08b939d1f6de176588a1088a",
+      "animation_description_fr": "Les points de données s’ajoutent à la courbe pour montrer une tendance qui ralentit."
+    },
+    {
+      "id": "cpu-011-cmos-porte-logique",
+      "title_fr": "Les transistors CMOS",
+      "description_fr": "Un transistor CMOS agit comme un interrupteur; deux transistors peuvent former une porte logique.",
+      "when_to_use": "« Pourquoi deux transistors peuvent-ils former un interrupteur logique ? »",
+      "triggers": [
+        "transistor CMOS inverseur pMOS nMOS logique"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Les transistors CMOS",
+        "transistor CMOS inverseur pMOS nMOS logique"
+      ],
+      "image": "cpu-011-cmos-porte-logique.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "ddb49d4ce3a1f89a6f0e2bf1fc01b8cec6daab8f298339addfcde8fd0ee1fbbd",
+      "animation_description_fr": "La conduction traverse alternativement le transistor haut ou bas selon le signal d’entrée."
+    },
+    {
+      "id": "cpu-012-topologie-package-coeurs",
+      "title_fr": "Cœurs et fils matériels",
+      "description_fr": "Un processeur contient des cœurs physiques; chaque cœur peut exposer plusieurs threads matériels.",
+      "when_to_use": "« Que signifie avoir plusieurs cœurs et plusieurs processeurs logiques ? »",
+      "triggers": [
+        "package coeur physique thread SMT processeur logique"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Cœurs et fils matériels",
+        "package coeur physique thread SMT processeur logique"
+      ],
+      "image": "cpu-012-topologie-package-coeurs.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "5de2ee392c94591fecf1897aab6c3e0243cbd024e4cde72fb09f52694fe8c65c",
+      "animation_description_fr": "Les threads se répartissent entre les cœurs du package puis convergent vers leurs ressources partagées."
+    },
+    {
+      "id": "cpu-013-alu-addition",
+      "title_fr": "Additionner dans le processeur",
+      "description_fr": "L’ALU effectue des calculs entiers, comme une addition binaire.",
+      "when_to_use": "« Comment le processeur additionne-t-il deux nombres binaires ? »",
+      "triggers": [
+        "ALU addition bits retenue resultat"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Additionner dans le processeur",
+        "ALU addition bits retenue resultat"
+      ],
+      "image": "cpu-013-alu-addition.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "295f62e0d8759d9f2b2ad25d8f682672051e7352dcf98d5fb9330fdcd6f7fede",
+      "animation_description_fr": "Les retenues se propagent de colonne en colonne jusqu’au résultat de l’addition."
+    },
+    {
+      "id": "cpu-014-unite-controle",
+      "title_fr": "Commander les opérations",
+      "description_fr": "L’unité de contrôle lit une instruction et commande les opérations du cœur.",
+      "when_to_use": "« Comment une instruction commande-t-elle les autres blocs du processeur ? »",
+      "triggers": [
+        "unité contrôle decoder signaux chemin données RISC-V"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Commander les opérations",
+        "unité contrôle decoder signaux chemin données RISC-V"
+      ],
+      "image": "cpu-014-unite-controle.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "d9a92af40c1bfe86230bfe5b36debb0114881878befe76f35a5a142c5431dd59",
+      "animation_description_fr": "Le décodeur sélectionne une opération puis active les commandes correspondantes du cœur."
+    },
+    {
+      "id": "cpu-015-registres-generaux",
+      "title_fr": "Les registres du processeur",
+      "description_fr": "Les registres généraux gardent temporairement les valeurs utilisées par les instructions.",
+      "when_to_use": "« Où le processeur garde-t-il temporairement les valeurs qu’il utilise ? »",
+      "triggers": [
+        "RISC-V registres généraux x0 x31 fichier registres"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Les registres du processeur",
+        "RISC-V registres généraux x0 x31 fichier registres"
+      ],
+      "image": "cpu-015-registres-generaux.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "b239167c91b50a3f597d8c41e303a839cf48f8100f9cb083b4c62dba5267e5de",
+      "animation_description_fr": "Les ports lisent plusieurs registres et écrivent le résultat dans la rangée choisie."
+    },
+    {
+      "id": "cpu-016-registre-etat-drapeaux",
+      "title_fr": "Les indicateurs de résultat",
+      "description_fr": "Les drapeaux résument certains résultats d’opérations, par exemple zéro ou retenue.",
+      "when_to_use": "« À quoi servent les indicateurs zéro, retenue et signe ? »",
+      "triggers": [
+        "drapeaux x86",
+        "indicateurs du processeur",
+        "résultat signé"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Les indicateurs de résultat",
+        "drapeaux x86",
+        "indicateurs du processeur",
+        "résultat signé"
+      ],
+      "image": "cpu-016-registre-etat-drapeaux.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "c590f1f82947114890ed57f334b0e9629b98c3faf91b10b662fe810d40b97f03",
+      "animation_description_fr": "Les quatre voyants CF, ZF, SF et OF s'actualisent après le résultat de l'opération."
+    },
+    {
+      "id": "cpu-017-compteur-programme",
+      "title_fr": "L’adresse de la prochaine instruction",
+      "description_fr": "Le compteur de programme indique l’adresse de la prochaine instruction à lire.",
+      "when_to_use": "« Comment le processeur sait-il quelle instruction lire ensuite ? »",
+      "triggers": [
+        "program counter PC RISC-V fetch branchement saut"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "L’adresse de la prochaine instruction",
+        "program counter PC RISC-V fetch branchement saut"
+      ],
+      "image": "cpu-017-compteur-programme.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "066410b017527cbfbdd9668a20587e4434809afa4a70af667e7f2f26aa460473",
+      "animation_description_fr": "Le compteur avance à l’instruction suivante ou saute vers l’adresse cible."
+    },
+    {
+      "id": "cpu-018-unite-flottante",
+      "title_fr": "Calculer avec des nombres décimaux",
+      "description_fr": "Une unité flottante exécute des calculs sur des nombres décimaux codés en binaire.",
+      "when_to_use": "« Comment un processeur effectue-t-il des calculs sur des nombres décimaux ? »",
+      "triggers": [
+        "FPU RISC-V extension F flottant IEEE 754 fcsr"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Calculer avec des nombres décimaux",
+        "FPU RISC-V extension F flottant IEEE 754 fcsr"
+      ],
+      "image": "cpu-018-unite-flottante.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "e1c541ba268400ee196354c338087f0c7b7b2265e8fb320f8d53b95c7c34c780",
+      "animation_description_fr": "Le signe et l’exposant rejoignent la fraction avant que l’unité produise le résultat flottant."
+    },
+    {
+      "id": "cpu-019-simd-lanes",
+      "title_fr": "Calculer sur plusieurs valeurs",
+      "description_fr": "Le SIMD applique une même instruction à plusieurs valeurs en parallèle.",
+      "when_to_use": "« Comment une instruction peut-elle traiter plusieurs valeurs à la fois ? »",
+      "triggers": [
+        "SIMD instruction voies vectorielles"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Calculer sur plusieurs valeurs",
+        "SIMD instruction voies vectorielles"
+      ],
+      "image": "cpu-019-simd-lanes.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "209e8d78add9960380199f0b96e12a8fab7d23dfd74ed13c663418e426f27e2b",
+      "animation_description_fr": "Une instruction se diffuse simultanément dans les voies SIMD et chaque voie calcule sa paire."
+    },
+    {
+      "id": "cpu-020-unite-load-store",
+      "title_fr": "Lire et écrire en mémoire",
+      "description_fr": "L’unité load/store prépare les adresses et les échanges de données avec la mémoire.",
+      "when_to_use": "« Comment le processeur lit-il et écrit-il des données en mémoire ? »",
+      "triggers": [
+        "LSU load store unité mémoire ports exécution"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Lire et écrire en mémoire",
+        "LSU load store unité mémoire ports exécution"
+      ],
+      "image": "cpu-020-unite-load-store.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "c22b388bd4ca5f147c53c8bad41561836641394b7cefc907748a1c141343ea00",
+      "animation_description_fr": "La LSU calcule l’adresse puis déplace la donnée entre registre et mémoire."
+    },
+    {
+      "id": "cpu-021-recuperation-instruction",
+      "title_fr": "Lire une instruction",
+      "description_fr": "Le processeur va chercher l’instruction située à l’adresse indiquée par le PC.",
+      "when_to_use": "« Que se passe-t-il quand le processeur va chercher une instruction ? »",
+      "triggers": [
+        "instruction fetch PC mémoire cache réponse"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Lire une instruction",
+        "instruction fetch PC mémoire cache réponse"
+      ],
+      "image": "cpu-021-recuperation-instruction.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "2312e134731f3bac8e305485f40773260b5902eec3f763894b1d004abf22f6f0",
+      "animation_description_fr": "Le fetch demande l’instruction au PC, attend la réponse valide ou repart vers la cible du saut."
+    },
+    {
+      "id": "cpu-022-decodage-microcode",
+      "title_fr": "Décoder les instructions",
+      "description_fr": "Le décodeur interprète une instruction; certaines puces la transforment en petites opérations internes.",
+      "when_to_use": "« Comment le processeur interprète-t-il une instruction machine ? »",
+      "triggers": [
+        "microcode décodeur instruction micro opérations uops x86"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Décoder les instructions",
+        "microcode décodeur instruction micro opérations uops x86"
+      ],
+      "image": "cpu-022-decodage-microcode.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "604b9b570bad35f111b2e72fd3f40f805375da2f93295eab87b0944969568195",
+      "animation_description_fr": "L’instruction décodée se décompose en micro-opérations avant leur émission."
+    },
+    {
+      "id": "cpu-023-format-instruction-binaire",
+      "title_fr": "Les parties d’une instruction",
+      "description_fr": "Une instruction binaire est composée de champs qui indiquent l’opération et les registres concernés.",
+      "when_to_use": "« Quelles informations sont encodées dans une instruction ? »",
+      "triggers": [
+        "champs d'instruction",
+        "format RISC-V R-type",
+        "opcode et registres"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Les parties d’une instruction",
+        "champs d'instruction",
+        "format RISC-V R-type",
+        "opcode et registres"
+      ],
+      "image": "cpu-023-format-instruction-binaire.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "20b9e12b2a94e0d3c01dbaa88db2367d70b79c12455f0f78211e94cc515e9ee2",
+      "animation_description_fr": "Les champs de l'instruction se soulèvent l'un après l'autre, révélant les limites et les largeurs du format R."
+    },
+    {
+      "id": "cpu-024-cycle-instruction",
+      "title_fr": "Les étapes d’une instruction",
+      "description_fr": "Le processeur répète des étapes pour lire, interpréter et exécuter les instructions.",
+      "when_to_use": "« Quelles étapes une instruction traverse-t-elle dans le processeur ? »",
+      "triggers": [
+        "cycle d'instruction",
+        "boucle de traitement d'une instruction",
+        "fetch et exécution"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Les étapes d’une instruction",
+        "cycle d'instruction",
+        "boucle de traitement d'une instruction",
+        "fetch et exécution"
+      ],
+      "image": "cpu-024-cycle-instruction.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "895fa10414963e8529ab4373b5e8d710fd0b4922541f71ba6bb478fe14d6f6c3",
+      "animation_description_fr": "Les cinq stations s'allument à tour de rôle pour distinguer les phases; le trajet en pointillés signale l'accès mémoire facultatif."
+    },
+    {
+      "id": "cpu-025-pipeline-isometrique",
+      "title_fr": "Le travail en pipeline",
+      "description_fr": "Un pipeline répartit le traitement des instructions en étapes qui peuvent se chevaucher.",
+      "when_to_use": "« Comment plusieurs instructions avancent-elles en même temps dans un pipeline ? »",
+      "triggers": [
+        "étapes du processeur",
+        "instructions en chaîne",
+        "travail du pipeline"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Le travail en pipeline",
+        "étapes du processeur",
+        "instructions en chaîne",
+        "travail du pipeline"
+      ],
+      "image": "cpu-025-pipeline-isometrique.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "0fc033416b3a6be349caa68815103d842bcaf3d616cb568ec2d5e2a4483803f6",
+      "animation_description_fr": "Les cinq étapes du pipeline prennent leur tour puis se chevauchent avec des instructions différentes."
+    },
+    {
+      "id": "cpu-026-conflit-structurel",
+      "title_fr": "Une ressource déjà occupée",
+      "description_fr": "Un conflit survient lorsque plusieurs opérations demandent la même ressource au même moment.",
+      "when_to_use": "« Pourquoi une opération doit-elle parfois attendre une ressource occupée ? »",
+      "triggers": [
+        "ressource processeur occupée",
+        "deux requêtes simultanées",
+        "attente du pipeline"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Une ressource déjà occupée",
+        "ressource processeur occupée",
+        "deux requêtes simultanées",
+        "attente du pipeline"
+      ],
+      "image": "cpu-026-conflit-structurel.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "3460d33a4b9372d4af3dadc18c3705c599573bced11d25865ed00a5d097a1f7d",
+      "animation_description_fr": "Une requête attend dans la file puis avance quand l'arbitre libère l'unique port."
+    },
+    {
+      "id": "cpu-027-dependances-donnees",
+      "title_fr": "Les liens entre instructions",
+      "description_fr": "Les dépendances décrivent les relations entre les valeurs lues et écrites par des instructions.",
+      "when_to_use": "« Pourquoi une instruction doit-elle attendre le résultat d’une autre ? »",
+      "triggers": [
+        "RAW WAR WAW dépendance données registre pipeline"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Les liens entre instructions",
+        "RAW WAR WAW dépendance données registre pipeline"
+      ],
+      "image": "cpu-027-dependances-donnees.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "84de8d0c8b78556fa907c3aa50d1fc602b6685b30b0f515aa106d9c276f6bbf6",
+      "animation_description_fr": "La valeur produite rejoint le consommateur tandis que les liens WAR et WAW marquent les noms réutilisés."
+    },
+    {
+      "id": "cpu-028-forwarding-bulle",
+      "title_fr": "Transmettre un résultat plus vite",
+      "description_fr": "Le transfert direct envoie un résultat vers l’opération suivante sans attendre son retour au registre.",
+      "when_to_use": "« Comment le processeur évite-t-il d’attendre un résultat déjà calculé ? »",
+      "triggers": [
+        "forwarding bypass pipeline bulle load-use hazard"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Transmettre un résultat plus vite",
+        "forwarding bypass pipeline bulle load-use hazard"
+      ],
+      "image": "cpu-028-forwarding-bulle.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "d40505bb2bfedddf3694ac5b01b14395d29a63da9e75e2c37199a451bd4254fa",
+      "animation_description_fr": "Le résultat ALU contourne les registres vers son consommateur tandis qu’une charge attend sa donnée."
+    },
+    {
+      "id": "cpu-029-branch-prediction",
+      "title_fr": "Prévoir un branchement",
+      "description_fr": "Le processeur prédit le chemin d’un branchement pour continuer à travailler sans attendre.",
+      "when_to_use": "« Pourquoi le processeur prédit-il le résultat d’un branchement ? »",
+      "triggers": [
+        "prediction branchement BTB"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Prévoir un branchement",
+        "prediction branchement BTB"
+      ],
+      "image": "cpu-029-branch-prediction.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "629e6cf6c7cfcd6cb2a99ed06c71ff1cdcffaea5ca9cd88e95c43ff5a10e365b",
+      "animation_description_fr": "La prédiction choisit une voie et la résolution confirme ou corrige la cible."
+    },
+    {
+      "id": "cpu-030-speculation-retour-arriere",
+      "title_fr": "Annuler une mauvaise prédiction",
+      "description_fr": "Le processeur avance sur une voie probable puis annule les opérations provisoires si la prédiction est fausse.",
+      "when_to_use": "« Que fait le processeur après une mauvaise prédiction ? »",
+      "triggers": [
+        "spéculation branchement mauvaise prédiction squash rollback retirement"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Annuler une mauvaise prédiction",
+        "spéculation branchement mauvaise prédiction squash rollback retirement"
+      ],
+      "image": "cpu-030-speculation-retour-arriere.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "dac42d14c4dbc736b3efcb08e20b16fe94eee76f8204eb57c0dad7cf4e697002",
+      "animation_description_fr": "Les instructions spéculatives avancent, puis sont validées ou effacées après résolution de la branche."
+    },
+    {
+      "id": "cpu-031-cache-l1-instructions",
+      "title_fr": "Le cache des instructions",
+      "description_fr": "Le cache d’instructions garde près du cœur des instructions récemment utilisées.",
+      "when_to_use": "« À quoi sert un cache d’instructions ? »",
+      "triggers": [
+        "instruction cache L1 I-cache fetch hit miss instructions"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Le cache des instructions",
+        "instruction cache L1 I-cache fetch hit miss instructions"
+      ],
+      "image": "cpu-031-cache-l1-instructions.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "65a6fd8aac299af49b884e897260fc692bed1f574fa07267efd8ad97c664e458",
+      "animation_description_fr": "L’I-cache fournit la ligne d’instructions sur un hit ou la remplit après un défaut."
+    },
+    {
+      "id": "cpu-032-l1-data-cache",
+      "title_fr": "Le cache des données",
+      "description_fr": "Le cache L1 de données garde près du cœur des valeurs récemment lues ou écrites.",
+      "when_to_use": "« Comment le processeur retrouve-t-il rapidement une donnée récente ? »",
+      "triggers": [
+        "cache L1 donnees hit ligne"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Le cache des données",
+        "cache L1 donnees hit ligne"
+      ],
+      "image": "cpu-032-l1-data-cache.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "b072b12274d8bfbb3459a1c7ac8015a7d81a2968db965e25381de4d9e57aef17",
+      "animation_description_fr": "L’étiquette d’adresse est comparée avant que la ligne de données L1 rejoigne le cœur."
+    },
+    {
+      "id": "cpu-033-cache-l2",
+      "title_fr": "Le cache L2",
+      "description_fr": "Le cache L2 sert de mémoire intermédiaire entre le cache L1 et les niveaux plus éloignés.",
+      "when_to_use": "« Que se passe-t-il quand une donnée manque dans le cache L1 ? »",
+      "triggers": [
+        "cache L2 niveau intermédiaire miss hiérarchie mémoire"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Le cache L2",
+        "cache L2 niveau intermédiaire miss hiérarchie mémoire"
+      ],
+      "image": "cpu-033-cache-l2.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "04caf5828c3a6ebb20b0ed77281d0994cd3541ce1d0e31ec51a8e810c4a0f6bd",
+      "animation_description_fr": "Un défaut L1 descend vers L2, puis la ligne remonte si elle y est trouvée."
+    },
+    {
+      "id": "cpu-034-cache-l3-llc-partage",
+      "title_fr": "Le cache partagé L3",
+      "description_fr": "Le cache L3, souvent partagé, conserve des données à proximité de plusieurs cœurs.",
+      "when_to_use": "« Comment un cache partagé peut-il servir plusieurs cœurs ? »",
+      "triggers": [
+        "cache L3 LLC partagé cœurs mémoire hiérarchie"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Le cache partagé L3",
+        "cache L3 LLC partagé cœurs mémoire hiérarchie"
+      ],
+      "image": "cpu-034-cache-l3-llc-partage.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "ef5ff6bdd08a550a152b76844b4ab5242b84058fe30e7d530cbca9592835b846",
+      "animation_description_fr": "Les caches des cœurs convergent vers le LLC partagé avant la mémoire."
+    },
+    {
+      "id": "cpu-035-cache-miss-isometrique",
+      "title_fr": "Chercher une donnée absente du cache",
+      "description_fr": "Lors d’un défaut de cache, le processeur cherche la donnée dans des niveaux de mémoire plus éloignés.",
+      "when_to_use": "« Où le processeur cherche-t-il une donnée absente du cache ? »",
+      "triggers": [
+        "donnée absente du cache",
+        "recherche dans la mémoire",
+        "cache introuvable"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Chercher une donnée absente du cache",
+        "donnée absente du cache",
+        "recherche dans la mémoire",
+        "cache introuvable"
+      ],
+      "image": "cpu-035-cache-miss-isometrique.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "d308be018117f84c96bed3ceeea4eae95c45cfa591791331bcbbf93568783a9d",
+      "animation_description_fr": "La requête manquée descend les niveaux de cache jusqu’à la mémoire puis remonte avec la ligne."
+    },
+    {
+      "id": "cpu-036-ligne-cache-localite",
+      "title_fr": "Les blocs du cache",
+      "description_fr": "Une ligne de cache est un bloc de données transféré ensemble depuis la mémoire.",
+      "when_to_use": "« Pourquoi les caches transfèrent-ils des blocs de données voisins ? »",
+      "triggers": [
+        "ligne de cache",
+        "mots voisins en mémoire",
+        "localité des données"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Les blocs du cache",
+        "ligne de cache",
+        "mots voisins en mémoire",
+        "localité des données"
+      ],
+      "image": "cpu-036-ligne-cache-localite.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "63b2771e939bf09f97861c1d68a6900bd8f2b40eafe9633318ab458b95f7705f",
+      "animation_description_fr": "Après le mot demandé, les mots voisins s'illuminent en séquence pour expliquer leur arrivée dans une même ligne."
+    },
+    {
+      "id": "cpu-037-ensembles-voies-tags",
+      "title_fr": "Organiser un cache en ensembles",
+      "description_fr": "Un cache associatif répartit les données en ensembles et compare plusieurs étiquettes.",
+      "when_to_use": "« Comment un cache choisit-il l’endroit où ranger une donnée ? »",
+      "triggers": [
+        "cache set associative ensembles voies tags index offset"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Organiser un cache en ensembles",
+        "cache set associative ensembles voies tags index offset"
+      ],
+      "image": "cpu-037-ensembles-voies-tags.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "c9077d2d796b0ebcf3c706e825e86c0fe0c23eb76c1f8b4c050203c960c62553",
+      "animation_description_fr": "L’index sélectionne un ensemble, les tags des voies sont comparés et la voie gagnante s’ouvre."
+    },
+    {
+      "id": "cpu-038-succes-defaut-latence",
+      "title_fr": "Cache rapide ou recherche longue",
+      "description_fr": "Un succès de cache fournit vite la donnée; un défaut oblige à la chercher plus loin.",
+      "when_to_use": "« Pourquoi un défaut de cache prend-il plus de temps qu’un succès ? »",
+      "triggers": [
+        "cache hit miss succès défaut latence mémoire"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Cache rapide ou recherche longue",
+        "cache hit miss succès défaut latence mémoire"
+      ],
+      "image": "cpu-038-succes-defaut-latence.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "b4580d1b2ec485e5a4c7e7ac42450fabaefcd619aeabb663fb94faf643dd8015",
+      "animation_description_fr": "Le hit suit le trajet court tandis que le défaut parcourt le chemin long jusqu’à la mémoire."
+    },
+    {
+      "id": "cpu-039-mesi-coherence",
+      "title_fr": "Garder les caches cohérents",
+      "description_fr": "MESI décrit l’état des copies d’une même ligne de cache entre plusieurs cœurs.",
+      "when_to_use": "« Comment plusieurs cœurs gardent-ils leurs copies de données cohérentes ? »",
+      "triggers": [
+        "MESI Modified Exclusive Shared Invalid"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Garder les caches cohérents",
+        "MESI Modified Exclusive Shared Invalid"
+      ],
+      "image": "cpu-039-mesi-coherence.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "fba662f38abb3b148a13fc205c4cb46ad2db18cf94a0172f3d5a4330ddf41e30",
+      "animation_description_fr": "Les états MESI des copies changent quand une requête de cohérence traverse les cœurs."
+    },
+    {
+      "id": "cpu-040-tlb-traduction-adresse",
+      "title_fr": "Traduire les adresses avec le TLB",
+      "description_fr": "Le TLB garde des traductions récentes entre adresses virtuelles et adresses physiques.",
+      "when_to_use": "« Comment le processeur traduit-il une adresse virtuelle ? »",
+      "triggers": [
+        "TLB · adresse virtuelle · table de pages · cadre physique"
+      ],
+      "pitfalls": [
+        "Le schéma est un modèle simplifié : les détails varient selon l’architecture et le processeur."
+      ],
+      "search_terms": [
+        "Traduire les adresses avec le TLB",
+        "TLB · adresse virtuelle · table de pages · cadre physique"
+      ],
+      "image": "cpu-040-tlb-traduction-adresse.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "3075423105daee89e7e330d2db79a48d6d0f6a6560b5e8dbfe4d2a2cbe997814",
+      "animation_description_fr": "Le TLB renvoie le cadre sur un hit ou lance la marche de tables après un défaut."
+    },
+    {
+      "id": "cpu-041-travail-parallele-coeurs",
+      "title_fr": "Partager le travail entre cœurs",
+      "description_fr": "Plusieurs cœurs peuvent exécuter différentes parties d’un travail en parallèle.",
+      "when_to_use": "« Comment répartir un travail sur plusieurs cœurs ? »",
+      "triggers": [
+        "Travail · threads · cœurs · synchronisation"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Partager le travail entre cœurs",
+        "Travail · threads · cœurs · synchronisation"
+      ],
+      "image": "cpu-041-travail-parallele-coeurs.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "24fc190d8025f580e08cc55b2fd634daee7c3feae76bdb1d2617aa86c834c3a6",
+      "animation_description_fr": "Le travail se divise entre threads, s’exécute en parallèle puis se rejoint à la barrière."
+    },
+    {
+      "id": "cpu-042-smt-threads",
+      "title_fr": "Plusieurs fils sur un cœur",
+      "description_fr": "Le SMT permet à un cœur physique de faire avancer plusieurs fils d’exécution en partageant ses ressources.",
+      "when_to_use": "« Comment deux fils peuvent-ils partager un même cœur ? »",
+      "triggers": [
+        "SMT threads coeur ressources partagees"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Plusieurs fils sur un cœur",
+        "SMT threads coeur ressources partagees"
+      ],
+      "image": "cpu-042-smt-threads.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "5eb51cca9a50faaf3e1556a70fb4bea978b170dbcc9bd5cab4b55fce0ff632a9",
+      "animation_description_fr": "Deux contextes alimentent tour à tour les unités d’exécution partagées du cœur SMT."
+    },
+    {
+      "id": "cpu-043-coeurs-performance-efficacite",
+      "title_fr": "Cœurs rapides et cœurs économes",
+      "description_fr": "Certains processeurs combinent des cœurs rapides et des cœurs plus économes en énergie.",
+      "when_to_use": "« Pourquoi certains processeurs combinent-ils des cœurs rapides et économes ? »",
+      "triggers": [
+        "cœur rapide",
+        "cœur économe",
+        "charge du processeur"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Cœurs rapides et cœurs économes",
+        "cœur rapide",
+        "cœur économe",
+        "charge du processeur"
+      ],
+      "image": "cpu-043-coeurs-performance-efficacite.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "1fd31b5e9232551154af8f21ae51f7339af240e349f9f838809db5f05e5a0344",
+      "animation_description_fr": "La charge sélectionnée rejoint le cœur dont la capacité disponible convient au travail."
+    },
+    {
+      "id": "cpu-044-topologie-coeurs-clusters",
+      "title_fr": "Regrouper les cœurs",
+      "description_fr": "Les cœurs peuvent être regroupés en clusters qui partagent certaines connexions ou mémoires.",
+      "when_to_use": "« Comment les cœurs sont-ils regroupés dans une puce ? »",
+      "triggers": [
+        "Cœurs · clusters · interconnexion · partage"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Regrouper les cœurs",
+        "Cœurs · clusters · interconnexion · partage"
+      ],
+      "image": "cpu-044-topologie-coeurs-clusters.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "cfb7d2cb1065b3a788d5118ecd55696fa6664467e59bb4f6b9ebfe775a9a8866",
+      "animation_description_fr": "Les cœurs d’un cluster accèdent au cache partagé avant de communiquer avec l’autre groupe."
+    },
+    {
+      "id": "cpu-045-ordonnanceur-migration-thread",
+      "title_fr": "Choisir quel fil exécuter",
+      "description_fr": "L’ordonnanceur choisit quel fil exécuter et peut le déplacer vers un autre processeur.",
+      "when_to_use": "« Comment le système choisit-il quel fil exécuter ? »",
+      "triggers": [
+        "File · choix · migration · CPU autorisé"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Choisir quel fil exécuter",
+        "File · choix · migration · CPU autorisé"
+      ],
+      "image": "cpu-045-ordonnanceur-migration-thread.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "8e3676582255ec35abf1b4d9ab824bf4d416b6fd9771066d4b1f71df775133bc",
+      "animation_description_fr": "Le thread quitte la file, s’exécute sur un CPU permis puis migre quand l’équilibrage le demande."
+    },
+    {
+      "id": "cpu-046-affinite-cpu-cpuset",
+      "title_fr": "Limiter les cœurs autorisés",
+      "description_fr": "L’affinité limite les cœurs sur lesquels un fil est autorisé à s’exécuter.",
+      "when_to_use": "« Comment limiter un fil à certains cœurs ? »",
+      "triggers": [
+        "thread autorisé",
+        "masque processeur",
+        "cœurs disponibles"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Limiter les cœurs autorisés",
+        "thread autorisé",
+        "masque processeur",
+        "cœurs disponibles"
+      ],
+      "image": "cpu-046-affinite-cpu-cpuset.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "b57c2d31f24483b2cf05ffb9766bea5c1a7a76c3005c1de71e3b1825c05476e7",
+      "animation_description_fr": "Le masque filtre les processeurs interdits et ne laisse actifs que les cœurs admissibles."
+    },
+    {
+      "id": "cpu-047-changement-contexte",
+      "title_fr": "Passer d’un fil à un autre",
+      "description_fr": "Un changement de contexte suspend un fil et restaure l’état d’un autre.",
+      "when_to_use": "« Que doit sauvegarder le système quand il change de fil ? »",
+      "triggers": [
+        "Sauvegarder · choisir · restaurer · reprendre"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Passer d’un fil à un autre",
+        "Sauvegarder · choisir · restaurer · reprendre"
+      ],
+      "image": "cpu-047-changement-contexte.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "13212c4b44fd2467a76a16be4e1f1c350eb06bcdc6af143a119ac50749b44e23",
+      "animation_description_fr": "Le contexte du thread courant est sauvegardé puis celui du thread suivant est restauré."
+    },
+    {
+      "id": "cpu-048-interruptions-exceptions-traps",
+      "title_fr": "Réagir aux interruptions et exceptions",
+      "description_fr": "Une interruption ou une exception détourne le processeur vers un gestionnaire adapté.",
+      "when_to_use": "« Quelle différence entre une interruption et une exception ? »",
+      "triggers": [
+        "interruption processeur",
+        "exception synchrone",
+        "gestionnaire de traps"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Réagir aux interruptions et exceptions",
+        "interruption processeur",
+        "exception synchrone",
+        "gestionnaire de traps"
+      ],
+      "image": "cpu-048-interruptions-exceptions-traps.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "316b0be240c67224f2009f231c1b2e9db0ba762520eb7b2454ce9bd8996ffad3",
+      "animation_description_fr": "Le sélecteur pivote entre la cause liée à l'instruction et l'événement externe avant de diriger chacun vers le gestionnaire."
+    },
+    {
+      "id": "cpu-049-atomiques-barrieres-memoire",
+      "title_fr": "Mise à jour atomique et ordre mémoire",
+      "description_fr": "Une opération atomique évite une mise à jour partielle; une barrière règle l’ordre des accès mémoire.",
+      "when_to_use": "« Quelle différence entre une opération atomique et une barrière mémoire ? »",
+      "triggers": [
+        "opération atomique",
+        "barrière mémoire",
+        "ordre des accès mémoire"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Mise à jour atomique et ordre mémoire",
+        "opération atomique",
+        "barrière mémoire",
+        "ordre des accès mémoire"
+      ],
+      "image": "cpu-049-atomiques-barrieres-memoire.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "88fc51e60735c4d00a0943dafb455c10d0aab72ecd1738645bd34ebc3f2c0fd7",
+      "animation_description_fr": "La capsule de mise à jour se soulève d'un seul mouvement; les trois marqueurs franchissent ensuite le seuil un par un."
+    },
+    {
+      "id": "cpu-050-numa-sockets-memoire",
+      "title_fr": "Processeurs et mémoire éloignée",
+      "description_fr": "Dans un système NUMA, le temps d’accès dépend notamment de la proximité entre processeur et mémoire.",
+      "when_to_use": "« Pourquoi la mémoire proche d’un processeur est-elle parfois plus rapide ? »",
+      "triggers": [
+        "Nœud local · lien distant · mémoire"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Processeurs et mémoire éloignée",
+        "Nœud local · lien distant · mémoire"
+      ],
+      "image": "cpu-050-numa-sockets-memoire.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "2bb667ccb83b79d4b74c88d9e6dd7e812c5b08e2137fbd41bd8b4213af2bbaf1",
+      "animation_description_fr": "La requête mémoire rejoint d’abord le nœud local puis compare son trajet au nœud distant."
+    },
+    {
+      "id": "cpu-051-isa-microarchitecture",
+      "title_fr": "Instructions et organisation interne",
+      "description_fr": "L’ISA décrit les instructions visibles par les logiciels; la microarchitecture explique comment la puce les réalise.",
+      "when_to_use": "« Quelle différence entre les instructions d’un processeur et sa conception interne ? »",
+      "triggers": [
+        "ISA · registres · décodage · unités d'exécution"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Instructions et organisation interne",
+        "ISA · registres · décodage · unités d'exécution"
+      ],
+      "image": "cpu-051-isa-microarchitecture.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "7c5d51bf0d639ec8e1c360b0d783aada6531b8da78b58804f73119626a93e5e6",
+      "animation_description_fr": "Une instruction de l’ISA se traduit en chemins internes différents selon la microarchitecture."
+    },
+    {
+      "id": "cpu-052-modes-x86",
+      "title_fr": "Les modes des processeurs x86",
+      "description_fr": "Les modes x86 déterminent le contexte d’exécution et les instructions disponibles.",
+      "when_to_use": "« Que signifient les modes 32 bits et 64 bits sur x86 ? »",
+      "triggers": [
+        "mode x86 64 bits",
+        "compatibilité 32 bits",
+        "mode legacy"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Les modes des processeurs x86",
+        "mode x86 64 bits",
+        "compatibilité 32 bits",
+        "mode legacy"
+      ],
+      "image": "cpu-052-modes-x86.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "c3f420daa9a19b585d543a886e6c26de559434c788725ad161ef0f321eedb3cf",
+      "animation_description_fr": "Le sélecteur pivote entre les modes x86 et met en évidence un seul contexte à la fois."
+    },
+    {
+      "id": "cpu-053-arm-aarch64",
+      "title_fr": "Les états des processeurs Arm",
+      "description_fr": "Arm utilise différents états et jeux d’instructions, dont AArch64 et AArch32.",
+      "when_to_use": "« Quelle différence entre AArch64 et AArch32 ? »",
+      "triggers": [
+        "état AArch64",
+        "jeu A64",
+        "état AArch32"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Les états des processeurs Arm",
+        "état AArch64",
+        "jeu A64",
+        "état AArch32"
+      ],
+      "image": "cpu-053-arm-aarch64.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "dd9c7f72d5617e68fa9730824cdc274773378c017beecbe9041dc0db19809e20",
+      "animation_description_fr": "Le tracé lumineux suit la branche AArch64 ou AArch32 puis indique son jeu d'instructions."
+    },
+    {
+      "id": "cpu-054-riscv-base-extensions",
+      "title_fr": "La base et les options RISC-V",
+      "description_fr": "RISC-V associe une base d’instructions à des extensions optionnelles.",
+      "when_to_use": "« Comment les extensions s’ajoutent-elles à une base RISC-V ? »",
+      "triggers": [
+        "RISC-V · base entière · M · A · F · D · V"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "La base et les options RISC-V",
+        "RISC-V · base entière · M · A · F · D · V"
+      ],
+      "image": "cpu-054-riscv-base-extensions.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "c8af2b35817c194544df964430f1c656a3d28955c17a5a7ab6faa045ccf5232f",
+      "animation_description_fr": "La base RISC-V reste active pendant que les extensions optionnelles s’ajoutent une par une."
+    },
+    {
+      "id": "cpu-055-risc-cisc",
+      "title_fr": "RISC et CISC : quelles différences ?",
+      "description_fr": "RISC et CISC désignent des styles d’instructions; ces étiquettes ne suffisent pas à comparer la vitesse.",
+      "when_to_use": "« RISC est-il toujours plus rapide que CISC ? »",
+      "triggers": [
+        "RISC · CISC · encodage · décodage · nuance"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "RISC et CISC : quelles différences ?",
+        "RISC · CISC · encodage · décodage · nuance"
+      ],
+      "image": "cpu-055-risc-cisc.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "014694e7e35b94e31f470198375c87dfcce7994270183172bd87f059a3e3b081",
+      "animation_description_fr": "L’instruction visible se décompose en opérations internes avant son exécution."
+    },
+    {
+      "id": "cpu-056-extensions-vectorielles",
+      "title_fr": "Les extensions vectorielles",
+      "description_fr": "AVX, NEON et SVE sont des extensions qui traitent plusieurs valeurs à la fois.",
+      "when_to_use": "« Que changent les extensions AVX, NEON et SVE ? »",
+      "triggers": [
+        "AVX · NEON · SVE · SIMD · voies"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Les extensions vectorielles",
+        "AVX · NEON · SVE · SIMD · voies"
+      ],
+      "image": "cpu-056-extensions-vectorielles.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "03154b57f96fa36c9c93e4806e8df251c28516290b36592b7d029a759f7368a3",
+      "animation_description_fr": "Les voies vectorielles traitent plusieurs éléments puis présentent leurs résultats en parallèle."
+    },
+    {
+      "id": "cpu-057-intel-core-amd-ryzen",
+      "title_fr": "Les familles Intel Core et AMD Ryzen",
+      "description_fr": "Intel Core et AMD Ryzen sont des familles de processeurs déclinées en plusieurs modèles.",
+      "when_to_use": "« Comment comparer les familles Intel Core et AMD Ryzen ? »",
+      "triggers": [
+        "processeur Intel Core",
+        "processeur AMD Ryzen",
+        "familles x86"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Les familles Intel Core et AMD Ryzen",
+        "processeur Intel Core",
+        "processeur AMD Ryzen",
+        "familles x86"
+      ],
+      "image": "cpu-057-intel-core-amd-ryzen.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "9a556c27ab56113863bc30703bfd268c4c4433b339efb415ad659f92779a7ffd",
+      "animation_description_fr": "Les silhouettes des familles Intel et AMD s'agrandissent à tour de rôle pour comparer leurs générations."
+    },
+    {
+      "id": "cpu-058-apple-silicon-soc",
+      "title_fr": "Les puces Apple Silicon",
+      "description_fr": "Apple Silicon désigne des puces qui réunissent le processeur et d’autres blocs dans un même système sur puce.",
+      "when_to_use": "« Quels blocs peut réunir une puce Apple Silicon ? »",
+      "triggers": [
+        "Apple silicon · SoC · performance · efficacité · mémoire"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Les puces Apple Silicon",
+        "Apple silicon · SoC · performance · efficacité · mémoire"
+      ],
+      "image": "cpu-058-apple-silicon-soc.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "74538bb84f1ff52fc6d970996091f3ad5d6588a942c9760fe40fca6a4097a91b",
+      "animation_description_fr": "Les cœurs P et E et les blocs du SoC se révèlent autour de la mémoire unifiée."
+    },
+    {
+      "id": "cpu-059-snapdragon-soc-mobile",
+      "title_fr": "Les puces Snapdragon",
+      "description_fr": "Un SoC mobile peut intégrer le CPU, le GPU et des blocs spécialisés dans une seule puce.",
+      "when_to_use": "« Quels composants peut réunir un SoC Snapdragon ? »",
+      "triggers": [
+        "Snapdragon · CPU · GPU · DSP · ISP · modem"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Les puces Snapdragon",
+        "Snapdragon · CPU · GPU · DSP · ISP · modem"
+      ],
+      "image": "cpu-059-snapdragon-soc-mobile.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "5257a76efc5fb3c1dac8d374752e42b2d8af14b550a5ecb7659b870a814d7e69",
+      "animation_description_fr": "Les blocs CPU, GPU, DSP, imageur et modem échangent des données autour du SoC mobile."
+    },
+    {
+      "id": "cpu-060-extensions-virtualisation",
+      "title_fr": "Faire tourner des machines virtuelles",
+      "description_fr": "Les extensions de virtualisation aident un hyperviseur à faire fonctionner des machines virtuelles.",
+      "when_to_use": "« Comment un processeur aide-t-il à exécuter une machine virtuelle ? »",
+      "triggers": [
+        "VMX · SVM · EL2 · invité · hyperviseur"
+      ],
+      "pitfalls": [
+        "Les fonctions et leur disponibilité varient selon le modèle, l’architecture et le système utilisé."
+      ],
+      "search_terms": [
+        "Faire tourner des machines virtuelles",
+        "VMX · SVM · EL2 · invité · hyperviseur"
+      ],
+      "image": "cpu-060-extensions-virtualisation.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "a0eea79c32ed745ac91bf61512f102941c4c243e4d8787b9f6c9655a46addc2e",
+      "animation_description_fr": "Le contrôle transfère l’exécution entre invité et hyperviseur lors d’une transition VM."
+    },
+    {
+      "id": "cpu-061-bus-address-data-control",
+      "title_fr": "Les chemins des données et des commandes",
+      "description_fr": "Les bus transportent les données, les adresses ou les signaux de commande entre composants.",
+      "when_to_use": "« Que transportent les bus de données, d’adresses et de contrôle ? »",
+      "triggers": [
+        "bus de données adresse contrôle lecture écriture"
+      ],
+      "pitfalls": [
+        "La connexion ou la compatibilité dépend de la plateforme et du modèle exact des composants."
+      ],
+      "search_terms": [
+        "Les chemins des données et des commandes",
+        "bus de données adresse contrôle lecture écriture"
+      ],
+      "image": "cpu-061-bus-address-data-control.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "d5a0d2db4e2ae2eabeb8094b291693a9e53650c8aa9aa5b5a156b263c089542d",
+      "animation_description_fr": "Les impulsions lumineuses circulent sur les trois voies pour différencier adresse, valeur et commande."
+    },
+    {
+      "id": "cpu-062-ring-mesh-fabric",
+      "title_fr": "Relier les blocs du processeur",
+      "description_fr": "Un anneau, un maillage ou un fabric relie les cœurs et les blocs d’un processeur.",
+      "when_to_use": "« Comment les cœurs communiquent-ils dans un processeur ? »",
+      "triggers": [
+        "interconnexion anneau mesh réseau sur puce"
+      ],
+      "pitfalls": [
+        "La connexion ou la compatibilité dépend de la plateforme et du modèle exact des composants."
+      ],
+      "search_terms": [
+        "Relier les blocs du processeur",
+        "interconnexion anneau mesh réseau sur puce"
+      ],
+      "image": "cpu-062-ring-mesh-fabric.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "9d70302d7fd0069a34e90abf5583fdfce5551dad518fb2886f9e9c054d9fda0c",
+      "animation_description_fr": "Un marqueur se déplace entre des nœuds pour comparer les chemins en boucle, grille et fabric."
+    },
+    {
+      "id": "cpu-063-pcie-cpu-lanes",
+      "title_fr": "Relier les cartes en PCIe",
+      "description_fr": "Les lignes PCIe relient le processeur à des périphériques comme un GPU ou un SSD.",
+      "when_to_use": "« Comment une carte graphique se relie-t-elle au processeur ? »",
+      "triggers": [
+        "lignes PCIe processeur GPU SSD NVMe"
+      ],
+      "pitfalls": [
+        "La connexion ou la compatibilité dépend de la plateforme et du modèle exact des composants."
+      ],
+      "search_terms": [
+        "Relier les cartes en PCIe",
+        "lignes PCIe processeur GPU SSD NVMe"
+      ],
+      "image": "cpu-063-pcie-cpu-lanes.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "1992c22b1548c8a7d16a8a9a2b270cebfca6ed9247b54e0ad4107a4cf4fa25da",
+      "animation_description_fr": "Des paquets animés suivent les liaisons PCIe directes et celles qui passent par le chipset."
+    },
+    {
+      "id": "cpu-064-memory-channels",
+      "title_fr": "Relier le processeur à la mémoire",
+      "description_fr": "Le contrôleur mémoire échange des données avec la mémoire vive par un ou plusieurs canaux.",
+      "when_to_use": "« Comment le processeur échange-t-il des données avec la RAM ? »",
+      "triggers": [
+        "controleur memoire canaux DDR DIMM"
+      ],
+      "pitfalls": [
+        "La connexion ou la compatibilité dépend de la plateforme et du modèle exact des composants."
+      ],
+      "search_terms": [
+        "Relier le processeur à la mémoire",
+        "controleur memoire canaux DDR DIMM"
+      ],
+      "image": "cpu-064-memory-channels.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "76e39513df2abc5beb3dfbeb22e6101e12360e8988cbb2ddbee9d97615d2b904",
+      "animation_description_fr": "Le contrôleur distribue les requêtes sur les deux canaux DDR puis collecte les réponses."
+    },
+    {
+      "id": "cpu-065-cpu-chipset-link",
+      "title_fr": "Relier le processeur au chipset",
+      "description_fr": "Sur certaines cartes, une liaison relie directement le processeur au chipset.",
+      "when_to_use": "« À quoi sert la liaison entre processeur et chipset ? »",
+      "triggers": [
+        "liaison CPU chipset DMI PCH"
+      ],
+      "pitfalls": [
+        "La connexion ou la compatibilité dépend de la plateforme et du modèle exact des composants."
+      ],
+      "search_terms": [
+        "Relier le processeur au chipset",
+        "liaison CPU chipset DMI PCH"
+      ],
+      "image": "cpu-065-cpu-chipset-link.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "44f618b662238f89fa1c3e21c4740306554e32483437f6039254c9bfba812a86",
+      "animation_description_fr": "Les impulsions traversent le lien DMI entre le processeur et le contrôleur PCH."
+    },
+    {
+      "id": "cpu-066-integrated-discrete-gpu",
+      "title_fr": "GPU intégré ou carte graphique",
+      "description_fr": "Un GPU intégré partage généralement la mémoire du système; une carte graphique séparée a souvent sa propre mémoire.",
+      "when_to_use": "« Quelle différence entre un GPU intégré et une carte graphique ? »",
+      "triggers": [
+        "GPU intégré carte graphique mémoire partagée VRAM"
+      ],
+      "pitfalls": [
+        "La connexion ou la compatibilité dépend de la plateforme et du modèle exact des composants."
+      ],
+      "search_terms": [
+        "GPU intégré ou carte graphique",
+        "GPU intégré carte graphique mémoire partagée VRAM"
+      ],
+      "image": "cpu-066-integrated-discrete-gpu.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "41898d4dc38c1d5d67aadd5d84acb56d6894ce62713c37f1d935dc4f3bad7bff",
+      "animation_description_fr": "Les données graphiques s’échangent entre le GPU intégré et la RAM partagée, ou entre la carte et sa VRAM."
+    },
+    {
+      "id": "cpu-067-nvme-dma",
+      "title_fr": "Transférer les données d’un SSD",
+      "description_fr": "Le contrôleur NVMe peut transférer des données entre un SSD et la mémoire sans faire copier chaque octet par le CPU.",
+      "when_to_use": "« Comment un SSD NVMe transfère-t-il des données vers la mémoire ? »",
+      "triggers": [
+        "NVMe SSD DMA transfert direct mémoire commande lecture écriture"
+      ],
+      "pitfalls": [
+        "La connexion ou la compatibilité dépend de la plateforme et du modèle exact des composants."
+      ],
+      "search_terms": [
+        "Transférer les données d’un SSD",
+        "NVMe SSD DMA transfert direct mémoire commande lecture écriture"
+      ],
+      "image": "cpu-067-nvme-dma.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "d7d9cd2ceb6dd524c038b1fbd8f4457e0cb7ac689dbd3d60dae088d423377900",
+      "animation_description_fr": "La commande part du cœur puis des impulsions de données vont du SSD NVMe vers la mémoire sans copie octet par octet par le CPU."
+    },
+    {
+      "id": "cpu-068-socket-chipset-bios",
+      "title_fr": "Vérifier la compatibilité du processeur",
+      "description_fr": "La compatibilité d’un processeur dépend du socket, de la carte mère et de la version du BIOS.",
+      "when_to_use": "« Quels éléments vérifier avant d’acheter un processeur pour une carte mère ? »",
+      "triggers": [
+        "compatibilité processeur carte mère socket chipset BIOS support CPU"
+      ],
+      "pitfalls": [
+        "La connexion ou la compatibilité dépend de la plateforme et du modèle exact des composants."
+      ],
+      "search_terms": [
+        "Vérifier la compatibilité du processeur",
+        "compatibilité processeur carte mère socket chipset BIOS support CPU"
+      ],
+      "image": "cpu-068-socket-chipset-bios.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "67c9113faa1d0a7d18337ac02d777ca5247c22675f4f52acd860948e3c6abd84",
+      "animation_description_fr": "Les voyants parcourent le socket, la famille de chipset puis le BIOS minimal à vérifier avant un remplacement."
+    },
+    {
+      "id": "cpu-069-vrm-eps-power",
+      "title_fr": "Alimenter le processeur",
+      "description_fr": "Le VRM convertit l’alimentation de la carte mère en tensions adaptées au processeur.",
+      "when_to_use": "« Comment la carte mère fournit-elle la bonne tension au processeur ? »",
+      "triggers": [
+        "alimentation processeur VRM EPS connecteur régulateur tension"
+      ],
+      "pitfalls": [
+        "La connexion ou la compatibilité dépend de la plateforme et du modèle exact des composants."
+      ],
+      "search_terms": [
+        "Alimenter le processeur",
+        "alimentation processeur VRM EPS connecteur régulateur tension"
+      ],
+      "image": "cpu-069-vrm-eps-power.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "1f96e0b0109e1530d25ec5e274bdb05906c7bd5d2ef47f34be344f628a2ae3d2",
+      "animation_description_fr": "Les impulsions de 12 volts passent dans les étages du VRM qui fournissent une tension régulée au processeur."
+    },
+    {
+      "id": "cpu-070-reset-vector-post",
+      "title_fr": "Les premières étapes du démarrage",
+      "description_fr": "Au démarrage, le processeur exécute d’abord le firmware avant de lancer le système.",
+      "when_to_use": "« Que fait le processeur juste après la mise sous tension ? »",
+      "triggers": [
+        "démarrage ordinateur reset vector POST firmware BIOS UEFI"
+      ],
+      "pitfalls": [
+        "La connexion ou la compatibilité dépend de la plateforme et du modèle exact des composants."
+      ],
+      "search_terms": [
+        "Les premières étapes du démarrage",
+        "démarrage ordinateur reset vector POST firmware BIOS UEFI"
+      ],
+      "image": "cpu-070-reset-vector-post.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "a7485d760306ae09fd2f45f2079ed026788476a22996c2494e7ac8809a4d0218",
+      "animation_description_fr": "Un témoin suit les étapes du reset vers le firmware, l’initialisation mémoire et le choix du périphérique de démarrage."
+    },
+    {
+      "id": "cpu-071-quartz-clock-pll",
+      "title_fr": "Créer et régler l’horloge",
+      "description_fr": "Un quartz fournit une référence d’horloge qu’une PLL peut multiplier et stabiliser.",
+      "when_to_use": "« Comment une horloge de processeur obtient-elle sa fréquence ? »",
+      "triggers": [
+        "quartz oscillateur horloge PLL référence fréquence CPU"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Créer et régler l’horloge",
+        "quartz oscillateur horloge PLL référence fréquence CPU"
+      ],
+      "image": "cpu-071-quartz-clock-pll.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "55e37893f259462fa8e2e16c2ba1f0ee9cad389536d5abd8fcc4959271e4c87f",
+      "animation_description_fr": "La boucle de retour compare le signal à la référence tandis que le PLL verrouille une horloge de sortie."
+    },
+    {
+      "id": "cpu-072-frequency-ghz",
+      "title_fr": "Comprendre les GHz",
+      "description_fr": "La fréquence en GHz compte les cycles par seconde; elle ne donne pas directement le nombre d’instructions exécutées.",
+      "when_to_use": "« Que mesure la fréquence d’un processeur en GHz ? »",
+      "triggers": [
+        "frequence processeur base GHz cycles par seconde horloge instructions"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Comprendre les GHz",
+        "frequence processeur base GHz cycles par seconde horloge instructions"
+      ],
+      "image": "cpu-072-frequency-ghz.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "f6cf24c6e910cf3ad5a35039563424383b7df1e9b64d73b1c08ca73b096e02c3",
+      "animation_description_fr": "L’aiguille suit la cadence des cycles et des impulsions montrent que le travail par cycle peut différer."
+    },
+    {
+      "id": "cpu-073-turbo-boost",
+      "title_fr": "La fréquence turbo",
+      "description_fr": "Le turbo augmente temporairement la fréquence si les limites de puissance et de température le permettent.",
+      "when_to_use": "« Qu’est-ce qui permet à un processeur d’augmenter sa fréquence ? »",
+      "triggers": [
+        "turbo boost coeur frequence"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "La fréquence turbo",
+        "turbo boost coeur frequence"
+      ],
+      "image": "cpu-073-turbo-boost.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "526d6102ddf2c5e546a7d7eafe98b7edbdac3eeff6f7965ef135d140053ca966",
+      "animation_description_fr": "Le cœur actif augmente sa fréquence puis la réduit quand la limite de puissance est atteinte."
+    },
+    {
+      "id": "cpu-074-ipc",
+      "title_fr": "Les instructions par cycle",
+      "description_fr": "L’IPC indique le nombre moyen d’instructions terminées par cycle pour une charge donnée.",
+      "when_to_use": "« Que signifie l’IPC dans une comparaison de processeurs ? »",
+      "triggers": [
+        "IPC instruction par cycle moyenne processeur travail charge"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Les instructions par cycle",
+        "IPC instruction par cycle moyenne processeur travail charge"
+      ],
+      "image": "cpu-074-ipc.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "cc1c520d2e908ef4209edbe28479a896b933fcafbad2ba0c4dd3c03133e76400",
+      "animation_description_fr": "Les cases d’instructions se retirent à des rythmes différents selon les cycles et la moyenne se stabilise."
+    },
+    {
+      "id": "cpu-075-latency-throughput",
+      "title_fr": "Délai ou quantité de résultats",
+      "description_fr": "La latence mesure le délai d’un résultat; le débit mesure combien de résultats arrivent dans le temps.",
+      "when_to_use": "« Quelle différence entre la latence et le débit ? »",
+      "triggers": [
+        "latence débit temps résultat opérations par seconde"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Délai ou quantité de résultats",
+        "latence débit temps résultat opérations par seconde"
+      ],
+      "image": "cpu-075-latency-throughput.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "94e54d5b802195a037e86ab70edfeda7e0f040fba473c20939a7a91783fe5d46",
+      "animation_description_fr": "Un résultat isolé attend sa latence tandis que plusieurs résultats sortent à intervalles réguliers dans le flux."
+    },
+    {
+      "id": "cpu-076-benchmark-reproducible",
+      "title_fr": "Comparer des processeurs équitablement",
+      "description_fr": "Un benchmark utile compare la même charge dans des conditions décrites et répétables.",
+      "when_to_use": "« Comment comparer deux processeurs avec un benchmark fiable ? »",
+      "triggers": [
+        "benchmark test reproductible performance comparaison score mesures"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Comparer des processeurs équitablement",
+        "benchmark test reproductible performance comparaison score mesures"
+      ],
+      "image": "cpu-076-benchmark-reproducible.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "2aa6bce2083d7954d06ec9d0ba10fb4b380e73b42d9a133cdbf197c06a905bbc",
+      "animation_description_fr": "La même charge traverse une configuration notée puis trois répétitions donnent une comparaison plus fiable."
+    },
+    {
+      "id": "cpu-077-amdahl-parallel-speedup",
+      "title_fr": "La limite du calcul parallèle",
+      "description_fr": "La loi d’Amdahl rappelle que la partie séquentielle limite le gain d’un calcul parallèle.",
+      "when_to_use": "« Pourquoi ajouter des cœurs ne rend-il pas toujours un programme beaucoup plus rapide ? »",
+      "triggers": [
+        "loi Amdahl multicœur gain accélération fraction sérielle parallèle"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "La limite du calcul parallèle",
+        "loi Amdahl multicœur gain accélération fraction sérielle parallèle"
+      ],
+      "image": "cpu-077-amdahl-parallel-speedup.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "9464ca7c340805ac323802cb1e5efd1305494c51419f2ed57a420e177d0ad0b8",
+      "animation_description_fr": "Les tâches se divisent en parallèle mais le bloc sériel demeure et la courbe de gain s’aplatit."
+    },
+    {
+      "id": "cpu-078-resource-bottleneck",
+      "title_fr": "Trouver ce qui ralentit un ordinateur",
+      "description_fr": "Le goulot d’étranglement est la ressource qui retarde réellement la tâche en cours.",
+      "when_to_use": "« Comment trouver la pièce qui ralentit réellement un ordinateur ? »",
+      "triggers": [
+        "goulot étranglement CPU GPU RAM SSD diagnostic performances utilisation ressource"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Trouver ce qui ralentit un ordinateur",
+        "goulot étranglement CPU GPU RAM SSD diagnostic performances utilisation ressource"
+      ],
+      "image": "cpu-078-resource-bottleneck.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "1be8cc060660d178f6474b19f4ae38ee78ca7cb8dbb1fcae8a2cd54b5dcf4871",
+      "animation_description_fr": "Les jauges de ressources évoluent séparément pour montrer que le composant limitant dépend de la charge observée."
+    },
+    {
+      "id": "cpu-079-tdp-package-power",
+      "title_fr": "TDP et consommation réelle",
+      "description_fr": "Le TDP aide à concevoir le refroidissement; la consommation réelle varie avec la charge.",
+      "when_to_use": "« Le TDP correspond-il à la consommation exacte du processeur ? »",
+      "triggers": [
+        "TDP puissance package consommation processeur thermique watts boost"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "TDP et consommation réelle",
+        "TDP puissance package consommation processeur thermique watts boost"
+      ],
+      "image": "cpu-079-tdp-package-power.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "34f8867d84b4be0f9deef1bcb8e94e16d12b0e4651c67e8ec1e8ce37f1803165",
+      "animation_description_fr": "La mesure de puissance fluctue autour de sa cible de conception et un pic de boost bref apparaît à part."
+    },
+    {
+      "id": "cpu-080-dvfs-cstates",
+      "title_fr": "Adapter vitesse et consommation",
+      "description_fr": "Le processeur ajuste fréquence et tension selon la charge et peut réduire son activité au repos.",
+      "when_to_use": "« Comment le processeur réduit-il sa consommation au repos ? »",
+      "triggers": [
+        "DVFS états veille fréquence tension performance par watt P states C states"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Adapter vitesse et consommation",
+        "DVFS états veille fréquence tension performance par watt P states C states"
+      ],
+      "image": "cpu-080-dvfs-cstates.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "1dceafd002b517433a22308d7beffd34e28e01a9fe3a8d8d41d0763176f73f30",
+      "animation_description_fr": "Les points de fonctionnement s’ajustent entre forte activité et veille en faisant varier puissance et performance."
+    },
+    {
+      "id": "cpu-081-die-ihs-heatsink-path",
+      "title_fr": "Le trajet de la chaleur",
+      "description_fr": "La chaleur passe du die à travers le package puis vers le dissipateur.",
+      "when_to_use": "« Par où la chaleur du processeur s’évacue-t-elle ? »",
+      "triggers": [
+        "trajet thermique die IHS dissipateur ailettes transfert chaleur CPU"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Le trajet de la chaleur",
+        "trajet thermique die IHS dissipateur ailettes transfert chaleur CPU"
+      ],
+      "image": "cpu-081-die-ihs-heatsink-path.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "b9d71b2788f0bef317f91ab7e30c13bf3daf6c393b993c3e6c2c1161df815261",
+      "animation_description_fr": "Les impulsions de chaleur montent du die vers l’IHS puis se propagent dans les ailettes du radiateur."
+    },
+    {
+      "id": "cpu-082-thermal-paste-contact",
+      "title_fr": "Améliorer le contact thermique",
+      "description_fr": "La pâte thermique comble de petites irrégularités entre le processeur et le refroidisseur.",
+      "when_to_use": "« À quoi sert la pâte thermique entre le processeur et le refroidisseur ? »",
+      "triggers": [
+        "pâte thermique TIM contact IHS refroidisseur microvides interface thermique"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Améliorer le contact thermique",
+        "pâte thermique TIM contact IHS refroidisseur microvides interface thermique"
+      ],
+      "image": "cpu-082-thermal-paste-contact.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "3040a9f127d93cb38f6c6e52f4a358a8a1b6e6a3e8a4f7560917e82afa78af3a",
+      "animation_description_fr": "La couche TIM comble les creux microscopiques et les impulsions thermiques franchissent la surface mieux couplée."
+    },
+    {
+      "id": "cpu-083-heatpipes-heatsink",
+      "title_fr": "Dissiper la chaleur",
+      "description_fr": "Les caloducs transportent la chaleur vers les ailettes qui la dissipent dans l’air.",
+      "when_to_use": "« Comment les caloducs et les ailettes refroidissent-ils un processeur ? »",
+      "triggers": [
+        "dissipateur caloducs ailettes conduction convection heat pipe heatsink refroidissement CPU"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Dissiper la chaleur",
+        "dissipateur caloducs ailettes conduction convection heat pipe heatsink refroidissement CPU"
+      ],
+      "image": "cpu-083-heatpipes-heatsink.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "493d4f29890ed4cf2eb0d209807282d2ab6016324eb672acde9e73d4c477b54d",
+      "animation_description_fr": "Les impulsions de chaleur voyagent dans les caloducs et se dispersent le long des ailettes balayées par l’air."
+    },
+    {
+      "id": "cpu-084-case-airflow-noise",
+      "title_fr": "Ventilation et bruit du boîtier",
+      "description_fr": "Le flux d’air renouvelle l’air du boîtier et évacue la chaleur, avec un niveau sonore variable.",
+      "when_to_use": "« Comment le flux d’air du boîtier influence-t-il température et bruit ? »",
+      "triggers": [
+        "ventilation boîtier airflow flux air admission extraction ventilateurs bruit régime fan curve"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Ventilation et bruit du boîtier",
+        "ventilation boîtier airflow flux air admission extraction ventilateurs bruit régime fan curve"
+      ],
+      "image": "cpu-084-case-airflow-noise.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "7e64d49bfc6c462ea74387ac362ab7b2f13dc41153080aba44a3fda59bcc0e60",
+      "animation_description_fr": "Les pales tournent tandis que les flèches montrent le flux d’admission et d’extraction; régime et niveau sonore changent ensemble."
+    },
+    {
+      "id": "cpu-085-aio-liquid-loop",
+      "title_fr": "Le refroidissement liquide AIO",
+      "description_fr": "Un refroidissement liquide AIO fait circuler un liquide entre le bloc du processeur et un radiateur.",
+      "when_to_use": "« Comment un refroidissement liquide AIO évacue-t-il la chaleur ? »",
+      "triggers": [
+        "refroidissement liquide AIO water cooling pompe bloc radiateur boucle liquide CPU"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Le refroidissement liquide AIO",
+        "refroidissement liquide AIO water cooling pompe bloc radiateur boucle liquide CPU"
+      ],
+      "image": "cpu-085-aio-liquid-loop.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "27864ede37f2038097310b72351b27577a4c1afd8964e95539a2f225a7070b3f",
+      "animation_description_fr": "Le liquide circule dans la boucle fermée entre le bloc, la pompe et le radiateur où les ventilateurs dissipent la chaleur."
+    },
+    {
+      "id": "cpu-086-thermal-sensor-limit",
+      "title_fr": "Surveiller la limite thermique",
+      "description_fr": "Le processeur surveille sa température et peut réduire sa puissance près de sa limite.",
+      "when_to_use": "« Que fait un processeur lorsqu’il approche de sa limite de température ? »",
+      "triggers": [
+        "capteur température thermique Tjunction Tjmax throttling processeur limite protection"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Surveiller la limite thermique",
+        "capteur température thermique Tjunction Tjmax throttling processeur limite protection"
+      ],
+      "image": "cpu-086-thermal-sensor-limit.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "265c038bb1922cecbb7d81a4bee031704aaef63d8ba9fc7b37bd3f6735d12334",
+      "animation_description_fr": "L’indicateur thermique progresse vers la limite propre au processeur puis active une réduction de puissance protectrice."
+    },
+    {
+      "id": "cpu-087-thermal-throttling",
+      "title_fr": "Protéger le processeur de la chaleur",
+      "description_fr": "Le throttling thermique réduit les performances pour limiter la température du processeur.",
+      "when_to_use": "« Pourquoi un processeur réduit-il sa fréquence quand il chauffe trop ? »",
+      "triggers": [
+        "throttling thermique sonde frequence"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Protéger le processeur de la chaleur",
+        "throttling thermique sonde frequence"
+      ],
+      "image": "cpu-087-thermal-throttling.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "c3653f54cb3193bb30efc52dab9c34d7b15f9e755f6c681aed296dd50e471b6f",
+      "animation_description_fr": "La sonde détecte la chaleur et le processeur ralentit pour revenir sous la limite thermique."
+    },
+    {
+      "id": "cpu-088-overclock-stability",
+      "title_fr": "Augmenter la fréquence du processeur",
+      "description_fr": "L’overclock augmente la fréquence, parfois la tension, et demande des vérifications de stabilité et de température.",
+      "when_to_use": "« Comment vérifier qu’un overclock reste stable et suffisamment frais ? »",
+      "triggers": [
+        "overclocking fréquence tension stabilité température CPU test charge throttling"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Augmenter la fréquence du processeur",
+        "overclocking fréquence tension stabilité température CPU test charge throttling"
+      ],
+      "image": "cpu-088-overclock-stability.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "7aee1562c7a95ccb3f65bf3055793ae8d22ab541b96aca44bfc1f36b13635a7c",
+      "animation_description_fr": "Le réglage modifié est testé sous charge; l’indicateur thermique et les résultats déterminent si la configuration reste stable."
+    },
+    {
+      "id": "cpu-089-undervolting-stability",
+      "title_fr": "Réduire la tension du processeur",
+      "description_fr": "L’undervolting réduit la tension demandée, mais un réglage trop bas peut rendre le système instable.",
+      "when_to_use": "« Quels risques vérifier après une baisse de tension du processeur ? »",
+      "triggers": [
+        "undervolting sous-tension stabilité offset voltage erreur WHEA test CPU"
+      ],
+      "pitfalls": [
+        "Ne pas comparer une valeur isolée sans tenir compte de la charge, des limites et du modèle testé."
+      ],
+      "search_terms": [
+        "Réduire la tension du processeur",
+        "undervolting sous-tension stabilité offset voltage erreur WHEA test CPU"
+      ],
+      "image": "cpu-089-undervolting-stability.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "04fa5b201138836728c4a68fc33eef00de36643e01f0df1c6cbb4ea10023cee3",
+      "animation_description_fr": "Un faible changement de tension est suivi de tests; l’indicateur reste stable ou revient au dernier réglage validé."
+    },
+    {
+      "id": "cpu-090-install-remove-socket",
+      "title_fr": "Installer ou retirer un processeur",
+      "description_fr": "Pour poser ou retirer un processeur, il faut respecter l’orientation et le mécanisme du socket.",
+      "when_to_use": "« Comment installer un processeur sans abîmer le socket ? »",
+      "triggers": [
+        "installer retirer processeur CPU socket orientation repère pin 1 ESD verrou montage"
+      ],
+      "pitfalls": [
+        "Ne jamais forcer le processeur : suivre la procédure propre au socket et couper l’alimentation."
+      ],
+      "search_terms": [
+        "Installer ou retirer un processeur",
+        "installer retirer processeur CPU socket orientation repère pin 1 ESD verrou montage"
+      ],
+      "image": "cpu-090-install-remove-socket.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "6f8f3dc365a83185d70e2a01df2ed55b72bd7a6befa84c9367888c75245edda0",
+      "animation_description_fr": "Le repère d’orientation s’aligne, le processeur descend sans glisser et le levier du socket se ferme ensuite."
+    },
+    {
+      "id": "cpu-091-read-cpu-name-specs",
+      "title_fr": "Lire la référence d’un processeur",
+      "description_fr": "Le nom du processeur donne des indices; la fiche du modèle exact confirme ses caractéristiques.",
+      "when_to_use": "« Comment vérifier les caractéristiques exactes d’un processeur ? »",
+      "triggers": [
+        "lire nom référence SKU processeur CPU suffixe génération fiche technique specs"
+      ],
+      "pitfalls": [
+        "Les noms commerciaux ne suffisent pas : vérifier la fiche du SKU exact."
+      ],
+      "search_terms": [
+        "Lire la référence d’un processeur",
+        "lire nom référence SKU processeur CPU suffixe génération fiche technique specs"
+      ],
+      "image": "cpu-091-read-cpu-name-specs.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "f4731975e863153236e8d6ff187cb4377b469ffffb47d11edf61ee321346b93a",
+      "animation_description_fr": "Les parties du nom se séparent puis se relient aux caractéristiques confirmées dans la fiche du modèle."
+    },
+    {
+      "id": "cpu-092-choose-by-workload",
+      "title_fr": "Choisir un processeur selon ses besoins",
+      "description_fr": "Le meilleur processeur dépend des tâches réelles et des critères de choix.",
+      "when_to_use": "« Quel processeur choisir pour les tâches que l’on fait vraiment ? »",
+      "triggers": [
+        "choisir CPU processeur usage jeu compilation création bureautique serveur benchmarks"
+      ],
+      "pitfalls": [
+        "Un seul score ne détermine pas le meilleur choix pour tous les usages."
+      ],
+      "search_terms": [
+        "Choisir un processeur selon ses besoins",
+        "choisir CPU processeur usage jeu compilation création bureautique serveur benchmarks"
+      ],
+      "image": "cpu-092-choose-by-workload.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "c66e9c59d1b2519c9dff43c4eded14370be51fcebbfe72ba5c9c94669a00fc14",
+      "animation_description_fr": "Des profils d’usage différents mettent en évidence des métriques distinctes plutôt qu’un score global unique."
+    },
+    {
+      "id": "cpu-093-identify-linux-cpu",
+      "title_fr": "Identifier le processeur sous Linux",
+      "description_fr": "Sous Linux, lscpu et /proc/cpuinfo affichent des informations sur le processeur.",
+      "when_to_use": "« Quelles commandes Linux affichent le modèle et les cœurs du processeur ? »",
+      "triggers": [
+        "identifier CPU Linux lscpu proc cpuinfo topologie cœurs threads machine virtuelle"
+      ],
+      "pitfalls": [
+        "Les informations visibles peuvent varier selon le noyau, les droits et une éventuelle machine virtuelle."
+      ],
+      "search_terms": [
+        "Identifier le processeur sous Linux",
+        "identifier CPU Linux lscpu proc cpuinfo topologie cœurs threads machine virtuelle"
+      ],
+      "image": "cpu-093-identify-linux-cpu.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "c4617aa77730f8878986223918fee435487322a35daa96d731792ebda5273653",
+      "animation_description_fr": "Le terminal alterne entre la vue synthétique lscpu et les détails de proc cpuinfo; la VM marque les limites de la vue invitée."
+    },
+    {
+      "id": "cpu-094-linux-monitoring",
+      "title_fr": "Surveiller le processeur sous Linux",
+      "description_fr": "Pour surveiller un processeur sous Linux, on peut comparer charge, fréquence et température pendant une tâche.",
+      "when_to_use": "« Comment suivre ensemble charge, fréquence et température sous Linux ? »",
+      "triggers": [
+        "Linux surveiller fréquence température charge CPU turbostat mpstat monitoring système"
+      ],
+      "pitfalls": [
+        "Les informations visibles peuvent varier selon le noyau, les droits et une éventuelle machine virtuelle."
+      ],
+      "search_terms": [
+        "Surveiller le processeur sous Linux",
+        "Linux surveiller fréquence température charge CPU turbostat mpstat monitoring système"
+      ],
+      "image": "cpu-094-linux-monitoring.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "f290c893b7b3a2e174edb1f8d695b284eba51af358afed71e062eb519e41302d",
+      "animation_description_fr": "Les trois séries de mesures évoluent au cours d’une tâche et sur des intervalles de mesure alignés."
+    },
+    {
+      "id": "cpu-095-cpu-100-percent",
+      "title_fr": "Comprendre une utilisation CPU à 100 %",
+      "description_fr": "Une utilisation CPU à 100 % peut signaler un cœur saturé, sans expliquer à elle seule la cause.",
+      "when_to_use": "« Que signifie une utilisation CPU à 100 % dans un gestionnaire de tâches ? »",
+      "triggers": [
+        "CPU processeur 100% charge saturation processus bloqué occupation utilisation cœur"
+      ],
+      "pitfalls": [
+        "Une valeur à 100 % ne désigne pas à elle seule la cause du ralentissement."
+      ],
+      "search_terms": [
+        "Comprendre une utilisation CPU à 100 %",
+        "CPU processeur 100% charge saturation processus bloqué occupation utilisation cœur"
+      ],
+      "image": "cpu-095-cpu-100-percent.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "5a756f94b955590facbbfdd40eae66a379a2242a8e219380a16accaff10582f5",
+      "animation_description_fr": "Un cœur travaille à pleine capacité tandis que les autres attendent; un indicateur distinct suit les tâches bloquées."
+    },
+    {
+      "id": "cpu-096-no-post-diagnostic",
+      "title_fr": "Diagnostiquer un PC qui ne démarre pas",
+      "description_fr": "Un PC sans POST peut être bloqué par plusieurs composants; les voyants et codes ne sont que des indices.",
+      "when_to_use": "« Quelles vérifications faire lorsqu’un PC n’affiche pas le POST ? »",
+      "triggers": [
+        "ordinateur PC sans POST ne démarre diagnostic alimentation RAM CPU carte mère BIOS codes erreur"
+      ],
+      "pitfalls": [
+        "Un code ou un voyant n’identifie pas toujours la pièce en panne; vérifier méthodiquement."
+      ],
+      "search_terms": [
+        "Diagnostiquer un PC qui ne démarre pas",
+        "ordinateur PC sans POST ne démarre diagnostic alimentation RAM CPU carte mère BIOS codes erreur"
+      ],
+      "image": "cpu-096-no-post-diagnostic.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "46f1f94358aa96b9a871dbb6f1c484fe77e3d27d093cce34a6b6dcd0aaf7fc1d",
+      "animation_description_fr": "Le diagnostic passe des contrôles d’alimentation aux indices POST, puis à la vérification RAM et carte."
+    },
+    {
+      "id": "cpu-097-bent-pins-socket-damage",
+      "title_fr": "Repérer des contacts abîmés",
+      "description_fr": "Les broches ou contacts d’un processeur et de son socket sont fragiles et varient selon PGA ou LGA.",
+      "when_to_use": "« Où se trouvent les contacts fragiles en PGA et en LGA ? »",
+      "triggers": [
+        "broches tordues CPU contacts socket PGA LGA dommages inspection processeur"
+      ],
+      "pitfalls": [
+        "Ne pas redresser ni toucher les contacts fragiles sans procédure adaptée."
+      ],
+      "search_terms": [
+        "Repérer des contacts abîmés",
+        "broches tordues CPU contacts socket PGA LGA dommages inspection processeur"
+      ],
+      "image": "cpu-097-bent-pins-socket-damage.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "ac3cfd77a562b96db455d358237202b2219b0bf01b00038faadc61272eccd7a9",
+      "animation_description_fr": "Les deux vues agrandies distinguent broches CPU et contacts socket; l’élément déformé déclenche un arrêt de manipulation."
+    },
+    {
+      "id": "cpu-098-spectre-speculative-execution",
+      "title_fr": "Spectre et exécution spéculative",
+      "description_fr": "Spectre exploite des effets indirects laissés par l’exécution spéculative dans certains processeurs.",
+      "when_to_use": "« Comment Spectre exploite-t-il certains effets de l’exécution spéculative ? »",
+      "triggers": [
+        "Spectre exécution spéculative prédiction branche cache canal auxiliaire sécurité CPU"
+      ],
+      "pitfalls": [
+        "Les conditions et l’impact dépendent du processeur, du logiciel et des protections appliquées."
+      ],
+      "search_terms": [
+        "Spectre et exécution spéculative",
+        "Spectre exécution spéculative prédiction branche cache canal auxiliaire sécurité CPU"
+      ],
+      "image": "cpu-098-spectre-speculative-execution.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "7b601504c1feb2c7fdb57b2a0462f0a562298d50cfaeb30e054633b96ef5ce3b",
+      "animation_description_fr": "La prédiction lance un chemin transitoire, son état architectural est annulé et un effet de cache demeure observable."
+    },
+    {
+      "id": "cpu-099-meltdown-privilege-check",
+      "title_fr": "Meltdown et accès mémoire",
+      "description_fr": "Meltdown concerne des lectures transitoires et des traces microarchitecturales sur certaines puces.",
+      "when_to_use": "« Comment Meltdown peut-il laisser une trace après une lecture transitoire ? »",
+      "triggers": [
+        "Meltdown vulnérabilité sécurité processeur CPU privilège exécution transitoire cache correctif"
+      ],
+      "pitfalls": [
+        "La portée et les protections dépendent du modèle et des mises à jour installées."
+      ],
+      "search_terms": [
+        "Meltdown et accès mémoire",
+        "Meltdown vulnérabilité sécurité processeur CPU privilège exécution transitoire cache correctif"
+      ],
+      "image": "cpu-099-meltdown-privilege-check.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "5ad0a062e04e6153517c7422825982a2c8e08a4cc1f77323f45b1b11b0a548dd",
+      "animation_description_fr": "Un accès transitoire franchit brièvement le contrôle, laisse un signal cache, puis l’état architectural revient au chemin sûr."
+    },
+    {
+      "id": "cpu-100-classical-quantum-processor",
+      "title_fr": "Processeur classique et quantique",
+      "description_fr": "Un processeur quantique manipule des qubits et travaille généralement avec un ordinateur classique.",
+      "when_to_use": "« Quelle différence entre un processeur classique et un processeur quantique ? »",
+      "triggers": [
+        "processeur quantique CPU classique QPU qubit bit superposition mesure informatique hybride"
+      ],
+      "pitfalls": [
+        "Un processeur quantique spécialisé ne remplace pas un processeur classique pour les tâches ordinaires."
+      ],
+      "search_terms": [
+        "Processeur classique et quantique",
+        "processeur quantique CPU classique QPU qubit bit superposition mesure informatique hybride"
+      ],
+      "image": "cpu-100-classical-quantum-processor.svg",
+      "image_mime": "image/svg+xml",
+      "image_sha256": "fd825d44eb445a13dbad7bb48c258a774257d768fcf141b3d73c67f19188a2aa",
+      "animation_description_fr": "Le CPU classique orchestre une opération QPU sur qubit; la mesure renvoie un seul résultat classique parmi les possibilités."
+    }
+  ],
+  "content_sha256": "1b596971797c18a42cf3f40fdbe7c7aa2b183c56b6c332d685fb2f28f8abfe27"
+}

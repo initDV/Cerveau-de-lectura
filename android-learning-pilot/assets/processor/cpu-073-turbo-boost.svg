@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="13">
+<title>CPU-073 — Turbo et boost par cœur</title><desc>Un cœur peut recevoir un boost si la charge, la puissance et la température le permettent.</desc><defs>
+<linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5ffff" /><stop offset=".45" stop-color="#38d7df" /><stop offset="1" stop-color="#176278" /></linearGradient>
+<linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#235b65" /><stop offset="1" stop-color="#071822" /></linearGradient>
+<filter id="cpu-073-turbo-boost-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="cpu-073-turbo-boost-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="depth-cpu-073-turbo-boost-1" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#366d71" /><stop offset="48%" stop-color="#01070c" /><stop offset="100%" stop-color="#01080d" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-3" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#376d73" /><stop offset="48%" stop-color="#071720" /><stop offset="100%" stop-color="#06131c" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-4" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#081b24" /><stop offset="100%" stop-color="#06151d" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-11" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#446d73" /><stop offset="48%" stop-color="#0a2731" /><stop offset="100%" stop-color="#081f28" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-12" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#071d27" /><stop offset="100%" stop-color="#05161f" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-13" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-14" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#55bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-42" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0a2430" /><stop offset="100%" stop-color="#071a24" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-44" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0a2430" /><stop offset="100%" stop-color="#071a24" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-48" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0a2430" /><stop offset="100%" stop-color="#071a24" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-50" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0a2430" /><stop offset="100%" stop-color="#071a24" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-52" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#456c72" /><stop offset="48%" stop-color="#0c2530" /><stop offset="100%" stop-color="#091d27" /></linearGradient><linearGradient id="depth-cpu-073-turbo-boost-53" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#456c72" /><stop offset="48%" stop-color="#0c2530" /><stop offset="100%" stop-color="#091d27" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#55dce8" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#55dce8" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#178da8" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#178da8" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#178da8" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes flow{from{stroke-dashoffset:0;opacity:.32}50%{opacity:1}to{stroke-dashoffset:-32;opacity:.42}}
+@keyframes bit{0%{transform:translateX(0);opacity:0}12%{opacity:1}82%{transform:translateX(82px);opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes result{0%,65%{opacity:.16}82%,100%{opacity:1}}
+@keyframes gentle-parallax{0%,100%{transform:translateY(0px)}50%{transform:translateY(-1.5px)}}
+.atlas-motion{animation:flow 2s linear infinite}
+.atlas-motion.parallax{animation:gentle-parallax 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.bit{animation:bit 2.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.result{animation:result 2.5s ease-in-out infinite}
+.atlas-motion-off .atlas-motion{animation:none!important}
+</style>
+<g class="depth-scene" data-safe-bounds="46.000 74.141 388.000 166.719" transform="translate(-2.5000 -1.6406) scale(1.0104)"><ellipse cx="240" cy="235" rx="140" ry="5" fill="url(#depth-cpu-073-turbo-boost-1)" opacity=".72" class="depth-ground-shadow" filter="url(#cpu-073-turbo-boost-soft-shadow)" />
+<g class="atlas-motion parallax" data-safe-bounds="42 32 396 234"><polygon points="48,218 355,218 432,173 125,173" fill="url(#board)" stroke="#39828d" stroke-width="1.8" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<polygon points="48,218 355,218 355,229 48,229" fill="url(#depth-cpu-073-turbo-boost-3)" stroke="#306d78" stroke-width="1.65" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<polygon points="355,218 432,173 432,184 355,229" fill="url(#depth-cpu-073-turbo-boost-4)" stroke="#306d78" stroke-width="1.65" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<path d="M 69 215 L 115 190 L 150 190" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 220 L 115 195 L 150 195" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 225 L 115 200 L 150 200" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 230 L 115 205 L 150 205" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 235 L 115 210 L 150 210" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 240 L 115 215 L 150 215" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<polygon points="137,174.4 317,174.4 349.4,154.6 169.4,154.6" fill="url(#depth-cpu-073-turbo-boost-11)" stroke="#55e7ec" stroke-width="1.8" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<polygon points="317,133 349.4,113.2 349.4,154.6 317,174.4" fill="url(#depth-cpu-073-turbo-boost-12)" stroke="#55e7ec" stroke-width="1.65" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<polygon points="137,133 317,133 317,174.4 137,174.4" fill="url(#depth-cpu-073-turbo-boost-13)" stroke="#55e7ec" stroke-width="1.8" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<polygon points="137,133 317,133 349.4,113.2 169.4,113.2" fill="url(#depth-cpu-073-turbo-boost-14)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<polygon points="176.6,124.9 277.4,124.9 293.6,115 192.8,115" fill="url(#die)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<line x1="194.6" y1="122.2" x2="198.2" y2="117.97" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="219.8" y1="122.2" x2="223.4" y2="117.97" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="245" y1="122.2" x2="248.6" y2="117.97" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="270.2" y1="122.2" x2="273.8" y2="117.97" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<rect x="145.1" y="165.4" width="9.9" height="7.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="165.26" y="165.4" width="9.9" height="7.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="185.42" y="165.4" width="9.9" height="7.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="205.58" y="165.4" width="9.9" height="7.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="225.74" y="165.4" width="9.9" height="7.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="245.9" y="165.4" width="9.9" height="7.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="266.06" y="165.4" width="9.9" height="7.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="286.22" y="165.4" width="9.9" height="7.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="306.38" y="165.4" width="9.9" height="7.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<circle cx="327.8" cy="165.4" r="2.88" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="327.8" cy="151.9" r="2.88" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="327.8" cy="138.4" r="2.88" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="327.8" cy="124.9" r="2.88" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="327.8" cy="111.4" r="2.88" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="327.8" cy="97.9" r="2.88" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<polygon points="155,106 164.36,106 170.84,102.04 161.48,102.04" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="173.9,106 183.26,106 189.74,102.04 180.38,102.04" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="192.8,106 202.16,106 208.64,102.04 199.28,102.04" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="211.7,106 221.06,106 227.54,102.04 218.18,102.04" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="230.6,106 239.96,106 246.44,102.04 237.08,102.04" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="249.5,106 258.86,106 265.34,102.04 255.98,102.04" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="268.4,106 277.76,106 284.24,102.04 274.88,102.04" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<rect x="150" y="145" width="32" height="36" rx="3" fill="url(#depth-cpu-073-turbo-boost-42)" stroke="#69a7ff" stroke-width="1.65" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<rect x="157" y="153" width="18" height="19" rx="2" fill="url(#die)" stroke="#69a7ff" stroke-width="1.65" opacity="1" />
+<rect x="191" y="145" width="32" height="36" rx="3" fill="url(#depth-cpu-073-turbo-boost-44)" stroke="#ffc36b" stroke-width="1.65" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<rect x="198" y="153" width="18" height="19" rx="2" fill="url(#die)" stroke="#ffc36b" stroke-width="1.65" opacity="1" />
+<ellipse cx="207" cy="139" rx="24" ry="14" fill="none" stroke="#ffc36b" stroke-width="1.5" opacity="0.9" />
+<circle cx="207" cy="139" r="17" fill="none" stroke="#ffc36b" stroke-width="1.8" opacity="0.9" class="atlas-motion" />
+<rect x="232" y="145" width="32" height="36" rx="3" fill="url(#depth-cpu-073-turbo-boost-48)" stroke="#ff78bd" stroke-width="1.65" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<rect x="239" y="153" width="18" height="19" rx="2" fill="url(#die)" stroke="#ff78bd" stroke-width="1.65" opacity="1" />
+<rect x="273" y="145" width="32" height="36" rx="3" fill="url(#depth-cpu-073-turbo-boost-50)" stroke="#69a7ff" stroke-width="1.65" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<rect x="280" y="153" width="18" height="19" rx="2" fill="url(#die)" stroke="#69a7ff" stroke-width="1.65" opacity="1" />
+<rect x="61" y="75" width="115" height="38" rx="5" fill="url(#depth-cpu-073-turbo-boost-52)" stroke="#ffc36b" stroke-width="1.65" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<rect x="304" y="75" width="117" height="38" rx="5" fill="url(#depth-cpu-073-turbo-boost-53)" stroke="#69a7ff" stroke-width="1.65" opacity="1" filter="url(#cpu-073-turbo-boost-edge-glow)" class="depth-emphasis" />
+<rect x="72" y="90" width="11" height="12" rx="2" fill="#ffc36b" stroke="#296d84" stroke-width="1.15" opacity="1" />
+<rect x="91" y="84" width="11" height="18" rx="2" fill="#55e7ec" stroke="#296d84" stroke-width="1.65" opacity="1" />
+<rect x="110" y="78" width="11" height="24" rx="2" fill="#88efbd" stroke="#296d84" stroke-width="1.65" opacity="1" />
+<rect x="129" y="87" width="11" height="15" rx="2" fill="#ff78bd" stroke="#296d84" stroke-width="1.15" opacity="1" />
+<rect x="365" y="83" width="34" height="4" rx="1" fill="#69a7ff" stroke="#2a6d7f" stroke-width="1.65" opacity="1" />
+<rect x="365" y="92" width="45" height="4" rx="1" fill="#55e7ec" stroke="#2a6d7f" stroke-width="1.65" opacity="1" />
+<rect x="365" y="101" width="27" height="4" rx="1" fill="#ffc36b" stroke="#2a6d7f" stroke-width="1.65" opacity="1" />
+<circle cx="167" cy="86" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="1" class="atlas-motion bit" />
+<path d="M 176 94 L 198 94 L 218 124" fill="none" stroke="#ffc36b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="176" cy="94" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="218" cy="124" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 304 94 L 280 94 L 257 124" fill="none" stroke="#69a7ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="304" cy="94" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="257" cy="124" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" /></g>
+</g><text x="240.000" y="46.400" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#e8fcff" stroke="#06141d" stroke-width="2" paint-order="stroke">Boost</text>
+<text x="145.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#69a7ff" stroke="#06141d" stroke-width="2" paint-order="stroke">Cœur actif</text>
+<text x="335.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#ffc36b" stroke="#06141d" stroke-width="2" paint-order="stroke">Limites thermiques</text></svg>

@@ -1,46 +1,34 @@
-# Instructions à l’agent Lectura — intégration Cerveau v1
+# Handoff agent Lectura — moteur Android local
 
-**Référence normative :** [`CONTRAT-LECTURA-ATLAS.md`](CONTRAT-LECTURA-ATLAS.md) et [`data/schemas/lectura-brain-v1.schema.json`](../data/schemas/lectura-brain-v1.schema.json). Le vieux `INTERFACE-LECTURA.md` est retiré. Cette intégration ne déclenche pas un placement et ne remplace pas le choix humain.
+**Contrat normatif :** [`CONTRAT-LECTURA-ATLAS.md`](CONTRAT-LECTURA-ATLAS.md) et [`data/schemas/lectura-brain-v1.schema.json`](../data/schemas/lectura-brain-v1.schema.json). Dossier complet et limites du modèle/index : [`ANDROID-PHONE-BUNDLE.md`](ANDROID-PHONE-BUNDLE.md).
 
-## 1. Séparer ports et adaptateurs
+## Modèle à utiliser
 
-- Garder toute l’UI et la sélection dans Lectura. Le Cerveau est une bibliothèque locale Android; ne démarrer ni serveur réseau localhost ni service cloud.
-- Fournir au Cerveau une interface `TextEmbedder` locale de Lectura qui encode `query: <texte + contexte>` avec le tokenizer réellement associé au modèle et renvoie un vecteur float normalisé de dimension 384. La recherche de fiches encode `passage: <titre + déclencheurs + description>` avec le même encodeur.
-- Le moteur `PersonalRanker.kt` est le cœur de classement personnalisable : baseline cosine E5 + vecteurs de préférence en ligne. Le modèle E5 est gelé; seules les préférences per-user sont apprises. Ne pas inventer de tokenizer Kotlin ni réutiliser une exportation tokenizer incompatible.
-- Si Lectura ne peut pas fournir un encodeur Android dont l’empreinte/tokenizer sont vérifiés et paritaires, laisser le Cerveau désactivé et signaler le blocage. Ne pas intégrer en ARM le fichier `model_qint8_avx512_vnni.onnx` (spécifique AVX512); le SHA de ce fichier dans les anciens docs décrit les expériences desktop, pas un paquet Android validé.
+- Source officielle : [`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2), licence Apache-2.0 déclarée par sa fiche amont, révision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`.
+- Employer `onnx/model_qint8_arm64.onnx` et `tokenizer.json` épinglés dans `ProcessorMiniLmBundle.kt`. Vérifier leurs SHA-256 par `ModelBundleDownloader`; confirmation humaine obligatoire au premier téléchargement. Les poids ne sont pas inclus dans Git; l'inférence est locale après téléchargement.
+- Le TFLite précédemment proposé par `blvcknwh1te/NeuroNotes-models` n'est pas retenu : le dépôt de conversion ne déclare pas de licence. Ne pas le copier ni le charger.
+- MiniLM est ici le choix pratique du fait de son export ARM64 officiel. Il n'a pas été démontré meilleur qu'E5 sur la qualité de classement Atlas. E5 a l'avantage d'un entraînement explicitement retrieval, mais les artefacts E5 anciennement testés visaient AVX512 et ne sont pas ceux de ce paquet mobile.
 
-## 2. Télécharger uniquement à la demande
+## Assemblage du moteur
 
-Afficher taille, révision, SHA-256 et source officielle, puis demander confirmation via bouton explicite. Télécharger le modèle/tokenizer dans un fichier temporaire, vérifier SHA-256, installer par renommage atomique et ne jamais envoyer phrase/contexte/choix. Ne pas télécharger automatiquement en démarrage. Réutiliser de préférence le modèle mobile déjà embarqué par Lectura; si le contrat exige un paquet séparé, obtenir une variante ONNX/TFLite valide sur l’ABI des téléphones cibles et épingler ses empreintes avant de coder son téléchargeur. Après installation, toutes les opérations sont locales/hors ligne.
+1. Intégrer `android-learning-pilot/core` et conserver l'ABI `arm64-v8a`. Ses dépendances sont déclarées dans Gradle : ONNX Runtime Android et DJL HF Tokenizers natif. Garder les dépendances versionnées.
+2. L'écran d'installation décrit source, licence, révision, tailles et empreintes et lance `ModelBundleDownloader.downloadOnDemand(context, ProcessorMiniLmBundle.artifacts())` uniquement après appui explicite; aucun réseau au démarrage.
+3. Charger le modèle/tokenizer depuis le répertoire privé retourné par le téléchargeur : `OnnxMiniLmTextEmbedder.load(modelPath, tokenizerPath)`. Instancier une seule fois; exécuter les appels lourds hors thread UI et fermer proprement au teardown.
+4. Lire `android-learning-pilot/assets/processor-index-v1.zip`. Il contient `processor/index.json` et les 100 images SVG. Charger `ProcessorAtlasIndexLoader.load(indexFile, imageDirectory, embedder)`: vérification de la source, du nombre de fiches, des IDs et du SHA de chaque image; création locale des vecteurs 384D des textes de fiches.
+5. Créer le magasin SQLite en répertoire interne de l'app, instancier `LocalCerveauEngine` avec les 100 `AtlasCard`, leur empreinte d'index et la révision tokenizer/modèle. Réutiliser un embedder vivant au lieu de recharger les poids.
+6. Maintenir l'UI et l'autorité de sélection dans Lectura. La proposition ne choisit jamais (`selection = null`). Envoyer feedback seulement après choix explicite. `none` est un label appris; `unknown` est enregistré mais n'apprend pas. Les choix trouvés par recherche entière sont appris comme source `search`.
+7. Garder un `request_id` opaque et stable pendant la durée du choix. L'association persistante est conservée sous hash du request ID; après fermeture puis relance, `feedback(requestId, ...)` retrouve désormais le reçu local, sous réserve que les empreintes Atlas/modèle/tokenizer correspondent. Ne jamais mettre le texte ou un identifiant de compte dans le request ID.
+8. Les données utilisateur ne quittent jamais l'appareil. Aucun serveur, service cloud, logging de texte ni fallback réseau d'inférence. Après téléchargement et construction de l'index, le tout fonctionne hors ligne.
 
-## 3. Charger les fiches Atlas
+## Références de paquet
 
-À chaque ouverture/reprise, calculer/valider le SHA du contenu Atlas complet selon la règle de `CONCEPTION-INDEX-ATLAS.md`. L’index v2 contient les vecteurs de passage, IDs et titre. Depuis le pack local, associer à chaque ID son image, nom, définition, exemple, déclencheurs, description, `pitfalls` et `search_words`. Champs optionnels absents = liste vide. Les images utilisent des URI/ressources locales uniquement. La recherche `search_words` parcourt toutes les fiches Atlas, jamais seulement le Top-N.
+- Source fiches: dépôt `initDV/atlas`, commit `657c75136f4415d654934968552e0cf03b4e551f`, domaine `001-processeur`.
+- Empreinte de l'index canonique: `1b596971797c18a42cf3f40fdbe7c7aa2b183c56b6c332d685fb2f28f8abfe27`.
+- ZIP du paquet Atlas dans ce dépôt: `android-learning-pilot/assets/processor-index-v1.zip`, SHA-256 `4bbaf8a0dc959e17d7f374d1e4acf350e7bc39fc9c0845f57e1cfa237576491f`.
+- Le dépôt Atlas ne publie pas de licence détectable (`license: null`, pas de `LICENSE` à ce commit). L'utilisateur propriétaire a autorisé l'usage de ces fiches et dessins dans Lectura; conserver l'attribution et le commit source.
 
-Un changement SHA invalide cache et index; les reconstruire hors ligne si le modèle/tokenizer est déjà installé. Sinon, afficher « propositions indisponibles » et le bouton de téléchargement explicite; conserver le parcours Lectura normal. Ne jamais utiliser une ancienne liste comme si elle était courante.
+## À tester avant activation sur téléphone
 
-## 4. Cycle de proposition et apprentissage
+Le présent ajout n'a pas encore passé de build Android CI. Avant de l'activer, valider : résolution des natives DJL/ORT et build APK; ARM64 réel; parsing tokenizer exact contre la référence Python; formes/tensors ONNX et pooling; 100 fiches/images; migration SQLite v1→v2; feedback après force-stop/relaunch; corrections append-only; téléchargements incomplets/hash invalides; mode avion après installation; latence froide/chaude et mémoire; alignement 16-KiB des `.so` sur les téléphones concernés. La smoke test antérieure en CI portait sur un TFLite différent et ne constitue pas une validation du présent ONNX.
 
-1. Créer une clé stable depuis texte, contexte ordonné, locale, SHA Atlas, SHA modèle/tokenizer et representation. Persister les propositions ordonnées et leur contenu visuel affiché sous cette clé pour garder le lendemain le même ordre. La clé stockée est un hash; protéger le cache dans l’espace privé de l’app.
-2. Calculer baseline cosine et score personnalisé en silence. Retourner les N cartes proposées; toujours `selection = null`. Le `silentPrediction` du moteur n’est jamais montré dans le flux de lecture.
-3. Sur `choose`, apprendre l’ID choisi; sur `none`, apprendre la classe spéciale `none`; sur un choix issu de `search`, apprendre l’ID trouvé. Sur `unknown`, n’appeler aucune mise à jour du ranker.
-4. Journaliser localement tous les choix y compris `unknown`, les événements de correction, versions, vecteurs de requête et IDs effectivement affichés. Ne pas conserver ou logger le texte brut dans le journal d’apprentissage. Pour corriger, ajouter un événement lié à l’ancien, reconstruire les poids à partir des seuls labels actifs et préserver l’historique.
-5. Ne pas faire disparaître les propositions même si `none` est la prédiction cachée. Aucun choix implicite, maximum un choix humain par passage.
-
-## 5. Métriques et explication
-
-Maintenir hors flux lecture les dénominateurs/numerateurs de choix humains d’hologramme présent dans les propositions initiales et classé premier. Les choix issus de recherche comptent au dénominateur, mais pas aux numérateurs s’ils étaient absents de la liste initiale. `none` est affiché séparément; `unknown` et événements corrigés inactifs sont exclus. La prédiction interne avant le choix et la liste ordonnée effectivement montrée doivent être persistées pour calculer les métriques exactes; ne pas recalculer rétroactivement.
-
-## 6. Critères à tester avant activation
-
-- Valider toutes les formes d’échange contre le JSON Schema; tests `choose`, `none`, `search`, `unknown`, correction et ID erroné.
-- Vérifier qu’`unknown` laisse les paramètres identiques; `none` et choix explicites modifient le ranker; la correction rejouée est identique à un modèle reconstruit de zéro.
-- Fermer/relancer, mode avion, nouvel Atlas, SHA incorrect, modèle absent, download annulé/incomplet et absence d’Internet.
-- Comparer IDs exacts du tokenizer aux vecteurs de référence disponibles; modèle/topologie doit être testé sur ABI Android réelle. Mesurer téléchargement, indexation froide, première inférence et inférences chaudes sur appareils cibles.
-- Accès Android aux poids et historique uniquement via stockage privé. Aucun texte, choix ou hash d’utilisateur ne sort du téléphone.
-
-## Artefacts Kotlin disponibles dans ce dépôt
-
-Le module `android-learning-pilot/core` expose `LocalTextEmbedder`, `PersonalRanker`, `LocalLearningStore`, `ModelBundleDownloader`, `AtlasCard` et `searchAtlas`. `PersonalRanker` apprend sur les vecteurs et garde l’E5 de base gelé; `LocalLearningStore` conserve l’historique SQLite sur l’appareil sans texte brut et rejoue les labels actifs pour le triplet Atlas/modèle/tokenizer courant; `ModelBundleDownloader.downloadOnDemand` ne se lance que si l’UI l’appelle explicitement et vérifie SHA/HTTPS avant d’installer un bundle privé. Le module compile/teste via le workflow Android Cerveau core et produit `core-release.aar`.
-
-**Pas encore prêt à déclarer intégré/production :** Lectura doit implémenter `LocalTextEmbedder` avec un encodeur/tokenizer Android réellement compatible et testé; fournir un manifeste modèle Android épinglé (l’ancien ONNX AVX512 est explicitement à ne pas employer), charger localement l’index/image pack Atlas et créer les embeddings titre+déclencheurs+description, appeler le module depuis son UI, persister le cache de propositions pour stabilité même après redémarrage sans nouveau choix, afficher les contrôles de téléchargement et métriques hors flux lecture, puis mesurer sur téléphone cible. En attendant ces points, ne pas annoncer d’inférence Atlas end-to-end ni activer l’option Lectura.
+Les fichiers de ce module sont une intégration de bibliothèque et ne suffisent pas à eux seuls à livrer une application Lectura installable; l'agent Lectura doit les brancher au cycle UI/activité et fournir un APK signé/testable.

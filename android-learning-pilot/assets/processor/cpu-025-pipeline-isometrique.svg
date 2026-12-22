@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="16">
+<title>CPU-025 — Pipeline classique en cinq étapes</title><desc>Modèle pédagogique IF, ID, EX, MEM et WB en projection isométrique.</desc><defs>
+<linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5ffff" /><stop offset=".45" stop-color="#38d7df" /><stop offset="1" stop-color="#176278" /></linearGradient>
+<linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#235b65" /><stop offset="1" stop-color="#071822" /></linearGradient>
+<filter id="cpu-025-pipeline-isometrique-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="cpu-025-pipeline-isometrique-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="depth-cpu-025-pipeline-isometrique-1" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#366d71" /><stop offset="48%" stop-color="#01070c" /><stop offset="100%" stop-color="#01080d" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-2" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-3" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-4" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3d7c89" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#0e3746" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-13" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-14" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-15" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3d7c89" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#0e3746" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-24" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-25" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-26" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3d7c89" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#0e3746" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-35" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-36" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-37" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3d7c89" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#0e3746" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-46" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-47" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-025-pipeline-isometrique-48" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3d7c89" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#0e3746" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#55dce8" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#55dce8" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#178da8" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#178da8" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#178da8" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes flow{from{stroke-dashoffset:0;opacity:.32}50%{opacity:1}to{stroke-dashoffset:-32;opacity:.42}}
+@keyframes bit{0%{transform:translateX(0);opacity:0}12%{opacity:1}82%{transform:translateX(82px);opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes result{0%,65%{opacity:.16}82%,100%{opacity:1}}
+@keyframes gentle-parallax{0%,100%{transform:translateY(0px)}50%{transform:translateY(-1.5px)}}
+.atlas-motion{animation:flow 2s linear infinite}
+.atlas-motion.parallax{animation:gentle-parallax 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.bit{animation:bit 2.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.result{animation:result 2.5s ease-in-out infinite}
+.atlas-motion-off .atlas-motion{animation:none!important}
+</style>
+<g class="depth-scene" data-safe-bounds="46.000 148.449 375.640 96.063" transform="translate(-2.5166 -2.1147) scale(1.0108)"><ellipse cx="240" cy="235" rx="140" ry="5" fill="url(#depth-cpu-025-pipeline-isometrique-1)" opacity=".72" class="depth-ground-shadow" filter="url(#cpu-025-pipeline-isometrique-soft-shadow)" />
+<g class="atlas-motion parallax" data-safe-bounds="42 32 396 234"><polygon points="48,154 95,154 103.64,148.96 56.64,148.96" fill="url(#depth-cpu-025-pipeline-isometrique-2)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<polygon points="95,154 95,218 103.64,212.96 103.64,148.96" fill="url(#depth-cpu-025-pipeline-isometrique-3)" stroke="#69a7ff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<polygon points="48,154 95,154 95,218 48,218" fill="url(#depth-cpu-025-pipeline-isometrique-4)" stroke="#69a7ff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<line x1="48" y1="154" x2="56.64" y2="148.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="95" y1="154" x2="103.64" y2="148.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<rect x="56" y="171" width="7" height="13" rx="1" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="67" y="171" width="7" height="13" rx="1" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="78" y="171" width="7" height="13" rx="1" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<path d="M 105 184 L 123 184" fill="none" stroke="#69a7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="105" cy="184" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="123" cy="184" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<polygon points="127,154 174,154 182.64,148.96 135.64,148.96" fill="url(#depth-cpu-025-pipeline-isometrique-13)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<polygon points="174,154 174,218 182.64,212.96 182.64,148.96" fill="url(#depth-cpu-025-pipeline-isometrique-14)" stroke="#55e7ec" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<polygon points="127,154 174,154 174,218 127,218" fill="url(#depth-cpu-025-pipeline-isometrique-15)" stroke="#55e7ec" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<line x1="127" y1="154" x2="135.64" y2="148.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="174" y1="154" x2="182.64" y2="148.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<rect x="135" y="171" width="7" height="13" rx="1" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="146" y="171" width="7" height="13" rx="1" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="157" y="171" width="7" height="13" rx="1" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<path d="M 184 184 L 202 184" fill="none" stroke="#55e7ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="184" cy="184" r="3" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="202" cy="184" r="3" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<polygon points="206,154 253,154 261.64,148.96 214.64,148.96" fill="url(#depth-cpu-025-pipeline-isometrique-24)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<polygon points="253,154 253,218 261.64,212.96 261.64,148.96" fill="url(#depth-cpu-025-pipeline-isometrique-25)" stroke="#ffc36b" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<polygon points="206,154 253,154 253,218 206,218" fill="url(#depth-cpu-025-pipeline-isometrique-26)" stroke="#ffc36b" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<line x1="206" y1="154" x2="214.64" y2="148.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="253" y1="154" x2="261.64" y2="148.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<rect x="214" y="171" width="7" height="13" rx="1" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="225" y="171" width="7" height="13" rx="1" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="236" y="171" width="7" height="13" rx="1" fill="#88efbd" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<path d="M 263 184 L 281 184" fill="none" stroke="#ffc36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="263" cy="184" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="281" cy="184" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<polygon points="285,154 332,154 340.64,148.96 293.64,148.96" fill="url(#depth-cpu-025-pipeline-isometrique-35)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<polygon points="332,154 332,218 340.64,212.96 340.64,148.96" fill="url(#depth-cpu-025-pipeline-isometrique-36)" stroke="#ff78bd" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<polygon points="285,154 332,154 332,218 285,218" fill="url(#depth-cpu-025-pipeline-isometrique-37)" stroke="#ff78bd" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<line x1="285" y1="154" x2="293.64" y2="148.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="332" y1="154" x2="340.64" y2="148.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<rect x="293" y="171" width="7" height="13" rx="1" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="304" y="171" width="7" height="13" rx="1" fill="#88efbd" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="315" y="171" width="7" height="13" rx="1" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<path d="M 342 184 L 360 184" fill="none" stroke="#ff78bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="342" cy="184" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="360" cy="184" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<polygon points="364,154 411,154 419.64,148.96 372.64,148.96" fill="url(#depth-cpu-025-pipeline-isometrique-46)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<polygon points="411,154 411,218 419.64,212.96 419.64,148.96" fill="url(#depth-cpu-025-pipeline-isometrique-47)" stroke="#88efbd" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<polygon points="364,154 411,154 411,218 364,218" fill="url(#depth-cpu-025-pipeline-isometrique-48)" stroke="#88efbd" stroke-width="1.65" opacity="0.98" filter="url(#cpu-025-pipeline-isometrique-edge-glow)" class="depth-emphasis" />
+<line x1="364" y1="154" x2="372.64" y2="148.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="411" y1="154" x2="419.64" y2="148.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<rect x="372" y="171" width="7" height="13" rx="1" fill="#88efbd" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="383" y="171" width="7" height="13" rx="1" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="394" y="171" width="7" height="13" rx="1" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<path d="M 67 232 L 142 235 L 220 238 L 298 241 L 388 244" fill="none" stroke="#e8fcff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" stroke-dasharray="3 7" class="atlas-motion" /></g>
+</g><text x="240.000" y="46.400" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#e8fcff" stroke="#06141d" stroke-width="2" paint-order="stroke">Pipeline</text>
+<text x="145.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#69a7ff" stroke="#06141d" stroke-width="2" paint-order="stroke">Cinq étapes</text>
+<text x="335.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#ffc36b" stroke="#06141d" stroke-width="2" paint-order="stroke">Instructions en vol</text></svg>
