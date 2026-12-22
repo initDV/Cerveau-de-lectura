@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="8" data-isometric-scene="true">
+<title>SAN-016 — Foie et métabolisme</title><desc>Le foie reçoit les nutriments du tube digestif par la veine porte, transforme ou stocke certaines substances et produit la bile vers le duodénum.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 6s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+ <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".5" stop-color="#e7a18a"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+ <linearGradient id="vessel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb8a9"/><stop offset=".48" stop-color="#ca5168"/><stop offset="1" stop-color="#7c294b"/></linearGradient>
+ <radialGradient id="heart"><stop stop-color="#ffb09c"/><stop offset="1" stop-color="#a94062"/></radialGradient>
+ <radialGradient id="alveolus"><stop stop-color="#f4fdff"/><stop offset=".72" stop-color="#bcecff"/><stop offset="1" stop-color="#5fa8c4"/></radialGradient>
+ <radialGradient id="cell"><stop stop-color="#ffe2e9"/><stop offset="1" stop-color="#ca7297"/></radialGradient>
+ <radialGradient id="rbc"><stop stop-color="#ffb6ae"/><stop offset=".42" stop-color="#d75563"/><stop offset=".72" stop-color="#a92d4e"/><stop offset="1" stop-color="#ff9e91"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="43" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SAN-016 — Foie et métabolisme</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/>
+<polygon points="156.0,192.0 211.0,160.2 266.0,192.0 211.0,223.8" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="156.0,192.0 211.0,223.8 211.0,232.8 156.0,201.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="211.0,223.8 266.0,192.0 266.0,201.0 211.0,232.8" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><polygon points="327.5,192.0 365.0,170.3 402.5,192.0 365.0,213.7" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="327.5,192.0 365.0,213.7 365.0,222.7 327.5,201.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="365.0,213.7 402.5,192.0 402.5,201.0 365.0,222.7" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><!-- digestive loop feeds nutrient-rich portal blood into a clearly shaped liver -->
+<path d="M81 177 C93 160 112 163 119 176 C125 188 113 197 99 194 C91 192 87 186 81 177 Z" fill="url(#coral)" stroke="#fff0df" stroke-width="1.2"/>
+<path d="M112 177 C132 173 146 160 164 146" fill="none" stroke="#67ddff" stroke-width="11" stroke-linecap="round"/>
+<path d="M113 173 C133 169 147 156 165 142" fill="none" stroke="#e7fbff" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="131" cy="166" r="3.2" fill="#ffe39a" stroke="#fff8d4" stroke-width=".8"/><circle cx="146" cy="157" r="3.2" fill="#ffe39a" stroke="#fff8d4" stroke-width=".8"/>
+<!-- liver with broad right lobe, smaller left lobe and a visible cutaway plane -->
+<path d="M157 112 C172 91 201 91 220 101 C239 95 261 105 267 122 C273 138 260 151 246 155 C229 160 211 153 196 159 C177 166 158 156 151 143 C146 132 149 122 157 112 Z" fill="url(#heart)" stroke="#ffe6d8" stroke-width="1.6"/>
+<path d="M163 119 C181 105 204 104 222 112 C237 105 252 112 259 124 C250 132 233 136 216 132 C196 127 178 137 158 136" fill="none" stroke="#ffc9b1" stroke-width="1.4"/>
+<path d="M168 144 C190 135 211 140 226 144 C240 148 252 141 262 134" fill="none" stroke="#ffe39a" stroke-width="2" stroke-dasharray="3 4"/>
+<!-- portal blood traverses sinusoid, then exits through hepatic vein toward systemic blood -->
+<path d="M165 142 C184 129 204 130 224 135 C245 140 261 128 280 113" fill="none" stroke="#67ddff" stroke-width="4" stroke-linecap="round"/>
+<path d="M220 137 C242 142 261 132 279 117" fill="none" stroke="#ffb7a8" stroke-width="4" stroke-linecap="round"/>
+<path d="M179 135 L202 134" fill="none" stroke="#f0fcff" stroke-width="1.8" stroke-dasharray="3 5" class="atlas-motion"/>
+<!-- magnified hepatocyte contains glycogen granules; glucose is stored, not a generic detox filter -->
+<circle cx="352" cy="131" r="48" fill="url(#cell)" stroke="#ffe8ef" stroke-width="1.5"/>
+<circle cx="352" cy="131" r="11" fill="#74446e" stroke="#ffeaf0" stroke-width="1"/>
+<circle cx="334" cy="114" r="3.5" fill="#ffe39a"/><circle cx="341" cy="147" r="3.5" fill="#ffe39a"/><circle cx="368" cy="111" r="3.5" fill="#ffe39a"/><circle cx="372" cy="149" r="3.5" fill="#ffe39a"/><circle cx="361" cy="160" r="3.5" fill="#ffe39a"/>
+<path d="M329 102 C335 92 346 88 355 88" fill="none" stroke="#ffe39a" stroke-width="1.9" stroke-dasharray="3 5" class="atlas-motion"/>
+<!-- bile leaves the liver through a duct to a small gallbladder and the duodenum -->
+<path d="M241 150 C243 163 247 169 252 177" fill="none" stroke="#ffe39a" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M252 176 C243 185 248 198 256 201 C265 197 268 185 259 176 Z" fill="url(#gold)" stroke="#fff1c9" stroke-width="1.2"/>
+<path d="M260 186 C273 190 280 188 290 181" fill="none" stroke="#ffe39a" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M278 180 L290 181 L285 190" fill="none" stroke="#fff1c9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+<text x="102" y="260" text-anchor="middle" fill="#67ddff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Veine porte</text><text x="239" y="260" text-anchor="middle" fill="#ffb7a8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Foie</text><text x="374" y="260" text-anchor="middle" fill="#ffe39a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Glycogène</text>
+</svg>

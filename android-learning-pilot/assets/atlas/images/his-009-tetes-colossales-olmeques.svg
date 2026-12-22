@@ -1,0 +1,34 @@
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="5" data-isometric-scene="true">
+<title>HIS-009 — Tête colossale olmèque</title><desc>Portrait sculpté dans un grand bloc de basalte avec coiffe et traits individualisés; l’échelle humaine rend visible le caractère monumental des têtes olmèques.</desc><style>@keyframes drift{to{stroke-dashoffset:-24}}.atlas-motion{animation:drift 7.2s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="soil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5b86e" /><stop offset=".52" stop-color="#a96242" /><stop offset="1" stop-color="#512e3d" /></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#ffd99a" /><stop offset=".46" stop-color="#d17a55" /><stop offset="1" stop-color="#67384b" /></linearGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0bd" /><stop offset=".5" stop-color="#d7a85f" /><stop offset="1" stop-color="#876045" /></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#c9ffef" /><stop offset=".48" stop-color="#45aaa0" /><stop offset="1" stop-color="#155064" /></linearGradient>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#f2dfbc" /><stop offset=".48" stop-color="#aa9077" /><stop offset="1" stop-color="#554957" /></linearGradient>
+ <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#f3d07b" /><stop offset=".48" stop-color="#9b7544" /><stop offset="1" stop-color="#3d4b48" /></linearGradient>
+ <linearGradient id="lapis" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9ce7ed" /><stop offset="1" stop-color="#334f88" /></linearGradient>
+ <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd889" /><stop offset=".52" stop-color="#d76858" /><stop offset="1" stop-color="#763d5a" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#e9bd78" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#e9bd78" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#a66c40" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#a66c40" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#a66c40" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="50" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">HIS-009 · Tête colossale olmèque</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="235" rx="184" ry="2.4" fill="#01070c" opacity=".88" />
+<polygon points="165.0,182.0 240.0,138.7 315.0,182.0 240.0,225.3" fill="#78604e" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="top" /><polygon points="165.0,182.0 240.0,225.3 240.0,234.3 165.0,191.0" fill="#493947" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="front" /><polygon points="240.0,225.3 315.0,182.0 315.0,191.0 240.0,234.3" fill="#34313d" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="side" /><polygon points="340.0,188.0 354.0,179.9 368.0,188.0 354.0,196.1" fill="#a88e77" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="top" /><polygon points="340.0,188.0 354.0,196.1 354.0,204.1 340.0,196.0" fill="#65515a" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="front" /><polygon points="354.0,196.1 368.0,188.0 368.0,196.0 354.0,204.1" fill="#403d49" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="side" /><path d="M 181.0,99.0 Q 188.0,72.0 240.0,70.0 Q 292.0,72.0 299.0,99.0 L 292.0,177.0 Q 285.0,208.0 240.0,215.0 Q 195.0,208.0 188.0,177.0 L 181.0,99.0" fill="url(#stone)" stroke="#ffe5bd" stroke-width="1.8" />
+<path d="M 177.0,104.0 Q 177.0,74.0 240.0,67.0 Q 303.0,74.0 303.0,104.0 L 290.0,108.0 Q 278.0,93.0 240.0,93.0 Q 202.0,93.0 190.0,108.0 L 177.0,104.0" fill="#574555" stroke="#eed8b4" stroke-width="1.5" /><path d="M 190.0,102.0 Q 240.0,114.0 290.0,102.0" fill="none" stroke="#d9c09a" stroke-width="3" />
+<path d="M 196.0,126.0 Q 212.0,113.0 229.0,126.0 M 251.0,126.0 Q 268.0,113.0 284.0,126.0" fill="none" stroke="#f0d2aa" stroke-width="6" stroke-linecap="round" /><ellipse cx="212" cy="127" rx="3" ry="2" fill="#f5e4c9" /><ellipse cx="268" cy="127" rx="3" ry="2" fill="#f5e4c9" />
+<path d="M 240.0,125.0 L 229.0,154.0 L 243.0,160.0" fill="none" stroke="#71606a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><path d="M 216.0,169.0 Q 240.0,180.0 264.0,169.0" fill="none" stroke="#f0d2aa" stroke-width="7" stroke-linecap="round" /><path d="M 220.0,173.0 Q 240.0,180.0 260.0,173.0" fill="none" stroke="#ead6b8" stroke-width="1.6" />
+<path d="M 184.0,147.0 Q 173.0,154.0 180.0,170.0 Q 187.0,180.0 195.0,175.0 M 314.0,147.0 Q 325.0,154.0 318.0,170.0 Q 311.0,180.0 303.0,175.0" fill="#a88e77" stroke="#eddbba" stroke-width="1.4" /><path d="M 195.0,95.0 L 195.0,180.0 M 285.0,95.0 L 285.0,180.0" stroke="#fff0d6" stroke-width="1.2" opacity=".55" />
+<path d="M 354.0,185.0 L 354.0,148.0 M 348.0,148.0 L 360.0,148.0 M 348.0,185.0 L 360.0,185.0" stroke="#9ce7ed" stroke-width="2.2" /><circle cx="354" cy="139" r="4" fill="#9ce7ed" />
+<path d="M 354.0,185.0 L 354.0,148.0" fill="none" stroke="#9ce7ed" stroke-width="2.2" stroke-dasharray="4 7" class="atlas-motion" />
+</g><text x="105" y="270" text-anchor="middle" fill="#ffe2a1" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Basalte</text><text x="240" y="270" text-anchor="middle" fill="#9ce7ed" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Visage</text><text x="375" y="270" text-anchor="middle" fill="#ffc0a4" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Échelle</text>
+</svg>

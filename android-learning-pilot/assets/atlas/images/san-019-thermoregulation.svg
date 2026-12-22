@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="8" data-isometric-scene="true">
+<title>SAN-019 — Thermorégulation</title><desc>La thermorégulation coordonne notamment les réponses cutanées au chaud et au froid, dont sudation, vasodilatation, vasoconstriction et frisson.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 6s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+<linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+<linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".5" stop-color="#e7a18a"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+<linearGradient id="vessel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb8a9"/><stop offset=".48" stop-color="#ca5168"/><stop offset="1" stop-color="#7c294b"/></linearGradient>
+<radialGradient id="cell"><stop stop-color="#ffe2e9"/><stop offset="1" stop-color="#ca7297"/></radialGradient>
+<radialGradient id="kidney"><stop stop-color="#ffb7a4"/><stop offset="1" stop-color="#9f3e63"/></radialGradient>
+<radialGradient id="nucleus"><stop stop-color="#dcafe0"/><stop offset="1" stop-color="#694f88"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="52" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Thermorégulation</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/>
+<polygon points="172.0,174.0 233.0,138.8 294.0,174.0 233.0,209.2" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="top"/><polygon points="172.0,174.0 233.0,209.2 233.0,218.2 172.0,183.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="front"/><polygon points="233.0,209.2 294.0,174.0 294.0,183.0 233.0,218.2" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="side"/><polygon points="327.5,198.0 365.0,176.3 402.5,198.0 365.0,219.7" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="top"/><polygon points="327.5,198.0 365.0,219.7 365.0,228.7 327.5,207.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="front"/><polygon points="365.0,219.7 402.5,198.0 402.5,207.0 365.0,228.7" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="side"/><!-- epidermis, vascular dermis and subcutaneous layer form a thick visible cutaway -->
+<path d="M64 104 L410 104 L410 120 L64 120 Z" fill="url(#gold)" stroke="#fff2ce" stroke-width="1.2"/>
+<path d="M64 120 L410 120 L410 169 L64 169 Z" fill="url(#skin)" stroke="#ffd9cb" stroke-width="1.1"/>
+<path d="M64 169 L410 169 L410 193 L64 193 Z" fill="#ba83a0" stroke="#e9c4d6" stroke-width="1.1"/>
+<!-- coiled sweat gland duct rises to the surface; evaporation leaves as tiny droplets -->
+<path d="M112 156 C98 151 103 139 117 140 C131 141 131 155 119 158 C107 161 109 170 121 170 C135 170 138 161 136 150 L136 108" fill="none" stroke="#67ddff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="136" cy="101" r="4" fill="#a7f1ff" stroke="#efffff" stroke-width=".8"/><circle cx="128" cy="95" r="3" fill="#a7f1ff" stroke="#efffff" stroke-width=".7"/><circle cx="145" cy="92" r="2.5" fill="#a7f1ff"/>
+<!-- dilated warm-side and constricted cool-side vessels are visibly different -->
+<path d="M181 155 C204 142 222 150 242 155 C262 160 276 151 293 143" fill="none" stroke="#e34e69" stroke-width="9" stroke-linecap="round"/>
+<path d="M302 155 C322 148 338 152 354 155" fill="none" stroke="#67ddff" stroke-width="4" stroke-linecap="round"/>
+<path d="M205 147 L222 145 M222 163 L238 165 M317 149 L329 149" stroke="#ffd7cc" stroke-width="1.2"/>
+<!-- heat moves toward surface on the warm side; insulation reduces outward heat transfer on cold side -->
+<path d="M194 145 C186 130 184 118 184 103 M250 146 C258 128 260 116 260 103" fill="none" stroke="#ffbd73" stroke-width="2.3" stroke-dasharray="4 6" class="atlas-motion"/>
+<path d="M337 132 C344 121 346 111 345 103" fill="none" stroke="#b6d2ff" stroke-width="1.8" stroke-dasharray="3 5"/>
+<path d="M74 89 L90 89 M386 89 L402 89" stroke="#b6d2ff" stroke-width="2"/>
+<path d="M95 80 L95 97 M374 80 L374 97" stroke="#ffbd73" stroke-width="2"/>
+</g><text x="104" y="259" text-anchor="middle" fill="#67ddff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Chaud</text><text x="240" y="259" text-anchor="middle" fill="#ffb7a8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Vaisseaux</text><text x="376" y="259" text-anchor="middle" fill="#b6d2ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Froid</text></svg>

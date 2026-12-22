@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="8" data-isometric-scene="true"><title>SAN-022 — Micronutriments</title><desc>Vitamines et minéraux interviennent en petites quantités dans des fonctions diverses; ils ne sont ni des macronutriments énergétiques ni une prescription de supplément.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 6s linear infinite}.atlas-motion-off .atlas-motion{animation:none!important}</style><defs>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+<linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+<linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".5" stop-color="#e7a18a"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+<radialGradient id="fruit"><stop stop-color="#ffdc83"/><stop offset="1" stop-color="#de7546"/></radialGradient>
+<radialGradient id="cell"><stop stop-color="#ffe2e9"/><stop offset="1" stop-color="#ca7297"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+<g class="depth-scene" data-safe-bounds="40 24 400 252"><text x="240" y="52" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Micronutriments</text><ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/><polygon points="79.0,196.0 123.0,170.6 167.0,196.0 123.0,221.4" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="79.0,196.0 123.0,221.4 123.0,230.4 79.0,205.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="123.0,221.4 167.0,196.0 167.0,205.0 123.0,230.4" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="305.0,196.0 352.0,168.9 399.0,196.0 352.0,223.1" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="305.0,196.0 352.0,223.1 352.0,232.1 305.0,205.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="352.0,223.1 399.0,196.0 399.0,205.0 352.0,232.1" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><ellipse cx="120" cy="141" rx="63" ry="27" fill="#d4eef0" stroke="#f0ffff" stroke-width="1.5"/><ellipse cx="120" cy="137" rx="52" ry="20" fill="#f6f0dc" stroke="#fff" stroke-width="1.2"/>
+<circle cx="90" cy="132" r="13" fill="url(#fruit)" stroke="#ffe5a2"/><path d="M88 119 Q91 109 99 108 Q98 117 91 121" fill="#70bd86" stroke="#e4ffed"/>
+<path d="M104 143 C100 132 108 124 117 130 C122 120 135 127 131 137 C128 148 113 151 104 143Z" fill="#eb6d59" stroke="#ffe1d8" stroke-width="1"/><path d="M105 134 L119 140 L129 132" fill="none" stroke="#ffd3b0" stroke-width="1.2"/>
+<path d="M140 128 C154 127 159 137 153 145 C148 152 136 148 135 139 C134 134 136 130 140 128Z" fill="#79b68a" stroke="#e5ffec"/><circle cx="147" cy="137" r="3" fill="#ffedb5"/>
+<!-- organic vitamin molecule and elemental mineral ions, separate magnifying lenses -->
+<circle cx="239" cy="126" r="34" fill="#1d3948" stroke="#b6eaff" stroke-width="1.6"/><path d="M221 126 L231 109 L250 109 L260 126 L250 143 L231 143 Z" fill="none" stroke="#ffe39a" stroke-width="3"/><circle cx="221" cy="126" r="4" fill="#ffb7a8"/><circle cx="260" cy="126" r="4" fill="#ffb7a8"/><circle cx="240" cy="96" r="3" fill="#67ddff"/>
+<circle cx="355" cy="126" r="34" fill="#193344" stroke="#d4c6ff" stroke-width="1.6"/><circle cx="342" cy="122" r="8" fill="#80d5e4" stroke="#efffff"/><circle cx="366" cy="122" r="8" fill="#eab668" stroke="#fff1d2"/><path d="M342 122 L366 122" stroke="#f1ffff" stroke-width="2"/>
+<path d="M176 135 C193 128 203 126 211 126 M276 126 L318 126" fill="none" stroke="#a7f1ff" stroke-width="2" stroke-dasharray="4 5" class="atlas-motion"/>
+</g><text x="120" y="259" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Aliments</text><text x="239" y="259" text-anchor="middle" fill="#ffe39a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Vitamines</text><text x="355" y="259" text-anchor="middle" fill="#d4c6ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Minéraux</text></svg>

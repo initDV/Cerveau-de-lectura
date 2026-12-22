@@ -1,34 +1,25 @@
-# Handoff agent Lectura — moteur Android local
+# Handoff agent Lectura — moteur Android local et Atlas 650
 
-**Contrat normatif :** [`CONTRAT-LECTURA-ATLAS.md`](CONTRAT-LECTURA-ATLAS.md) et [`data/schemas/lectura-brain-v1.schema.json`](../data/schemas/lectura-brain-v1.schema.json). Dossier complet et limites du modèle/index : [`ANDROID-PHONE-BUNDLE.md`](ANDROID-PHONE-BUNDLE.md).
+Références : [`CONTRAT-LECTURA-ATLAS.md`](CONTRAT-LECTURA-ATLAS.md), [`data/schemas/lectura-brain-v1.schema.json`](../data/schemas/lectura-brain-v1.schema.json), [`ANDROID-PHONE-BUNDLE.md`](ANDROID-PHONE-BUNDLE.md).
 
-## Modèle à utiliser
+## Ressources épinglées
 
-- Source officielle : [`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2), licence Apache-2.0 déclarée par sa fiche amont, révision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`.
-- Employer `onnx/model_qint8_arm64.onnx` et `tokenizer.json` épinglés dans `ProcessorMiniLmBundle.kt`. Vérifier leurs SHA-256 par `ModelBundleDownloader`; confirmation humaine obligatoire au premier téléchargement. Les poids ne sont pas inclus dans Git; l'inférence est locale après téléchargement.
-- Le TFLite précédemment proposé par `blvcknwh1te/NeuroNotes-models` n'est pas retenu : le dépôt de conversion ne déclare pas de licence. Ne pas le copier ni le charger.
-- MiniLM est ici le choix pratique du fait de son export ARM64 officiel. Il n'a pas été démontré meilleur qu'E5 sur la qualité de classement Atlas. E5 a l'avantage d'un entraînement explicitement retrieval, mais les artefacts E5 anciennement testés visaient AVX512 et ne sont pas ceux de ce paquet mobile.
+- Modèle MiniLM ONNX qint8 ARM64 officiel, révision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`, Apache-2.0 : [modèle](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/onnx/model_qint8_arm64.onnx); [tokenizer](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/tokenizer.json). Empreintes dans `ProcessorMiniLmBundle.kt`. Confirmation avant le seul téléchargement; pas de réseau ensuite.
+- Bundle Atlas complet: `android-learning-pilot/assets/atlas-index-650-v1.zip`, source Atlas commit `7916078cd269935f45ae24f01568a7aee1b48257`, 650 fiches, 10 domaines, SVG et textes. ZIP SHA-256 `d8708d668ff17ad17d76a59d6ea02725538874f53073e48153e8db83c1924206`; empreinte canonique index `46350dec1b3bc283770d9c16c72d0852c07527ada32ff4efab0fb141fdc63526`. L'utilisateur propriétaire d'Atlas autorise leur usage dans Lectura.
+- 216 fiches portent `pitfalls_uncertain=true` selon le rapport source; ce flag n'est pas bloquant. Ne pas exclure ces fiches, ne pas corriger leurs textes sans revue éditoriale.
 
-## Assemblage du moteur
+## Étapes de branchement
 
-1. Intégrer `android-learning-pilot/core` et conserver l'ABI `arm64-v8a`. Ses dépendances sont déclarées dans Gradle : ONNX Runtime Android et DJL HF Tokenizers natif. Garder les dépendances versionnées.
-2. L'écran d'installation décrit source, licence, révision, tailles et empreintes et lance `ModelBundleDownloader.downloadOnDemand(context, ProcessorMiniLmBundle.artifacts())` uniquement après appui explicite; aucun réseau au démarrage.
-3. Charger le modèle/tokenizer depuis le répertoire privé retourné par le téléchargeur : `OnnxMiniLmTextEmbedder.load(modelPath, tokenizerPath)`. Instancier une seule fois; exécuter les appels lourds hors thread UI et fermer proprement au teardown.
-4. Lire `android-learning-pilot/assets/processor-index-v1.zip`. Il contient `processor/index.json` et les 100 images SVG. Charger `ProcessorAtlasIndexLoader.load(indexFile, imageDirectory, embedder)`: vérification de la source, du nombre de fiches, des IDs et du SHA de chaque image; création locale des vecteurs 384D des textes de fiches.
-5. Créer le magasin SQLite en répertoire interne de l'app, instancier `LocalCerveauEngine` avec les 100 `AtlasCard`, leur empreinte d'index et la révision tokenizer/modèle. Réutiliser un embedder vivant au lieu de recharger les poids.
-6. Maintenir l'UI et l'autorité de sélection dans Lectura. La proposition ne choisit jamais (`selection = null`). Envoyer feedback seulement après choix explicite. `none` est un label appris; `unknown` est enregistré mais n'apprend pas. Les choix trouvés par recherche entière sont appris comme source `search`.
-7. Garder un `request_id` opaque et stable pendant la durée du choix. L'association persistante est conservée sous hash du request ID; après fermeture puis relance, `feedback(requestId, ...)` retrouve désormais le reçu local, sous réserve que les empreintes Atlas/modèle/tokenizer correspondent. Ne jamais mettre le texte ou un identifiant de compte dans le request ID.
-8. Les données utilisateur ne quittent jamais l'appareil. Aucun serveur, service cloud, logging de texte ni fallback réseau d'inférence. Après téléchargement et construction de l'index, le tout fonctionne hors ligne.
+1. Ajouter le module `android-learning-pilot/core`; app `minSdk 24`, ABI `arm64-v8a`. Dependencies ORT Android et DJL Tokenizers sont spécifiées dans Gradle.
+2. Après action/confirmation explicite de la personne, utiliser `ModelBundleDownloader.downloadOnDemand(context, ProcessorMiniLmBundle.artifacts())`. Aucun téléchargement automatique, aucune donnée utilisateur dans la requête.
+3. Décompresser `atlas-index-650-v1.zip` dans l'espace privé de l'application. La disposition est `atlas/index.json` et `atlas/images/<id>.svg`.
+4. Charger `OnnxMiniLmTextEmbedder.load(modelPath, tokenizerPath)` une seule fois; garder l'instance pendant le service, calcul hors thread UI.
+5. Charger les fiches et créer leur représentation locale avec `ProcessorAtlasIndexLoader.load(File(atlasRoot,"index.json"), atlasRoot, embedder)`. L'empreinte attendue est vérifiée; les 650 SVG ont chacun leur propre SHA-256. L'encodeur passe titre, définition, cas d'usage, domaine, déclencheurs, mots-clés et pièges comme passages.
+6. Instancier `LocalLearningStore` et `LocalCerveauEngine` à partir de `Loaded.cards`/`Loaded.atlasSha256`. Recherche sur le catalogue complet; aucune sélection implicite, `selection=null`.
+7. Relier toutes les actions humaines : `choose`, recherche puis choix (`source="search"`), `none`, et `unknown`. `none` apprend; `unknown` n'apprend pas. Un request ID opaque stable permet le feedback après relance; aucun texte brut n'est conservé dans la liaison du reçu.
+8. Afficher une progression pendant l'indexation initiale. Budget estimatif 2–5 min sur téléphone ARM64 moyen pour calculer 650 vecteurs; c'est une extrapolation d'un test Linux TFLite antérieur, non une mesure de ce modèle sur téléphone. Le loader écrit un cache vectoriel atomique local lié aux hashes Atlas/modèle/tokenizer et le réutilise après redémarrage. Mesurer et ajuster sur l'appareil cible.
+9. Tester en mode avion après installation; le modèle, index, recherche et apprentissage doivent rester locaux.
 
-## Références de paquet
+## À tester sur téléphone avant activation
 
-- Source fiches: dépôt `initDV/atlas`, commit `657c75136f4415d654934968552e0cf03b4e551f`, domaine `001-processeur`.
-- Empreinte de l'index canonique: `1b596971797c18a42cf3f40fdbe7c7aa2b183c56b6c332d685fb2f28f8abfe27`.
-- ZIP du paquet Atlas dans ce dépôt: `android-learning-pilot/assets/processor-index-v1.zip`, SHA-256 `4bbaf8a0dc959e17d7f374d1e4acf350e7bc39fc9c0845f57e1cfa237576491f`.
-- Le dépôt Atlas ne publie pas de licence détectable (`license: null`, pas de `LICENSE` à ce commit). L'utilisateur propriétaire a autorisé l'usage de ces fiches et dessins dans Lectura; conserver l'attribution et le commit source.
-
-## À tester avant activation sur téléphone
-
-Le présent ajout n'a pas encore passé de build Android CI. Avant de l'activer, valider : résolution des natives DJL/ORT et build APK; ARM64 réel; parsing tokenizer exact contre la référence Python; formes/tensors ONNX et pooling; 100 fiches/images; migration SQLite v1→v2; feedback après force-stop/relaunch; corrections append-only; téléchargements incomplets/hash invalides; mode avion après installation; latence froide/chaude et mémoire; alignement 16-KiB des `.so` sur les téléphones concernés. La smoke test antérieure en CI portait sur un TFLite différent et ne constitue pas une validation du présent ONNX.
-
-Les fichiers de ce module sont une intégration de bibliothèque et ne suffisent pas à eux seuls à livrer une application Lectura installable; l'agent Lectura doit les brancher au cycle UI/activité et fournir un APK signé/testable.
+Même si le build Android CI passe, il n'y a pas eu d'essai sur appareil. Tester ABI réelle, chargement des dépendances natives/ONNX, tokenizer id-for-id et pooling, temps et RAM pour le premier index de 650 fiches, recherche/rang, rendu des SVG, stabilité, migration SQLite v1→v2 et feedback après force-stop/relaunch, correction/labels none et unknown, download vérifié/annulé, mode avion, et alignement 16-KiB des bibliothèques natives si Android 15+ cible. L'APK CI est le pilote du dépôt, pas une application Lectura fusionnée/intégrée; Lectura doit encore appeler le core depuis son UI et produire son APK intégrée.

@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="0">
+<title>Résistance — valeur et dissipation</title><desc>Une résistance transforme une partie de l'énergie électrique en chaleur; sa valeur, sa tolérance et sa puissance admissible sont des caractéristiques distinctes.</desc>
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72cbd1" /><stop offset=".45" stop-color="#246171" /><stop offset="1" stop-color="#102d3b" /></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0bd" /><stop offset=".5" stop-color="#d6a655" /><stop offset="1" stop-color="#85552f" /></linearGradient>
+ <linearGradient id="core" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#6e9eb1" /><stop offset=".55" stop-color="#2e586d" /><stop offset="1" stop-color="#173647" /></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#9ee6e5" stop-opacity=".5" /><stop offset=".5" stop-color="#27717d" stop-opacity=".34" /><stop offset="1" stop-color="#a7ece5" stop-opacity=".53" /></linearGradient>
+ <linearGradient id="dielectric" x1="0" y1="0" x2="1" y2="0" data-volume-tone-count="3"><stop stop-color="#226e7f" /><stop offset=".5" stop-color="#2f8790" /><stop offset="1" stop-color="#153b49" /></linearGradient>
+<filter id="elec-001-resistance-dissipation-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="elec-001-resistance-dissipation-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#53d8c4" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#53d8c4" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#168d78" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#168d78" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#168d78" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes current-flow{to{stroke-dashoffset:-28}} .atlas-motion{animation:current-flow 1.8s linear infinite}
+.atlas-motion-off .atlas-motion { animation: none !important; }
+</style>
+<g class="depth-scene" data-safe-bounds="46.000 119.771 388.000 109.858" transform="translate(-30.6977 -22.3453) scale(1.1279)"><ellipse class="depth-ground-shadow" cx="240.000" cy="221.000" rx="75.680" ry="2.4" fill="#01070c" opacity=".78" filter="url(#elec-001-resistance-dissipation-soft-shadow)" /><g stroke-linecap="round" stroke-linejoin="round"><polyline stroke="#90aeb4" stroke-width="4" points="68.00,158.00 165.00,158.00" /><polyline stroke="#90aeb4" stroke-width="4" points="315.00,158.00 412.00,158.00" /><polyline class="atlas-motion" fill="none" stroke="#ffc36b" stroke-width="3" stroke-dasharray="7 7" points="68.00,158.00 151.00,158.00" /><rect x="150" y="126" width="180" height="64" rx="28" fill="url(#body)" stroke="#a9dce0" stroke-width="2" filter="url(#elec-001-resistance-dissipation-edge-glow)" class="depth-emphasis" /><ellipse cx="161" cy="158" rx="12" ry="28" fill="#2d5662" stroke="#d7f1ee" stroke-width="1.5" /><polyline stroke="#e88870" stroke-width="8" points="198.00,131.00 198.00,185.00" /><polyline stroke="#e88870" stroke-width="8" points="222.00,128.00 222.00,188.00" /><polyline stroke="#e88870" stroke-width="8" points="248.00,128.00 248.00,188.00" /><polyline stroke="#e88870" stroke-width="8" points="274.00,131.00 274.00,185.00" /><polyline stroke="#9c4b60" stroke-width="2" points="189.00,130.00 189.00,186.00" /><polyline stroke="#9c4b60" stroke-width="2" points="213.00,128.00 213.00,188.00" /><polyline stroke="#9c4b60" stroke-width="2" points="239.00,128.00 239.00,188.00" /><polyline stroke="#9c4b60" stroke-width="2" points="265.00,131.00 265.00,185.00" /><polyline stroke="#eaffff" stroke-width="1.15" opacity=".55" points="162.00,137.00 320.00,137.00" /><polyline fill="none" stroke="#ffbf69" stroke-width="2" opacity=".8" points="184.00,203.00 182.17,204.73 180.67,206.42 179.50,208.06 178.67,209.67 178.17,211.23 178.00,212.75 178.17,214.23 178.67,215.67 179.50,217.06 180.67,218.42 182.17,219.73 184.00,221.00" /><polyline fill="none" stroke="#ffbf69" stroke-width="2" opacity=".8" points="211.00,203.00 209.17,204.73 207.67,206.42 206.50,208.06 205.67,209.67 205.17,211.23 205.00,212.75 205.17,214.23 205.67,215.67 206.50,217.06 207.67,218.42 209.17,219.73 211.00,221.00" /><polyline fill="none" stroke="#ffbf69" stroke-width="2" opacity=".8" points="238.00,203.00 236.17,204.73 234.67,206.42 233.50,208.06 232.67,209.67 232.17,211.23 232.00,212.75 232.17,214.23 232.67,215.67 233.50,217.06 234.67,218.42 236.17,219.73 238.00,221.00" /><polyline fill="none" stroke="#ffbf69" stroke-width="2" opacity=".8" points="265.00,203.00 263.17,204.73 261.67,206.42 260.50,208.06 259.67,209.67 259.17,211.23 259.00,212.75 259.17,214.23 259.67,215.67 260.50,217.06 261.67,218.42 263.17,219.73 265.00,221.00" /></g>
+</g><text x="240.000" y="49.000" text-anchor="middle" fill="#e8fcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Résistance</text>
+<text x="240.000" y="78.000" text-anchor="middle" fill="#88efbd" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Lot 01 · Matériel électronique</text>
+<text x="102.000" y="260.000" text-anchor="middle" fill="#69a7ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Courant I</text>
+<text x="240.000" y="260.000" text-anchor="middle" fill="#ffc36b" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Tension V</text>
+<text x="378.000" y="260.000" text-anchor="middle" fill="#88efbd" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Dissipation</text>
+</svg>

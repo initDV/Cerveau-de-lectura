@@ -1,0 +1,33 @@
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="5" data-isometric-scene="true">
+<title>HIS-005 — Mohenjo-daro</title><desc>Îlot de briques, rues à angle droit, puits et caniveau en coupe représentent des éléments documentés de la planification urbaine de Mohenjo-daro.</desc><style>@keyframes drift{to{stroke-dashoffset:-24}}.atlas-motion{animation:drift 7.2s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="soil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5b86e" /><stop offset=".52" stop-color="#a96242" /><stop offset="1" stop-color="#512e3d" /></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#ffd99a" /><stop offset=".46" stop-color="#d17a55" /><stop offset="1" stop-color="#67384b" /></linearGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0bd" /><stop offset=".5" stop-color="#d7a85f" /><stop offset="1" stop-color="#876045" /></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#c9ffef" /><stop offset=".48" stop-color="#45aaa0" /><stop offset="1" stop-color="#155064" /></linearGradient>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#f2dfbc" /><stop offset=".48" stop-color="#aa9077" /><stop offset="1" stop-color="#554957" /></linearGradient>
+ <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#f3d07b" /><stop offset=".48" stop-color="#9b7544" /><stop offset="1" stop-color="#3d4b48" /></linearGradient>
+ <linearGradient id="lapis" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9ce7ed" /><stop offset="1" stop-color="#334f88" /></linearGradient>
+ <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd889" /><stop offset=".52" stop-color="#d76858" /><stop offset="1" stop-color="#763d5a" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#e9bd78" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#e9bd78" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#a66c40" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#a66c40" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#a66c40" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="50" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">HIS-005 · Mohenjo-daro</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="235" rx="184" ry="2.4" fill="#01070c" opacity=".88" />
+<polygon points="138.0,160.0 238.0,102.3 338.0,160.0 238.0,217.7" fill="#bf895f" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="top" /><polygon points="138.0,160.0 238.0,217.7 238.0,231.7 138.0,174.0" fill="#714653" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="front" /><polygon points="238.0,217.7 338.0,160.0 338.0,174.0 238.0,231.7" fill="#463847" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="side" /><polygon points="184.0,112.0 204.0,100.5 224.0,112.0 204.0,123.5" fill="#d9ad72" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="top" /><polygon points="184.0,112.0 204.0,123.5 204.0,133.5 184.0,122.0" fill="#9b634e" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="front" /><polygon points="204.0,123.5 224.0,112.0 224.0,122.0 204.0,133.5" fill="#614453" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="side" /><path d="M 121.0,127.0 L 205.0,79.0 L 289.0,127.0 L 205.0,176.0 L 121.0,127.0" fill="#dba66e" stroke="#ffe8bf" stroke-width="1.3" /><path d="M 205.0,176.0 L 205.0,221.0" stroke="#d7bf90" stroke-width="10" /><path d="M 205.0,176.0 L 205.0,221.0" stroke="#55c4c2" stroke-width="4" />
+<path d="M 129.0,128.0 L 205.0,172.0 L 281.0,128.0 M 155.0,109.0 L 231.0,153.0 M 224.0,90.0 L 224.0,176.0 M 268.0,124.0 L 268.0,166.0 M 139.0,121.0 L 139.0,163.0" fill="none" stroke="#f7d7a1" stroke-width="2.2" />
+<g fill="#a85e51" stroke="#ffe4b8" stroke-width="1"><path d="M 139.0,115.0 L 161.0,102.0 L 177.0,111.0 L 155.0,124.0 L 139.0,115.0" /><path d="M 245.0,104.0 L 266.0,116.0 L 249.0,126.0 L 228.0,114.0 L 245.0,104.0" /><path d="M 154.0,151.0 L 174.0,163.0 L 157.0,173.0 L 137.0,161.0 L 154.0,151.0" /><path d="M 241.0,159.0 L 265.0,145.0 L 280.0,154.0 L 256.0,168.0 L 241.0,159.0" /></g>
+<ellipse cx="204" cy="112" rx="17" ry="9" fill="#7d5149" stroke="#fff0cf" stroke-width="2" /><ellipse cx="204" cy="112" rx="8" ry="4" fill="#172d3a" /><path d="M 189.0,111.0 L 189.0,97.0 M 219.0,111.0 L 219.0,97.0" stroke="#ffe4b8" stroke-width="2" />
+<path d="M 160.0,177.0 L 249.0,177.0" stroke="#57cbd0" stroke-width="9" /><path d="M 161.0,177.0 L 249.0,177.0" stroke="#c5fff0" stroke-width="1.4" stroke-dasharray="4 6" />
+<path d="M 171.0,177.0 L 238.0,177.0" fill="none" stroke="#f1ffff" stroke-width="2" stroke-dasharray="4 7" class="atlas-motion" />
+</g><text x="105" y="270" text-anchor="middle" fill="#ffe2a1" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Rues</text><text x="240" y="270" text-anchor="middle" fill="#9ce7ed" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Puits</text><text x="375" y="270" text-anchor="middle" fill="#ffc0a4" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Drainage</text>
+</svg>

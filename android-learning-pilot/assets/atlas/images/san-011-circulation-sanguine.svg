@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="6" data-isometric-scene="true">
+<title>SAN-011 — Circulation sanguine</title><desc>Le circuit pulmonaire relie cœur et poumons; le circuit systémique distribue le sang aux tissus et le ramène au cœur.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 5.8s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+ <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+ <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8dc"/><stop offset=".55" stop-color="#e7d9ba"/><stop offset="1" stop-color="#938c83"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".32" stop-color="#e7a18a"/><stop offset=".33" stop-color="#f3c3a4"/><stop offset=".68" stop-color="#c97678"/><stop offset=".69" stop-color="#edb5a1"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+ <radialGradient id="cell"><stop stop-color="#ffdfea"/><stop offset="1" stop-color="#c86f96"/></radialGradient>
+ <radialGradient id="rbc"><stop stop-color="#ffb6ae"/><stop offset=".45" stop-color="#d75563"/><stop offset=".7" stop-color="#a92d4e"/><stop offset="1" stop-color="#ff9e91"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="43" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SAN-011 — Circulation sanguine</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/>
+<polygon points="195.0,194.0 240.0,168.0 285.0,194.0 240.0,220.0" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="195.0,194.0 240.0,220.0 240.0,229.0 195.0,203.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="240.0,220.0 285.0,194.0 285.0,203.0 240.0,229.0" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><polygon points="290.0,194.0 325.0,173.8 360.0,194.0 325.0,214.2" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="290.0,194.0 325.0,214.2 325.0,223.2 290.0,203.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="325.0,214.2 360.0,194.0 360.0,203.0 325.0,223.2" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><!-- frontal body silhouette establishes that the circuit supplies and returns from tissues -->
+<circle cx="240" cy="80" r="12" fill="url(#skin)" stroke="#fff0dc" stroke-width="1.2"/>
+<path d="M228 95 C214 98 207 107 205 120 L199 167 L211 172 L220 137 L221 204 L259 204 L260 137 L270 172 L282 167 L275 120 C273 107 266 98 252 95 Z" fill="url(#blue)" fill-opacity=".55" stroke="#dffaff" stroke-width="1.1" stroke-linejoin="round"/>
+<!-- paired lungs frame the heart; alveolar texture is reduced to clusters -->
+<path d="M224 107 C210 104 205 117 207 136 C209 150 216 155 227 146 L237 124 L235 111 Z" fill="#b6dfff" fill-opacity=".82" stroke="#e9f8ff" stroke-width="1.2"/>
+<path d="M256 107 C270 104 275 117 273 136 C271 150 264 155 253 146 L243 124 L245 111 Z" fill="#b6dfff" fill-opacity=".82" stroke="#e9f8ff" stroke-width="1.2"/>
+<path d="M214 119 L225 132 M216 137 L228 126 M266 119 L255 132 M264 137 L252 126" stroke="#f0fbff" stroke-width="1"/>
+<!-- four chambers are separated by a septum; right/left follow the body's orientation -->
+<path d="M234 131 C226 124 217 130 219 139 C220 145 230 151 240 157 C250 151 260 145 261 139 C263 130 254 124 246 131 L240 137 Z" fill="url(#coral)" stroke="#fff0df" stroke-width="1.4"/>
+<path d="M240 137 L240 155 M231 136 L238 139 M242 140 L250 135" fill="none" stroke="#fff2db" stroke-width="1"/>
+<circle cx="230" cy="139" r="2.1" fill="#7b3e66"/><circle cx="250" cy="139" r="2.1" fill="#7b3e66"/>
+<!-- pulmonary path: low-oxygen blood reaches lungs; oxygenated return enters the left heart -->
+<path d="M229 145 C215 150 213 140 216 127 C218 119 221 115 225 113" fill="none" stroke="#77e8ff" stroke-width="4" stroke-linecap="round"/>
+<polygon points="220,118 226,108 230,119" fill="#a7f1ff" stroke="#e8fcff" stroke-width=".8"/>
+<path d="M255 113 C260 118 262 126 259 133 C256 139 251 141 249 144" fill="none" stroke="#ff9a8b" stroke-width="4" stroke-linecap="round"/>
+<polygon points="247,138 256,144 248,149" fill="#ffb7a8" stroke="#fff0e8" stroke-width=".8"/>
+<!-- systemic outflow and return arcs reach peripheral capillary beds in the limbs -->
+<path d="M249 144 C276 151 288 165 286 184 C283 203 267 211 256 203" fill="none" stroke="#ff9a8b" stroke-width="4" stroke-linecap="round"/>
+<path d="M222 202 C208 207 195 197 194 181 C193 164 205 153 229 145" fill="none" stroke="#77e8ff" stroke-width="4" stroke-linecap="round"/>
+<path d="M229 145 C215 150 213 140 216 127 C218 119 221 115 225 113 M255 113 C260 118 262 126 259 133 C256 139 251 141 249 144 M249 144 C276 151 288 165 286 184 C283 203 267 211 256 203 M222 202 C208 207 195 197 194 181 C193 164 205 153 229 145" fill="none" stroke="#f0fcff" stroke-width="1.2" stroke-dasharray="2 8" stroke-linecap="round" class="atlas-motion atlas-flow"/>
+<!-- distant tissue exchange beds, not a single terminal organ -->
+<path d="M286 181 C303 170 312 165 320 162 M194 181 C177 169 169 164 160 160" fill="none" stroke="#ffb7a8" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M160 160 L170 167 L160 173 M320 162 L310 169 L320 175" fill="none" stroke="#a7f1ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+<text x="130" y="260" text-anchor="middle" fill="#b6dfff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Poumons</text><text x="240" y="260" text-anchor="middle" fill="#ffb7a8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Cœur</text><text x="350" y="260" text-anchor="middle" fill="#a7f1ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Tissus</text>
+</svg>

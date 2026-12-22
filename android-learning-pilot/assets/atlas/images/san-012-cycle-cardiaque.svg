@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="8" data-isometric-scene="true">
+<title>SAN-012 — Cycle cardiaque</title><desc>Le cycle cardiaque coordonne remplissage, systole atriale et ventriculaire, puis relâchement des cavités et fermeture/ouverture séquentielle des valves.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 6s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+ <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".5" stop-color="#e7a18a"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+ <linearGradient id="vessel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb8a9"/><stop offset=".48" stop-color="#ca5168"/><stop offset="1" stop-color="#7c294b"/></linearGradient>
+ <radialGradient id="heart"><stop stop-color="#ffb09c"/><stop offset="1" stop-color="#a94062"/></radialGradient>
+ <radialGradient id="alveolus"><stop stop-color="#f4fdff"/><stop offset=".72" stop-color="#bcecff"/><stop offset="1" stop-color="#5fa8c4"/></radialGradient>
+ <radialGradient id="cell"><stop stop-color="#ffe2e9"/><stop offset="1" stop-color="#ca7297"/></radialGradient>
+ <radialGradient id="rbc"><stop stop-color="#ffb6ae"/><stop offset=".42" stop-color="#d75563"/><stop offset=".72" stop-color="#a92d4e"/><stop offset="1" stop-color="#ff9e91"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="43" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SAN-012 — Cycle cardiaque</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/>
+<polygon points="181.0,190.0 231.0,161.1 281.0,190.0 231.0,218.9" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="181.0,190.0 231.0,218.9 231.0,227.9 181.0,199.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="231.0,218.9 281.0,190.0 281.0,199.0 231.0,227.9" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><polygon points="316.5,190.0 354.0,168.3 391.5,190.0 354.0,211.7" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="316.5,190.0 354.0,211.7 354.0,220.7 316.5,199.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="354.0,211.7 391.5,190.0 391.5,199.0 354.0,220.7" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><path d="M240 92 C221 75 192 88 196 114 C200 138 220 160 240 179 C260 160 280 138 284 114 C288 88 259 75 240 92 Z" fill="url(#heart)" stroke="#fff0df" stroke-width="1.6"/>
+<!-- atria sit superiorly; ventricles inferiorly, with a septum between right and left -->
+<path d="M201 108 C207 98 223 99 235 110 L235 132 C223 136 210 130 202 121 Z" fill="#56b9d0" stroke="#e4fbff" stroke-width="1.1"/>
+<path d="M245 110 C257 99 273 98 279 108 L278 121 C270 130 257 136 245 132 Z" fill="#ff9b8c" stroke="#fff0dc" stroke-width="1.1"/>
+<path d="M202 124 C211 132 222 136 235 134 L237 163 C225 155 210 143 202 124 Z" fill="#287d9e" stroke="#e4fbff" stroke-width="1.1"/>
+<path d="M243 134 C256 136 267 132 277 124 C270 143 255 155 243 163 Z" fill="#d45069" stroke="#fff0dc" stroke-width="1.1"/>
+<path d="M240 108 L240 163 M235 133 L240 137 L245 133" fill="none" stroke="#fff7e8" stroke-width="1.6" stroke-linecap="round"/>
+<!-- valve leaflets separate atria from ventricles; semilunar gates sit at the outlets -->
+<path d="M222 131 L229 137 L235 131 M245 131 L251 137 L258 131" fill="none" stroke="#fff3d7" stroke-width="2" stroke-linecap="round"/>
+<path d="M217 96 C213 82 208 73 200 68 M261 96 C268 83 276 78 286 76" fill="none" stroke="#7ce7ff" stroke-width="5" stroke-linecap="round"/>
+<path d="M261 95 C260 82 263 72 273 65 M224 96 C219 82 218 73 223 67" fill="none" stroke="#ffb29d" stroke-width="5" stroke-linecap="round"/>
+<path d="M208 67 L198 67 M279 67 L290 67" stroke="#eaffff" stroke-width="2"/>
+<!-- slow phase trace encircles the heart; separate from any rapid visual pulsing -->
+<path d="M157 111 C167 79 196 61 229 62 C264 62 294 82 302 111 C310 141 292 168 266 179" fill="none" stroke="#ffe39a" stroke-width="2.1" stroke-dasharray="4 7" stroke-linecap="round" class="atlas-motion"/>
+<path d="M294 168 L267 180 L279 156" fill="none" stroke="#ffe39a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 190 L205 190" fill="none" stroke="#a7f1ff" stroke-width="1.8" stroke-dasharray="3 5" class="atlas-motion"/>
+
+</g>
+<text x="106" y="260" text-anchor="middle" fill="#a7f1ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Remplissage</text><text x="240" y="260" text-anchor="middle" fill="#ffb7a8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Systole</text><text x="375" y="260" text-anchor="middle" fill="#ffe39a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Diastole</text>
+</svg>

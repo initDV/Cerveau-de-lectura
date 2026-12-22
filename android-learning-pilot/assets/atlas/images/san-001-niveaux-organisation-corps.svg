@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="7" data-isometric-scene="true">
+<title>SAN-001 — Niveaux d’organisation du corps</title>
+<desc>Une chaîne anatomique en perspective relie une cellule musculaire lisse, son tissu, une vessie, l’appareil urinaire et un organisme humain.</desc>
+<style>@keyframes slow-guide{to{stroke-dashoffset:-18}}.atlas-motion{animation:slow-guide 5.4s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style>
+<defs>
+ <linearGradient id="plinth-top" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#d8fbff"/><stop offset=".44" stop-color="#5bd5d0"/><stop offset="1" stop-color="#236c80"/></linearGradient>
+ <linearGradient id="plinth-front" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#257f91"/><stop offset=".48" stop-color="#165163"/><stop offset="1" stop-color="#0b2638"/></linearGradient>
+ <linearGradient id="plinth-side" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#2a7f95"/><stop offset=".48" stop-color="#124158"/><stop offset="1" stop-color="#071b2c"/></linearGradient>
+ <linearGradient id="cell-fill" data-volume-tone-count="3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd6ae"/><stop offset=".45" stop-color="#ed8f83"/><stop offset="1" stop-color="#904d66"/></linearGradient>
+ <linearGradient id="tissue-fill" data-volume-tone-count="3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc6a5"/><stop offset=".5" stop-color="#db786f"/><stop offset="1" stop-color="#713d5d"/></linearGradient>
+ <linearGradient id="organ-fill" data-volume-tone-count="3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc9a3"/><stop offset=".45" stop-color="#db716c"/><stop offset="1" stop-color="#6c3658"/></linearGradient>
+ <linearGradient id="body-fill" data-volume-tone-count="3" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#567b9b"/><stop offset=".48" stop-color="#b3d5d6"/><stop offset="1" stop-color="#355b7a"/></linearGradient>
+ <radialGradient id="lumen"><stop stop-color="#221e37"/><stop offset="1" stop-color="#522b4e"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 401 243">
+<!-- Quiet header; the anatomical progression carries the meaning. -->
+<ellipse class="depth-ground-shadow" cx="238" cy="238" rx="194" ry="2.3" fill="#01070c" opacity=".9"/>
+<!-- Fine perspective guide joining five purpose-built models. -->
+<path d="M70 226 L410 226" fill="none" stroke="#58d5d2" stroke-width="1.4" stroke-dasharray="3 6" stroke-dashoffset="0" opacity=".62" class="atlas-motion"/>
+<path d="M405 222 L412 226 L405 230" fill="none" stroke="#b6f6eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- FIVE ISOMETRIC DISPLAY PLINTHS: every marked polygon is a connected, real face. -->
+<!-- Cell plinth -->
+<polygon points="39,212 63,198 87,212 63,226" fill="url(#plinth-top)" stroke="#a4f4ed" stroke-width="1.2" data-iso-face="true" data-iso-orientation="top"/>
+<polygon points="39,212 63,226 63,234 39,220" fill="url(#plinth-front)" stroke="#78cfd2" stroke-width="1.1" data-iso-face="true" data-iso-orientation="front"/>
+<polygon points="63,226 87,212 87,220 63,234" fill="url(#plinth-side)" stroke="#4a9eae" stroke-width="1.1" data-iso-face="true" data-iso-orientation="side"/>
+<!-- Tissue plinth -->
+<polygon points="125,212 149,198 173,212 149,226" fill="url(#plinth-top)" stroke="#a4f4ed" stroke-width="1.2" data-iso-face="true" data-iso-orientation="top"/>
+<polygon points="125,212 149,226 149,234 125,220" fill="url(#plinth-front)" stroke="#78cfd2" stroke-width="1.1" data-iso-face="true" data-iso-orientation="front"/>
+<polygon points="149,226 173,212 173,220 149,234" fill="url(#plinth-side)" stroke="#4a9eae" stroke-width="1.1" data-iso-face="true" data-iso-orientation="side"/>
+<!-- Bladder plinth -->
+<polygon points="215,212 239,198 263,212 239,226" fill="url(#plinth-top)" stroke="#a4f4ed" stroke-width="1.2" data-iso-face="true" data-iso-orientation="top"/>
+<polygon points="215,212 239,226 239,234 215,220" fill="url(#plinth-front)" stroke="#78cfd2" stroke-width="1.1" data-iso-face="true" data-iso-orientation="front"/>
+<polygon points="239,226 263,212 263,220 239,234" fill="url(#plinth-side)" stroke="#4a9eae" stroke-width="1.1" data-iso-face="true" data-iso-orientation="side"/>
+<!-- Urinary-system plinth -->
+<polygon points="305,212 329,198 353,212 329,226" fill="url(#plinth-top)" stroke="#a4f4ed" stroke-width="1.2" data-iso-face="true" data-iso-orientation="top"/>
+<polygon points="305,212 329,226 329,234 305,220" fill="url(#plinth-front)" stroke="#78cfd2" stroke-width="1.1" data-iso-face="true" data-iso-orientation="front"/>
+<polygon points="329,226 353,212 353,220 329,234" fill="url(#plinth-side)" stroke="#4a9eae" stroke-width="1.1" data-iso-face="true" data-iso-orientation="side"/>
+<!-- Organism plinth -->
+<polygon points="385,212 409,198 433,212 409,226" fill="url(#plinth-top)" stroke="#a4f4ed" stroke-width="1.2" data-iso-face="true" data-iso-orientation="top"/>
+<polygon points="385,212 409,226 409,234 385,220" fill="url(#plinth-front)" stroke="#78cfd2" stroke-width="1.1" data-iso-face="true" data-iso-orientation="front"/>
+<polygon points="409,226 433,212 433,220 409,234" fill="url(#plinth-side)" stroke="#4a9eae" stroke-width="1.1" data-iso-face="true" data-iso-orientation="side"/>
+<!-- CELL: elongated, tapered smooth-muscle cell with membrane, nucleus, and organelle cues. -->
+<path d="M40 181 C44 176 50 172 57 171 C64 172 70 176 74 181 C70 186 64 190 57 191 C50 190 44 186 40 181 Z" fill="url(#cell-fill)" stroke="#ffe5ce" stroke-width="1.5"/>
+<path d="M44 181 C49 178 53 176 57 176 C62 176 67 179 70 181 C66 184 62 186 57 186 C52 186 48 184 44 181 Z" fill="#f2a090" opacity=".75"/>
+<ellipse cx="57" cy="181" rx="5.4" ry="2.6" fill="#562b55" stroke="#ffc5b2" stroke-width=".9"/>
+<circle cx="48" cy="180" r="1.05" fill="#ffe6ac"/><circle cx="66" cy="183" r="1" fill="#ffe6ac"/>
+<path d="M45 176 L43 173 M67 177 L70 174" stroke="#ffd9c4" stroke-width=".8" opacity=".85"/>
+<!-- TISSUE: layered parallel fusiform muscle cells, with offset nuclei and shaded depth. -->
+<path d="M125 184 C131 180 139 179 146 180 C139 183 132 185 125 184 Z" fill="#78435c" stroke="#dc8a7c" stroke-width=".8"/>
+<path d="M127 180 C133 175 141 174 149 176 C143 180 135 182 127 180 Z" fill="url(#tissue-fill)" stroke="#ffe0c6" stroke-width="1"/>
+<path d="M128 176 C134 171 142 170 151 172 C145 176 136 178 128 176 Z" fill="#d87572" stroke="#ffd6bc" stroke-width=".8"/>
+<path d="M127 172 C134 168 141 167 149 169 C144 172 135 174 127 172 Z" fill="#f0a083" stroke="#ffe0c6" stroke-width=".8"/>
+<path d="M130 168 C136 164 143 164 149 166 C144 169 137 170 130 168 Z" fill="#aa5a69" stroke="#eaa18e" stroke-width=".8"/>
+<ellipse cx="138" cy="177" rx="2.5" ry="1" fill="#562b55"/><ellipse cx="140" cy="172" rx="2.4" ry=".9" fill="#562b55"/><ellipse cx="140" cy="167" rx="2.2" ry=".8" fill="#562b55"/>
+<!-- ORGAN: anatomically suggestive bladder, ureters entering superiorly, urethra exiting inferiorly. -->
+<path d="M225 150 C222 145 221 137 223 131 C225 125 231 123 237 126 C243 123 249 125 251 131 C253 138 251 146 248 151 C245 156 242 159 237 160 C232 159 228 156 225 150 Z" fill="url(#organ-fill)" stroke="#ffe0c6" stroke-width="1.4"/>
+<path d="M228 147 C226 141 226 135 228 131 C230 128 234 128 237 130 C241 128 245 129 247 133 C249 138 247 144 245 148 C243 152 240 155 237 155 C233 154 230 151 228 147 Z" fill="url(#lumen)" stroke="#ffc5ae" stroke-width="1.1"/>
+<path d="M226 128 C225 124 224 121 222 119 M248 128 C249 124 250 121 252 119" fill="none" stroke="#f6b88e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M237 158 L237 170" fill="none" stroke="#f6b88e" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M229 136 C231 133 233 132 235 132" fill="none" stroke="#ffe8ce" stroke-width="1" opacity=".8"/>
+<!-- ORGAN SYSTEM: paired kidneys, collecting hila, ureters, bladder and urethra. -->
+<path d="M315 139 C311 134 312 126 316 122 C321 118 327 121 328 127 C329 132 326 137 322 141 C319 143 317 142 315 139 Z" fill="url(#organ-fill)" stroke="#ffe0c6" stroke-width="1.2"/>
+<path d="M337 139 C341 134 340 126 336 122 C331 118 325 121 324 127 C323 132 326 137 330 141 C333 143 335 142 337 139 Z" fill="url(#organ-fill)" stroke="#ffe0c6" stroke-width="1.2"/>
+<path d="M324 128 C321 129 321 133 324 134 M328 128 C331 129 331 133 328 134" fill="none" stroke="#ffd9ba" stroke-width="1.3"/>
+<path d="M320 138 C319 149 320 156 323 164 M332 138 C333 149 332 156 329 164" fill="none" stroke="#f2b18f" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M323 164 C323 159 329 159 329 164 C329 168 327 171 326 172 C324 170 323 168 323 164 Z" fill="url(#organ-fill)" stroke="#ffe0c6" stroke-width="1"/>
+<path d="M326 171 L326 180" fill="none" stroke="#f2b18f" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M323 163 C324 161 328 161 329 163" fill="none" stroke="#ffd5b8" stroke-width=".9"/>
+<!-- ORGANISM: complete upright human silhouette, with highlighted urinary tract at correct torso/pelvis scale. -->
+<circle cx="414" cy="113" r="7" fill="url(#body-fill)" stroke="#e0f4f4" stroke-width="1.2"/>
+<path d="M407 123 C401 124 398 129 398 136 L400 151 L396 166 L400 168 L405 153 L407 140 L409 157 L409 175 L406 191 L411 193 L415 176 L417 192 L422 193 L420 175 L420 157 L422 140 L424 153 L429 168 L433 166 L429 151 L430 136 C430 129 427 124 421 123 C417 126 411 126 407 123 Z" fill="url(#body-fill)" stroke="#e1f6f5" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M409 136 C411 132 417 132 419 136 L420 152 L418 164 L410 164 L408 152 Z" fill="#27465d" opacity=".85"/>
+<!-- paired renal forms and urinary connections shown on the torso -->
+<path d="M410 143 C408 140 408 137 410 136 C412 135 414 137 414 140 C414 143 412 145 411 145 C410 145 409 144 410 143 Z" fill="#ffae91" stroke="#ffe4ce" stroke-width=".7"/>
+<path d="M418 143 C420 140 420 137 418 136 C416 135 414 137 414 140 C414 143 416 145 417 145 C418 145 419 144 418 143 Z" fill="#ffae91" stroke="#ffe4ce" stroke-width=".7"/>
+<path d="M411 145 L412 151 M417 145 L416 151" stroke="#ffc6a5" stroke-width=".8"/>
+<ellipse cx="414" cy="153" rx="2.4" ry="3.2" fill="#f38f80" stroke="#ffe4ce" stroke-width=".7"/>
+<path d="M414 156 L414 160" stroke="#ffc6a5" stroke-width=".8"/>
+<!-- low-profile optical accents: depth and specimen lighting, not arbitrary decoration -->
+<path d="M46 175 L53 173 M132 166 L141 164 M228 130 L234 127 M315 124 L321 121 M409 129 L414 127" fill="none" stroke="#fff3d5" stroke-width="1" opacity=".75" stroke-linecap="round"/>
+</g>
+<!-- Labels -->
+<text x="240" y="43" text-anchor="middle" fill="#e8fbff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SAN-001 · NIVEAUX D’ORGANISATION</text>
+<text x="70" y="260" text-anchor="middle" fill="#a9f3ec" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Cellule</text>
+<text x="144" y="260" text-anchor="middle" fill="#a9f3ec" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Tissu</text>
+<text x="234" y="260" text-anchor="middle" fill="#ffd4b7" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Organe</text>
+<text x="329" y="260" text-anchor="middle" fill="#ffd4b7" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Système</text>
+<text x="441" y="99" text-anchor="end" fill="#d5f3f1" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Organisme</text>
+</svg>

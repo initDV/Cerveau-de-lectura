@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="4" data-isometric-scene="true">
+<title>SAN-002 · PLANS ANATOMIQUES</title><desc>Une personne en position anatomique se trouve dans trois surfaces translucides orientées différemment : sagittale droite-gauche, frontale avant-arrière et transverse haut-bas.</desc><style>@keyframes travel{to{stroke-dashoffset:-22}}.atlas-motion{animation:travel 5.6s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#d9ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#a8c9ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+ <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".3" stop-color="#e7a18a"/><stop offset=".31" stop-color="#f3c3a4"/><stop offset=".63" stop-color="#c97678"/><stop offset=".64" stop-color="#edb5a1"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+ <radialGradient id="brain"><stop stop-color="#ffd7e5"/><stop offset="1" stop-color="#d77691"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="43" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SAN-002 · PLANS ANATOMIQUES</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="238" rx="190" ry="2.4" fill="#01070c" opacity=".9"/>
+<polygon points="180.0,194.0 240.0,159.4 300.0,194.0 240.0,228.6" fill="url(#teal)" stroke="#d9fbff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="180.0,194.0 240.0,228.6 240.0,238.6 180.0,204.0" fill="url(#blue)" stroke="#d9fbff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="240.0,228.6 300.0,194.0 300.0,204.0 240.0,238.6" fill="url(#purple)" stroke="#d9fbff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><polygon points="174,87 302,78 302,182 174,191" fill="#ffbf68" fill-opacity=".12" stroke="#ffd58c" stroke-width="1.4"/>
+<path d="M302 78 L310 83 L310 187" fill="none" stroke="#ffd58c" stroke-width="1.3" opacity=".8"/>
+<polygon points="232,72 243,68 243,190 232,194" fill="#73dcff" fill-opacity=".3" stroke="#b4f3ff" stroke-width="1.5"/>
+<polygon points="181,137 240,103 299,137 240,171" fill="#ff837a" fill-opacity=".42" stroke="#ffd4c6" stroke-width="1.4" data-iso-face="true" data-iso-orientation="top"/>
+<polygon points="181,137 240,171 240,177 181,143" fill="#c85e68" fill-opacity=".58" stroke="#ffd4c6" stroke-width="1" data-iso-face="true" data-iso-orientation="front"/>
+<polygon points="240,171 299,137 299,143 240,177" fill="#a84c62" fill-opacity=".62" stroke="#ffd4c6" stroke-width="1" data-iso-face="true" data-iso-orientation="side"/>
+<!-- anatomical position, subject facing viewer; the palms and stance follow the standard convention -->
+<circle cx="239" cy="89" r="10" fill="url(#coral)" stroke="#fff0dc" stroke-width="1.2"/>
+<path d="M229 101 C218 102 209 107 206 118 L197 146 L204 149 L215 126 L217 153 L211 190 L222 193 L236 158 L240 193 L251 193 L246 153 L249 126 L260 149 L267 146 L258 118 C255 107 248 102 239 101 Z" fill="url(#coral)" stroke="#fff0dc" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M206 116 L188 143 L181 156 L187 159 L197 147 L215 127 M258 116 L276 143 L283 156 L277 159 L267 147 L249 127" fill="none" stroke="#ffd6bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M187 157 L184 161 M277 157 L280 161" stroke="#ffe8d7" stroke-width="3" stroke-linecap="round"/>
+<path d="M230 107 L239 110 L248 107 M239 111 L239 151" fill="none" stroke="#fff2df" stroke-width="1.1" opacity=".85"/>
+<path d="M72 211 L138 211" fill="none" stroke="#75dfff" stroke-width="2" stroke-dasharray="5 6" class="atlas-motion"/>
+<polygon points="138,207 146,211 138,215" fill="#b4f3ff"/>
+
+</g>
+<text x="105" y="260" text-anchor="middle" fill="#ffd58c" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Frontal</text><text x="240" y="260" text-anchor="middle" fill="#b4f3ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Sagittal</text><text x="375" y="260" text-anchor="middle" fill="#ffc0b2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Transverse</text>
+</svg>

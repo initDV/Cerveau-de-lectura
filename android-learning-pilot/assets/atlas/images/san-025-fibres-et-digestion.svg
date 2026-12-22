@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="8" data-isometric-scene="true"><title>SAN-025 — Fibres et digestion</title><desc>Les fibres alimentaires ne sont pas complètement décomposées par les enzymes humaines; certaines retiennent l'eau ou sont fermentées dans le côlon.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 6s linear infinite}.atlas-motion-off .atlas-motion{animation:none!important}</style><defs>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+<linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+<linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".5" stop-color="#e7a18a"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+<radialGradient id="fruit"><stop stop-color="#ffdc83"/><stop offset="1" stop-color="#de7546"/></radialGradient>
+<radialGradient id="cell"><stop stop-color="#ffe2e9"/><stop offset="1" stop-color="#ca7297"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+<g class="depth-scene" data-safe-bounds="40 24 400 252"><text x="240" y="52" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Fibres et digestion</text><ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/><polygon points="114.0,198.0 164.0,169.1 214.0,198.0 164.0,226.9" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="114.0,198.0 164.0,226.9 164.0,235.9 114.0,207.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="164.0,226.9 214.0,198.0 214.0,207.0 164.0,235.9" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="316.0,198.0 357.0,174.3 398.0,198.0 357.0,221.7" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="316.0,198.0 357.0,221.7 357.0,230.7 316.0,207.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="357.0,221.7 398.0,198.0 398.0,207.0 357.0,230.7" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><!-- large intestine framing the small bowel, shown as a thick haustrated loop -->
+<path d="M87 111 C87 97 100 90 113 94 C127 98 131 111 128 126 L128 148 C128 160 140 165 152 164 L183 164 C195 164 201 155 199 142 L199 114 C199 100 211 94 224 98 C237 102 240 115 237 128 L234 158 C231 177 215 185 196 185 L145 185 C126 185 111 177 110 160 L110 126 C110 116 102 111 96 116 L96 153" fill="none" stroke="#ff9b8d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 108 C96 100 105 101 112 105 M197 107 C205 100 215 102 222 108 M132 174 C141 179 151 179 159 178" fill="none" stroke="#ffd5c4" stroke-width="2"/>
+<!-- zoomed colonic lumen with fibers holding water and commensal microbes -->
+<circle cx="356" cy="126" r="49" fill="#182f43" stroke="#d6f6ff" stroke-width="1.6"/><path d="M315 111 C331 98 344 101 356 111 C367 122 378 116 393 106 M317 131 C333 119 345 126 355 137 C367 148 382 138 396 128 M323 151 C337 141 345 147 355 156 C366 166 382 158 390 149" fill="none" stroke="#ffe39a" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="338" cy="116" r="5" fill="#67ddff"/><circle cx="372" cy="127" r="5" fill="#67ddff"/><circle cx="343" cy="148" r="4" fill="#67ddff"/><circle cx="380" cy="151" r="3.5" fill="#67ddff"/>
+<path d="M326 114 L330 107 M374 132 L380 136 M345 148 L340 155" stroke="#efffff" stroke-width="1.2"/>
+<ellipse cx="331" cy="132" rx="5" ry="3" fill="#a78bcf" stroke="#efe5ff"/><ellipse cx="371" cy="108" rx="5" ry="3" fill="#a78bcf" stroke="#efe5ff"/><ellipse cx="383" cy="142" rx="5" ry="3" fill="#a78bcf" stroke="#efe5ff"/>
+<path d="M244 141 C276 138 291 133 309 129" fill="none" stroke="#a7f1ff" stroke-width="2" stroke-dasharray="4 5" class="atlas-motion"/>
+</g><text x="155" y="259" text-anchor="middle" fill="#ffb7a8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Côlon</text><text x="356" y="259" text-anchor="middle" fill="#ffe39a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Fibres + eau</text></svg>

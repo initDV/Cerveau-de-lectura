@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="6" data-isometric-scene="true">
+<title>SAN-007 — Système endocrinien</title><desc>Des glandes endocrines libèrent des hormones dans le sang; une cellule à récepteur compatible répond au signal circulant.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 5.8s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+ <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+ <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8dc"/><stop offset=".55" stop-color="#e7d9ba"/><stop offset="1" stop-color="#938c83"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".32" stop-color="#e7a18a"/><stop offset=".33" stop-color="#f3c3a4"/><stop offset=".68" stop-color="#c97678"/><stop offset=".69" stop-color="#edb5a1"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+ <radialGradient id="cell"><stop stop-color="#ffdfea"/><stop offset="1" stop-color="#c86f96"/></radialGradient>
+ <radialGradient id="rbc"><stop stop-color="#ffb6ae"/><stop offset=".45" stop-color="#d75563"/><stop offset=".7" stop-color="#a92d4e"/><stop offset="1" stop-color="#ff9e91"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="43" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SAN-007 — Système endocrinien</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/>
+<polygon points="186.0,190.0 236.0,161.1 286.0,190.0 236.0,218.9" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="186.0,190.0 236.0,218.9 236.0,227.9 186.0,199.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="236.0,218.9 286.0,190.0 286.0,199.0 236.0,227.9" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><polygon points="349.0,190.0 384.0,169.8 419.0,190.0 384.0,210.2" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="349.0,190.0 384.0,210.2 384.0,219.2 349.0,199.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="384.0,210.2 419.0,190.0 419.0,199.0 384.0,219.2" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><!-- translucent torso and head orient endocrine structures anatomically -->
+<circle cx="153" cy="80" r="13" fill="url(#skin)" stroke="#fff0dc" stroke-width="1.2"/>
+<path d="M140 96 C126 98 118 108 117 121 L112 170 L125 177 L132 138 L134 207 L174 207 L176 138 L184 177 L197 170 L189 121 C188 108 180 98 166 96 Z" fill="url(#blue)" fill-opacity=".7" stroke="#dffbff" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M152 91 C146 100 145 105 151 108 C157 110 162 104 157 97" fill="#ffd85f" stroke="#fff3b4" stroke-width="1.3"/>
+<!-- recognizable endocrine landmarks: neck thyroid, adrenal caps, pancreas, gonads -->
+<path d="M147 114 C139 110 136 119 141 125 C145 130 151 126 153 123 C155 126 161 130 165 125 C170 119 167 110 159 114 L153 118 Z" fill="#ff9c8e" stroke="#ffe8dc" stroke-width="1.1"/>
+<path d="M137 146 Q143 138 148 145 L145 152 Q139 154 137 146 M158 145 Q164 138 170 146 Q168 154 161 152 Z" fill="#ffd06e" stroke="#fff2c6" stroke-width="1"/>
+<path d="M145 166 C152 159 166 160 173 165 C167 171 153 173 145 169 Z" fill="#ffbd72" stroke="#fff0d8" stroke-width="1"/>
+<circle cx="145" cy="191" r="4" fill="#df98d8" stroke="#fff0ff" stroke-width="1"/><circle cx="164" cy="191" r="4" fill="#df98d8" stroke="#fff0ff" stroke-width="1"/>
+<!-- blood channel curls out of the anatomical map toward a remote tissue -->
+<path d="M185 132 C213 119 216 151 241 150 L318 150 C333 150 340 139 350 132" fill="none" stroke="#ff958c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184 132 C212 119 216 151 241 150 L318 150 C333 150 340 139 350 132" fill="none" stroke="#ffd0bb" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M225 145 L258 145" fill="none" stroke="#fff0d4" stroke-width="2.2" stroke-dasharray="4 6" class="atlas-motion atlas-flow"/>
+<!-- small hormone ligands moving in blood; only the matching target has a receptor -->
+<circle cx="239" cy="138" r="3.4" fill="#ffe36e" stroke="#fff8d2" stroke-width=".8"/><circle cx="281" cy="156" r="3.4" fill="#ffe36e" stroke="#fff8d2" stroke-width=".8"/><circle cx="318" cy="141" r="3.4" fill="#ffe36e" stroke="#fff8d2" stroke-width=".8"/>
+<path d="M357 118 C374 108 400 117 405 134 C410 151 397 168 380 168 C363 168 351 153 355 137 Z" fill="url(#cell)" stroke="#ffe7f0" stroke-width="1.5"/>
+<ellipse cx="379" cy="141" rx="8" ry="6" fill="#783b67" stroke="#ffd8eb" stroke-width="1"/>
+<path d="M354 131 L346 131 L342 125 M354 138 L344 138 L340 144" fill="none" stroke="#ffe36e" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="343" cy="131" r="3" fill="#ffe36e" stroke="#fff8d2" stroke-width=".8"/>
+<path d="M348 188 L382 188" fill="none" stroke="#8be4ff" stroke-width="2" stroke-dasharray="4 5" class="atlas-motion atlas-flow"/>
+
+</g>
+<text x="102" y="260" text-anchor="middle" fill="#ffe39a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Glandes</text><text x="260" y="260" text-anchor="middle" fill="#ffb7a8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Hormones</text><text x="389" y="260" text-anchor="middle" fill="#d6c8ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Cible</text>
+</svg>

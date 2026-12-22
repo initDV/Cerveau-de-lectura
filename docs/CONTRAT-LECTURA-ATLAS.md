@@ -26,7 +26,7 @@ La version, la révision, les SHA attendus, la taille annoncée et la source du 
   "text": "Phrase courante",
   "context": {"before": "Contexte précédent", "after": "Contexte suivant"},
   "locale": "fr",
-  "atlas_sha256": "1b596971797c18a42cf3f40fdbe7c7aa2b183c56b6c332d685fb2f28f8abfe27",
+  "atlas_sha256": "46350dec1b3bc283770d9c16c72d0852c07527ada32ff4efab0fb141fdc63526",
   "limit": 5
 }
 ```
@@ -40,7 +40,7 @@ Le contexte peut être vide. `request_id` est local, aléatoire et non identifia
   "contract_version": "lectura-brain-v1",
   "request_id": "uuid-local",
   "status": "ready",
-  "atlas_sha256": "1b596971797c18a42cf3f40fdbe7c7aa2b183c56b6c332d685fb2f28f8abfe27",
+  "atlas_sha256": "46350dec1b3bc283770d9c16c72d0852c07527ada32ff4efab0fb141fdc63526",
   "index_format": "cerveau-atlas-index-v2",
   "representation": "titre_declencheurs_description",
   "proposals": [
@@ -72,7 +72,7 @@ Les métadonnées Atlas facultatives sont `pitfalls` (alias français de contenu
   "action": "choose",
   "hologram_id": "PLT-009",
   "shown_proposal_ids": ["PLT-009", "INFO-071"],
-  "shown_atlas_sha256": "1b596971797c18a42cf3f40fdbe7c7aa2b183c56b6c332d685fb2f28f8abfe27"
+  "shown_atlas_sha256": "46350dec1b3bc283770d9c16c72d0852c07527ada32ff4efab0fb141fdc63526"
 }
 ```
 
@@ -80,7 +80,7 @@ Valeurs d’`action` : `choose` (ID présent dans Atlas), `none`, `search` (avec
 
 ## Format de l’index embarqué
 
-L’enveloppe d’index est `cerveau-atlas-index-v2`, `representation = titre_declencheurs_description`, vecteurs normalisés de 384 dimensions, calculés localement avec `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (ONNX qint8 ARM64). Métadonnées obligatoires : `atlas_sha256`, `model_sha256`, `tokenizer_version`, `tokenizer_sha256`, `representation`, `cards`. Les cartes incluent au minimum `id`, `title`, `vector`; pour rendre l’UI autonome hors ligne, l’artefact de Lectura doit aussi fournir `image_ref`, `what_is_it`, `when_to_use` ou permettre leur lecture locale depuis Atlas. `pitfalls` et `search_words` y sont des listes facultatives (valeur effective `[]` si absentes). `search_words` sert à la recherche lexicale pleine Atlas; les pièges sont des notes d’aide, pas des labels. Empreinte Atlas/index de référence pour ce bundle : `1b596971797c18a42cf3f40fdbe7c7aa2b183c56b6c332d685fb2f28f8abfe27` (100 fiches CPU, Atlas commit `657c75136f4415d654934968552e0cf03b4e551f`). Le bundle modèle est MiniLM ONNX qint8 ARM64, modèle SHA `783fea82d71a58179b830a4dbd2d58447e640609e98eedf9ffa12622d375a672`, tokenizer SHA `2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8`, révision amont `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`, licence amont Apache-2.0. Les anciens artefacts E5 `model_qint8_avx512_vnni` ne sont pas compatibles Android ARM et ne doivent pas être employés dans ce bundle. Empreintes et procédure détaillées dans `ANDROID-PHONE-BUNDLE.md`. Un mismatch rend l’index inutilisable; ne jamais servir silencieusement un index périmé.
+L’enveloppe d’index est `cerveau-atlas-index-v2`, `representation = titre_declencheurs_description`, vecteurs normalisés de 384 dimensions, calculés localement avec `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (ONNX qint8 ARM64). Métadonnées obligatoires : `atlas_sha256`, `model_sha256`, `tokenizer_version`, `tokenizer_sha256`, `representation`, `cards`. Les cartes incluent au minimum `id`, `title`, `vector`; pour rendre l’UI autonome hors ligne, l’artefact de Lectura doit aussi fournir `image_ref`, `what_is_it`, `when_to_use` ou permettre leur lecture locale depuis Atlas. `pitfalls` et `search_words` y sont des listes facultatives (valeur effective `[]` si absentes). `search_words` sert à la recherche lexicale pleine Atlas; les pièges sont des notes d’aide, pas des labels. Empreinte Atlas/index de référence pour ce bundle : `46350dec1b3bc283770d9c16c72d0852c07527ada32ff4efab0fb141fdc63526` (650 fiches, 10 domaines, Atlas commit `7916078cd269935f45ae24f01568a7aee1b48257`). Le bundle modèle est MiniLM ONNX qint8 ARM64, modèle SHA `783fea82d71a58179b830a4dbd2d58447e640609e98eedf9ffa12622d375a672`, tokenizer SHA `2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8`, révision amont `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`, licence amont Apache-2.0. Les anciens artefacts E5 `model_qint8_avx512_vnni` ne sont pas compatibles Android ARM et ne doivent pas être employés dans ce bundle. Empreintes et procédure détaillées dans `ANDROID-PHONE-BUNDLE.md`. Un mismatch rend l’index inutilisable; ne jamais servir silencieusement un index périmé.
 
 À chaque démarrage/reprise, Lectura/Cerveau compare l’empreinte du pack réellement installé. Si Atlas change, toutes les propositions/caches liés à l’ancien SHA sont invalidés; l’index compatible est régénéré ou importé depuis le pack signé/versionné. En l’absence de modèle installé ou d’index valide, le parcours Lectura demeure fonctionnel et les propositions sont indisponibles. Aucun téléchargement n’est tenté sans action explicite de la personne. Après l’installation du modèle, un changement Atlas invalide les caches et reconstruit l’index localement hors ligne.
 
@@ -108,6 +108,6 @@ Les métriques comparent le modèle initial (cosinus MiniLM seul) au classement 
 
 ## Bundle Android et persistance du reçu
 
-Le bundle téléphone courant épingle MiniLM ONNX qint8 ARM64 depuis la source officielle Apache-2.0. `download_model` doit être déclenché après confirmation explicite et inclure `model_id`, `model_revision`, `model_sha256`, `tokenizer_sha256`, `atlas_index_sha256` et `confirmed_by_user: true`. Le fichier `android-learning-pilot/assets/processor-index-v1.zip` comprend les 100 fiches CPU et leurs SVG du commit Atlas `657c75136f4415d654934968552e0cf03b4e551f`. Voir [`ANDROID-PHONE-BUNDLE.md`](ANDROID-PHONE-BUNDLE.md) pour les dimensions, tailles, hashes et consignes d’intégration.
+Le bundle téléphone courant épingle MiniLM ONNX qint8 ARM64 depuis la source officielle Apache-2.0. `download_model` doit être déclenché après confirmation explicite et inclure `model_id`, `model_revision`, `model_sha256`, `tokenizer_sha256`, `atlas_index_sha256` et `confirmed_by_user: true`. Le fichier `android-learning-pilot/assets/atlas-index-650-v1.zip` comprend les 650 fiches et SVG des dix domaines Atlas du commit `7916078cd269935f45ae24f01568a7aee1b48257`; son SHA-256 ZIP est `d8708d668ff17ad17d76a59d6ea02725538874f53073e48153e8db83c1924206`. Les 216 fiches marquées pièges incertains restent incluses et n’empêchent pas le chargement. Voir [`ANDROID-PHONE-BUNDLE.md`](ANDROID-PHONE-BUNDLE.md) pour les dimensions, tailles, hashes et consignes d’intégration.
 
 Le reçu de proposition est persisté dans SQLite; `request_binding` associe le SHA-256 d’un request ID opaque au cache, sans stocker le texte brut. Lectura peut envoyer le feedback après relance avec ce même request ID uniquement si les hashes Atlas/modèle/tokenizer sont encore ceux du reçu. La migration SQLite 1→2 ajoute ce mapping sans effacer l’historique existant.
