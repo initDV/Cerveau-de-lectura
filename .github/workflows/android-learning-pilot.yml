@@ -52,6 +52,6 @@ jobs:
           path: |
             android-learning-pilot/app/build/outputs/apk/debug/app-debug.apk
             android-learning-pilot/core/build/outputs/aar/core-release.aar
-            android-learning-pilot/assets/processor-index-v1.zip
+            android-learning-pilot/assets/atlas-index-650-v1.zip
           if-no-files-found: error
           retention-days: 30
