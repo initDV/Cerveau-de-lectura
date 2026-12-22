@@ -1,0 +1,35 @@
+# Préflight — 2026-12-17
+
+## Dépôt
+
+`initDV/Cerveau-de-lectura`, branche `arena/468778f3-cerveau-de-lectura`, commit de départ `3b23aad`. Au départ : seul `README.md` (titre), aucun code, donnée, licence ou test. MIT est proposée pour le code ; décision Rak requise. Licence du modèle dépendra du modèle de base et des données.
+
+## Environnement
+
+Python 3.11.2 ; pip 23.0.1 ; espace disque : 21 Go au total, 20 Go disponibles au moment du relevé. Tests d’installation des dépendances lourdes et de leurs tailles : à vérifier ; aucune installation engagée avant cadrage. Le dépôt Lectura est lisible via GitHub. Test HF en attente dans la recherche — aucun accès ne sera présumé.
+
+## Lectura — références figées et audit du banc
+
+Vérification en lecture seule de deux références publiques : `main` = `04abfea49305c4681ddae8ca8f82fbfa5c595e88` ; branche de travail `arena/d2229c4f-lectura` = `e563bbbdea5553ec62842a0e1a7b214bffeb1fd4`. Les cinq classes Java (`HoloPreplanner.java`, `HoloPlan.java`, `HoloTriggers.java`, `HoloMoodGate.java`, `FrameCadence.java`), `tools/preplanificateur/ref.py` et les trois fixtures `attendu.json`, `corpus.json`, `six-passages.txt` sont absents de `main` et présents sur la branche de travail. Référence figée pour l’évaluation : **`e563bbbdea5553ec62842a0e1a7b214bffeb1fd4`**. Le runner refuse tout SHA différent ; ne changer la référence qu’après décision consignée dans `docs/DECISIONS.md`. Le benchmark complet a été lu/exécuté à ce commit : corpus de 29 cas et sortie de référence comparée aux 29 attentes enregistrées. Résultat de reproductibilité : 29/29 sorties exactes et identifiants de fiches identiques aux attendus (accord de fixture, pas annotation humaine/gold, ni mesure indépendante de qualité). Les fixtures et textes restent non vendorizés. Exécution documentée dans `reference/lectura-planificateur/README.md` ; CI épinglée au même SHA.
+
+Les fichiers supplémentaires demandés `docs/DECISIONS-PC.md` et `docs/PARITE-PC-ANDROID.md` ne sont pas présents sur ces deux commits. Le dépôt contient `docs/ARCHITECTURE.md`, `docs/ANDROID_PARITE.md`, `src/modules/atlas/`, `src/modules/humeur.js`, `sentiment.js`, `timeline.js`, ainsi que l’Atlas Android (`android/atlas-hologrammes/{fiches.json,index.json}`).
+
+### Extraction fonctionnelle (commit épinglé)
+
+- `HoloPreplanner.plan(text, installedEntries, gate[, context[, decisions]])` renvoie `Result` (placements, détails de blocs, compteurs candidats/rejets). Un candidat Atlas contient id/titre/termes issus des `declencheurs`. `HoloTriggers` pondère un terme par `ln((N+1)/df)`, seuil relatif `0,55 × ln(N+1)` ; pré-planification : score somme des poids, seuil ou bénéfice du doute à 0,8× seuil avec ≥2 termes non banals ; un terme faible isolé est réservé au choix manuel. Les mots sont normalisés (minuscules/sans accents), le singulier est approximé pour pluriels en -s. Citation et négation proche excluent des accroches.
+- Segmentation par paragraphes (ligne vide), phrases, fenêtres d’au moins 2 500 ms estimées à 14 caractères/s ; espacement minimal 3 000 ms. Sélection d’intervalles non chevauchants maximisant le score ; répétition d’une même fiche pénalisée score/rang d’occurrence.
+- BANAL exact : `ne pas non plus sous entre long air histoire jour temps homme femme tout tous toute toutes tres bien mais donc alors aussi comme encore deja ici lui nous vous eux moins avant apres ainsi meme autre autres chaque quelque quelques rien tant peu beaucoup assez trop beau bon grand petit vrai vraie fait faire etre avoir dire voir aller venir prendre donner mettre passer jamais sans ni guere local table page dynamique programmation`. Ces termes ne peuvent pas suffire seuls.
+- Humeur : en auto, un paragraphe est narratif si la règle de narration le détecte ; il est alors exclu. Le gate marque une phrase émotionnelle avec deux indices émotionnels ou un terme fort exact ; `concentre`, `curieux`, `sceptique`, `neutre` sont NON_GATING. MoodGate Android ignore les moments niés, accepte les émojis avec poids et compte une expression multi-mots en un moment ; divergences documentées par le code face à `ref.py` (qui n’a pas la négation/émojis et compte les mots). Les contextes `auto`, `technique`, `recit` sont pris en charge ; technique force l’expositif, récit le narratif.
+- Décisions manuelles sérialisées dans le projet sous `reglages.decisionsHolo` comme JSON `[{"action":"bloquer|forcer","texte":"…","id":"…"}]`. Limites : 200 décisions, fenêtre 2 000 caractères, id 120 caractères ; entrées invalides ignorées ; dernière décision par texte de fenêtre gagne au chargement. À l’application, forçages avant blocages ; forçage ultérieur remplace un forçage chevauchant plus ancien, sauf conflit de forçages simultanés/occurrences répétées ; un blocage retire candidats chevauchants. Aucun choix générique de « récent avant ancien » pour tous types de décisions n’est établi au-delà de cette règle.
+- `MainActivity.signature(...)` agrège texte, mode silencieux, fichiers/audio, moteur, voix, id hologramme, paramètres voix/progression, contexte OLO et `decisionsKey`. Elle ne contient pas de version de modèle, car ce planificateur n’est pas encore un modèle séparé.
+- `HoloPlan` convertit les intervalles de texte en fenêtres temporelles selon les segments parlés, vérifie installation, impose 2 500 ms minimum et délai par fiche ; fenêtres consultées par `at(ms)`. `FrameCadence` règle la cadence d’image/gouvernance thermique, sans relation avec la sémantique de placement.
+
+ONNX Runtime embarqué sur PC/Web/Android, versions, opérateurs et limites : non confirmé. Le dépôt présente au moins une configuration liée à `linux/voice/onnx-runtime.cmake` et un script Android `android/fetch-voice-runtimes.sh`, mais cela ne prouve ni l’usage PC/Web du même runtime ni sa compatibilité pour ce cerveau. Taille de l’application et marge sous 500 Mo : non mesurée ; dépôt Lectura complet cloné = 313 Mo, ce n’est pas la taille de l’application.
+
+### Complément après inspection des configurations
+
+- Linux PC : `linux/voice/onnx-runtime.cmake` fixe ONNX Runtime **1.24.3** CPU via wheel manylinux x86_64 ; son commentaire précise que seule la bibliothèque C partagée est employée. C’est une dépendance liée à Siwis/voix, pas preuve d’intégration pour le juge ni prise en charge de toutes architectures.
+- Android : `android/fetch-voice-runtimes.sh` récupère Sherpa-ONNX statique **2.0.1** (AAR contrôlé par SHA-256), qui embarque son runtime ONNX. Le script ne révèle pas indépendamment la version ONNX exacte ni l’ensemble des opérateurs.
+- Web : aucun runtime ONNX Web ni version n’a été trouvé dans l’inspection ciblée ; non confirmé.
+- Le guide d’architecture note que la vérification Android sans signature ne télécharge pas les runtimes vocaux optionnels ; les workflows signés font d’autres vérifications. Les opérateurs requis par un futur modèle, performances et taille intégrée sont à vérifier par prototype réel sur les trois plateformes.
+- Le dépôt Lectura cloné fait 313 Mo, dont ressources/dépôt ; cela ne mesure pas l’installeur/application. Taille installée et marge sous le plafond de 500 Mo restent à mesurer.

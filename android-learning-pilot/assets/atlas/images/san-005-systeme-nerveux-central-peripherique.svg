@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="4" data-isometric-scene="true">
+<title>SAN-005 · SNC ET SNP</title><desc>Le cerveau et la moelle épinière forment le système nerveux central protégé; les nerfs périphériques relient ce noyau au tronc et aux membres.</desc><style>@keyframes travel{to{stroke-dashoffset:-22}}.atlas-motion{animation:travel 5.6s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#d9ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#a8c9ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+ <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".3" stop-color="#e7a18a"/><stop offset=".31" stop-color="#f3c3a4"/><stop offset=".63" stop-color="#c97678"/><stop offset=".64" stop-color="#edb5a1"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+ <radialGradient id="brain"><stop stop-color="#ffd7e5"/><stop offset="1" stop-color="#d77691"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="43" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SAN-005 · SNC ET SNP</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="238" rx="190" ry="2.4" fill="#01070c" opacity=".9"/>
+<polygon points="185.0,195.0 240.0,163.2 295.0,195.0 240.0,226.8" fill="url(#teal)" stroke="#d9fbff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="185.0,195.0 240.0,226.8 240.0,236.8 185.0,205.0" fill="url(#blue)" stroke="#d9fbff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="240.0,226.8 295.0,195.0 295.0,205.0 240.0,236.8" fill="url(#purple)" stroke="#d9fbff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><circle cx="240" cy="82" r="17" fill="url(#skin)" stroke="#fff1de" stroke-width="1.4"/>
+<path d="M224 101 C208 103 196 111 193 128 L182 171 L194 176 L208 143 L211 173 L204 199 L219 202 L239 162 L260 202 L275 199 L268 173 L271 143 L286 176 L298 171 L287 128 C284 111 272 103 256 101 Z" fill="url(#blue)" stroke="#e8fbff" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M216 112 L191 141 L173 174 L180 179 L205 154 L221 133 M264 112 L289 141 L307 174 L300 179 L275 154 L259 133" fill="none" stroke="#b4d5ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- protective skull/vertebral column around the bright central nervous axis -->
+<path d="M227 80 C228 69 237 64 246 67 C255 70 258 79 254 88 C249 98 234 98 229 90 Z" fill="none" stroke="#ffe7ce" stroke-width="2.1"/>
+<path d="M240 94 C236 108 239 122 240 138 L240 183" fill="none" stroke="#ff837a" stroke-width="5" stroke-linecap="round"/>
+<path d="M235 105 L245 105 M235 115 L245 115 M235 125 L245 125 M235 135 L245 135 M235 145 L245 145 M235 155 L245 155 M235 165 L245 165 M235 175 L245 175" stroke="#ffe4cd" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M229 78 C231 69 240 66 247 71 C253 74 253 82 248 87 C243 91 237 90 232 86 Z" fill="url(#brain)" stroke="#fff0e2" stroke-width="1.1"/>
+<path d="M239 78 C243 75 246 77 248 80 M237 84 C241 81 245 83 247 86" fill="none" stroke="#ffe0ed" stroke-width="1.2"/>
+<!-- peripheral sensory and motor bundles branch beyond the protected CNS -->
+<path d="M239 112 C223 119 217 132 209 145 L185 171 M241 113 C257 119 264 134 272 146 L295 171 M239 137 C224 148 222 164 218 187 L216 197 M241 138 C255 150 258 166 264 188 L269 198" fill="none" stroke="#7fe4ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M213 143 L204 135 M270 145 L279 137 M220 183 L210 180 M263 183 L273 180" fill="none" stroke="#b9f5ff" stroke-width="1.4"/>
+<!-- small isometric cranial/vertebral guard accent, visibly enclosing rather than replacing the CNS -->
+<polygon points="214,93 228,85 242,93 228,101" fill="#a9ddff" stroke="#edfbff" stroke-width="1" opacity=".78" data-iso-face="true" data-iso-orientation="top"/>
+<polygon points="214,93 228,101 228,106 214,98" fill="#457da0" stroke="#edfbff" stroke-width=".8" opacity=".84" data-iso-face="true" data-iso-orientation="front"/>
+<polygon points="228,101 242,93 242,98 228,106" fill="#315a81" stroke="#edfbff" stroke-width=".8" opacity=".9" data-iso-face="true" data-iso-orientation="side"/>
+<path d="M74 215 L111 215" fill="none" stroke="#7fe4ff" stroke-width="2" stroke-dasharray="4 5" class="atlas-motion"/>
+
+</g>
+<text x="156" y="260" text-anchor="middle" fill="#ffb1a6" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SNC</text><text x="325" y="260" text-anchor="middle" fill="#a7efff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SNP</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Annotation du jeu d’or Cerveau v1",
+  "type": "object",
+  "required": ["schema_version", "text", "context_mode", "candidates", "decision", "reason_code", "source", "annotator", "date", "split"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "text": {"type": "string", "minLength": 1},
+    "context_mode": {"enum": ["auto", "technique", "recit"]},
+    "candidates": {"type": "array"},
+    "decision": {"type": "object"},
+    "reason_code": {"type": "string"},
+    "source": {"type": "object", "required": ["kind", "license"], "properties": {"kind": {"const": "gold"}, "license": {"type": "string"}}},
+    "annotator": {"type": "string"},
+    "date": {"type": "string", "format": "date"},
+    "split": {"const": "gold"}
+  },
+  "additionalProperties": true
+}

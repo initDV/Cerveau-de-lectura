@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="6" data-isometric-scene="true">
+<title>SAN-010 — Sang et ses composants</title><desc>Le plasma est le milieu fluide des globules rouges, des globules blancs et des fragments cellulaires que sont les plaquettes.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 5.8s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+ <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+ <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8dc"/><stop offset=".55" stop-color="#e7d9ba"/><stop offset="1" stop-color="#938c83"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".32" stop-color="#e7a18a"/><stop offset=".33" stop-color="#f3c3a4"/><stop offset=".68" stop-color="#c97678"/><stop offset=".69" stop-color="#edb5a1"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+ <radialGradient id="cell"><stop stop-color="#ffdfea"/><stop offset="1" stop-color="#c86f96"/></radialGradient>
+ <radialGradient id="rbc"><stop stop-color="#ffb6ae"/><stop offset=".45" stop-color="#d75563"/><stop offset=".7" stop-color="#a92d4e"/><stop offset="1" stop-color="#ff9e91"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="43" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SAN-010 — Sang et ses composants</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/>
+<polygon points="200.0,194.0 245.0,168.0 290.0,194.0 245.0,220.0" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="200.0,194.0 245.0,220.0 245.0,229.0 200.0,203.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="245.0,220.0 290.0,194.0 290.0,203.0 245.0,229.0" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><polygon points="340.0,194.0 375.0,173.8 410.0,194.0 375.0,214.2" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="340.0,194.0 375.0,214.2 375.0,223.2 340.0,203.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="375.0,214.2 410.0,194.0 410.0,203.0 375.0,223.2" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><!-- tilted specimen tube with rounded glass wall, cap and separated contents -->
+<path d="M166 83 L166 180 C166 196 182 205 199 205 C216 205 232 196 232 180 L232 83 Z" fill="#dffaff" fill-opacity=".12" stroke="#e4fbff" stroke-width="2.2"/>
+<path d="M170 84 L170 143 L228 143 L228 84 Z" fill="#ffd982" fill-opacity=".94" stroke="#fff0c3" stroke-width=".8"/>
+<path d="M170 146 L228 146 L228 151 L170 151 Z" fill="#fff4d5" stroke="#fffdf1" stroke-width=".8"/>
+<path d="M170 154 L170 180 C170 193 182 200 199 200 C216 200 228 193 228 180 L228 154 Z" fill="#c8435c" stroke="#ffb2a5" stroke-width=".8"/>
+<path d="M160 77 L238 77 L238 87 Q199 94 160 87 Z" fill="url(#purple)" stroke="#eaf6ff" stroke-width="1.4"/>
+<path d="M177 95 L177 137 M221 95 L221 137" stroke="#fff8df" stroke-width="1.2" opacity=".75"/>
+<path d="M178 120 L220 120" stroke="#fff0c3" stroke-width="1.6" stroke-dasharray="3 5" class="atlas-motion atlas-flow"/>
+<!-- centrifuge rotor gives the sample a clear laboratory context without implying a test result -->
+<path d="M144 205 Q199 225 254 205 L264 214 Q199 239 134 214 Z" fill="url(#blue)" stroke="#dffaff" stroke-width="1.2"/>
+<!-- magnifier window floats beside tube and enlarges representative elements in plasma -->
+<circle cx="335" cy="131" r="61" fill="#0c1a2a" fill-opacity=".85" stroke="#a7f1ff" stroke-width="2.2"/>
+<path d="M378 174 L414 210" stroke="#a7f1ff" stroke-width="10" stroke-linecap="round"/>
+<path d="M378 174 L414 210" stroke="#e6fdff" stroke-width="2" stroke-linecap="round"/>
+<!-- biconcave red cell, nucleated leukocyte, and tiny platelet fragments -->
+<ellipse cx="311" cy="123" rx="21" ry="14" fill="url(#rbc)" stroke="#ffc6bb" stroke-width="1.3"/>
+<ellipse cx="311" cy="123" rx="8" ry="5" fill="#ffcac2" opacity=".9"/>
+<path d="M344 104 C354 96 369 103 370 114 C373 124 366 133 354 132 C343 130 337 114 344 104 Z" fill="url(#cell)" stroke="#fff0f2" stroke-width="1.2"/>
+<path d="M346 110 C350 105 358 107 360 112 C364 118 357 124 351 122 C345 121 343 115 346 110 Z" fill="#743d69"/>
+<path d="M326 151 L332 147 L336 153 L331 158 Z M352 151 L358 148 L362 153 L357 157 Z M371 138 L376 136 L378 141 L373 144 Z" fill="#ffe6a0" stroke="#fff6d5" stroke-width=".8"/>
+<path d="M233 127 C258 115 270 115 280 119" fill="none" stroke="#a7f1ff" stroke-width="1.8" stroke-dasharray="4 5"/>
+
+</g>
+<text x="145" y="260" text-anchor="middle" fill="#ffe39a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Plasma</text><text x="337" y="260" text-anchor="middle" fill="#a7f1ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Éléments figurés</text>
+</svg>

@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="15">
+<title>CPU-042 — SMT et partage des ressources</title><desc>Deux contextes de threads alimentent un cœur physique et partagent des unités d'exécution.</desc><defs>
+<linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5ffff" /><stop offset=".45" stop-color="#38d7df" /><stop offset="1" stop-color="#176278" /></linearGradient>
+<linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#235b65" /><stop offset="1" stop-color="#071822" /></linearGradient>
+<filter id="cpu-042-smt-threads-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="cpu-042-smt-threads-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="depth-cpu-042-smt-threads-1" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#366d71" /><stop offset="48%" stop-color="#01070c" /><stop offset="100%" stop-color="#01080d" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-3" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#376d73" /><stop offset="48%" stop-color="#071720" /><stop offset="100%" stop-color="#06131c" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-4" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#081b24" /><stop offset="100%" stop-color="#06151d" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-11" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#446d73" /><stop offset="48%" stop-color="#0a2731" /><stop offset="100%" stop-color="#081f28" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-12" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#071d27" /><stop offset="100%" stop-color="#05161f" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-13" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-14" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#55bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-42" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3b717a" /><stop offset="48%" stop-color="#0b202b" /><stop offset="100%" stop-color="#081a24" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-65" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3b717a" /><stop offset="48%" stop-color="#0b202b" /><stop offset="100%" stop-color="#081a24" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-88" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#45737a" /><stop offset="48%" stop-color="#0c303c" /><stop offset="100%" stop-color="#092530" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-89" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#45737a" /><stop offset="48%" stop-color="#0c303c" /><stop offset="100%" stop-color="#092530" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-90" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0b2d39" /><stop offset="100%" stop-color="#08202a" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-95" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0b2d39" /><stop offset="100%" stop-color="#08202a" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-100" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0b2d39" /><stop offset="100%" stop-color="#08202a" /></linearGradient><linearGradient id="depth-cpu-042-smt-threads-105" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0b2d39" /><stop offset="100%" stop-color="#08202a" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#55dce8" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#55dce8" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#178da8" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#178da8" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#178da8" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes flow{from{stroke-dashoffset:0;opacity:.32}50%{opacity:1}to{stroke-dashoffset:-32;opacity:.42}}
+@keyframes bit{0%{transform:translateX(0);opacity:0}12%{opacity:1}82%{transform:translateX(82px);opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes result{0%,65%{opacity:.16}82%,100%{opacity:1}}
+@keyframes gentle-parallax{0%,100%{transform:translateY(0px)}50%{transform:translateY(-1.5px)}}
+.atlas-motion{animation:flow 2s linear infinite}
+.atlas-motion.parallax{animation:gentle-parallax 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.bit{animation:bit 2.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.result{animation:result 2.5s ease-in-out infinite}
+.atlas-motion-off .atlas-motion{animation:none!important}
+</style>
+<g class="depth-scene" data-safe-bounds="46.000 70.120 388.000 170.760" transform="translate(-2.5000 -1.6198) scale(1.0104)"><ellipse cx="240" cy="235" rx="140" ry="5" fill="url(#depth-cpu-042-smt-threads-1)" opacity=".72" class="depth-ground-shadow" filter="url(#cpu-042-smt-threads-soft-shadow)" />
+<g class="atlas-motion parallax" data-safe-bounds="42 32 396 234"><polygon points="48,218 355,218 432,173 125,173" fill="url(#board)" stroke="#39828d" stroke-width="1.8" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<polygon points="48,218 355,218 355,229 48,229" fill="url(#depth-cpu-042-smt-threads-3)" stroke="#306d78" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<polygon points="355,218 432,173 432,184 355,229" fill="url(#depth-cpu-042-smt-threads-4)" stroke="#306d78" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<path d="M 69 215 L 115 190 L 150 190" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 220 L 115 195 L 150 195" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 225 L 115 200 L 150 200" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 230 L 115 205 L 150 205" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 235 L 115 210 L 150 210" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 240 L 115 215 L 150 215" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<polygon points="148,174.32 332,174.32 365.12,154.08 181.12,154.08" fill="url(#depth-cpu-042-smt-threads-11)" stroke="#55e7ec" stroke-width="1.8" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<polygon points="332,132 365.12,111.76 365.12,154.08 332,174.32" fill="url(#depth-cpu-042-smt-threads-12)" stroke="#55e7ec" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<polygon points="148,132 332,132 332,174.32 148,174.32" fill="url(#depth-cpu-042-smt-threads-13)" stroke="#55e7ec" stroke-width="1.8" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<polygon points="148,132 332,132 365.12,111.76 181.12,111.76" fill="url(#depth-cpu-042-smt-threads-14)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<polygon points="188.48,123.72 291.52,123.72 308.08,113.6 205.04,113.6" fill="url(#die)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<line x1="206.88" y1="120.96" x2="210.56" y2="116.636" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="232.64" y1="120.96" x2="236.32" y2="116.636" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="258.4" y1="120.96" x2="262.08" y2="116.636" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="284.16" y1="120.96" x2="287.84" y2="116.636" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<rect x="156.28" y="165.12" width="10.12" height="7.36" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="176.888" y="165.12" width="10.12" height="7.36" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="197.496" y="165.12" width="10.12" height="7.36" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="218.104" y="165.12" width="10.12" height="7.36" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="238.712" y="165.12" width="10.12" height="7.36" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="259.32" y="165.12" width="10.12" height="7.36" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="279.928" y="165.12" width="10.12" height="7.36" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="300.536" y="165.12" width="10.12" height="7.36" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="321.144" y="165.12" width="10.12" height="7.36" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<circle cx="343.04" cy="165.12" r="2.944" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="343.04" cy="151.32" r="2.944" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="343.04" cy="137.52" r="2.944" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="343.04" cy="123.72" r="2.944" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="343.04" cy="109.92" r="2.944" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="343.04" cy="96.12" r="2.944" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<polygon points="166.4,104.4 175.968,104.4 182.592,100.352 173.024,100.352" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="185.72,104.4 195.288,104.4 201.912,100.352 192.344,100.352" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="205.04,104.4 214.608,104.4 221.232,100.352 211.664,100.352" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="224.36,104.4 233.928,104.4 240.552,100.352 230.984,100.352" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="243.68,104.4 253.248,104.4 259.872,100.352 250.304,100.352" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="263,104.4 272.568,104.4 279.192,100.352 269.624,100.352" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<polygon points="282.32,104.4 291.888,104.4 298.512,100.352 288.944,100.352" fill="#8beef2" stroke="#e8fcff" stroke-width="1.15" opacity="0.96" />
+<rect x="50" y="71" width="118" height="25" rx="5" fill="url(#depth-cpu-042-smt-threads-42)" stroke="#69a7ff" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<rect x="59" y="77" width="15" height="13" rx="2" fill="#123744" stroke="#69a7ff" stroke-width="1.15" opacity="1" />
+<rect x="62" y="80" width="4" height="7" rx="1" fill="#ffc36b" stroke="none" stroke-width="0" opacity="1" />
+<rect x="68" y="80" width="3" height="7" rx="1" fill="#55e7ec" stroke="none" stroke-width="0" opacity="1" />
+<rect x="79" y="77" width="15" height="13" rx="2" fill="#123744" stroke="#69a7ff" stroke-width="1.15" opacity="1" />
+<rect x="82" y="80" width="4" height="7" rx="1" fill="#55e7ec" stroke="none" stroke-width="0" opacity="1" />
+<rect x="88" y="80" width="3" height="7" rx="1" fill="#ffc36b" stroke="none" stroke-width="0" opacity="1" />
+<rect x="99" y="77" width="15" height="13" rx="2" fill="#123744" stroke="#69a7ff" stroke-width="1.15" opacity="1" />
+<rect x="102" y="80" width="4" height="7" rx="1" fill="#88efbd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="108" y="80" width="3" height="7" rx="1" fill="#69a7ff" stroke="none" stroke-width="0" opacity="1" />
+<rect x="119" y="77" width="15" height="13" rx="2" fill="#123744" stroke="#69a7ff" stroke-width="1.15" opacity="1" />
+<rect x="122" y="80" width="4" height="7" rx="1" fill="#ff78bd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="128" y="80" width="3" height="7" rx="1" fill="#88efbd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="139" y="77" width="15" height="13" rx="2" fill="#123744" stroke="#69a7ff" stroke-width="1.15" opacity="1" />
+<rect x="142" y="80" width="4" height="7" rx="1" fill="#69a7ff" stroke="none" stroke-width="0" opacity="1" />
+<rect x="148" y="80" width="3" height="7" rx="1" fill="#ff78bd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="61" y="102" width="14" height="11" rx="2" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="81" y="102" width="14" height="11" rx="2" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="101" y="102" width="14" height="11" rx="2" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="121" y="102" width="14" height="11" rx="2" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<path d="M 168 84 L 192 84 L 207 143" fill="none" stroke="#69a7ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="168" cy="84" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="207" cy="143" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<rect x="50" y="105" width="118" height="25" rx="5" fill="url(#depth-cpu-042-smt-threads-65)" stroke="#ff78bd" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<rect x="59" y="111" width="15" height="13" rx="2" fill="#123744" stroke="#ff78bd" stroke-width="1.15" opacity="1" />
+<rect x="62" y="114" width="4" height="7" rx="1" fill="#55e7ec" stroke="none" stroke-width="0" opacity="1" />
+<rect x="68" y="114" width="3" height="7" rx="1" fill="#69a7ff" stroke="none" stroke-width="0" opacity="1" />
+<rect x="79" y="111" width="15" height="13" rx="2" fill="#123744" stroke="#ff78bd" stroke-width="1.15" opacity="1" />
+<rect x="82" y="114" width="4" height="7" rx="1" fill="#88efbd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="88" y="114" width="3" height="7" rx="1" fill="#88efbd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="99" y="111" width="15" height="13" rx="2" fill="#123744" stroke="#ff78bd" stroke-width="1.15" opacity="1" />
+<rect x="102" y="114" width="4" height="7" rx="1" fill="#ff78bd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="108" y="114" width="3" height="7" rx="1" fill="#ff78bd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="119" y="111" width="15" height="13" rx="2" fill="#123744" stroke="#ff78bd" stroke-width="1.15" opacity="1" />
+<rect x="122" y="114" width="4" height="7" rx="1" fill="#69a7ff" stroke="none" stroke-width="0" opacity="1" />
+<rect x="128" y="114" width="3" height="7" rx="1" fill="#55e7ec" stroke="none" stroke-width="0" opacity="1" />
+<rect x="139" y="111" width="15" height="13" rx="2" fill="#123744" stroke="#ff78bd" stroke-width="1.15" opacity="1" />
+<rect x="142" y="114" width="4" height="7" rx="1" fill="#ffc36b" stroke="none" stroke-width="0" opacity="1" />
+<rect x="148" y="114" width="3" height="7" rx="1" fill="#ffc36b" stroke="none" stroke-width="0" opacity="1" />
+<rect x="61" y="136" width="14" height="11" rx="2" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="81" y="136" width="14" height="11" rx="2" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="101" y="136" width="14" height="11" rx="2" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<rect x="121" y="136" width="14" height="11" rx="2" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<path d="M 168 118 L 192 118 L 207 160" fill="none" stroke="#ff78bd" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="168" cy="118" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="207" cy="160" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<rect x="201" y="151" width="78" height="18" rx="4" fill="url(#depth-cpu-042-smt-threads-88)" stroke="#ffc36b" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<rect x="201" y="178" width="78" height="18" rx="4" fill="url(#depth-cpu-042-smt-threads-89)" stroke="#55e7ec" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<rect x="167" y="137" width="28" height="25" rx="3" fill="url(#depth-cpu-042-smt-threads-90)" stroke="#69a7ff" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<rect x="171" y="141" width="20" height="6" rx="1" fill="#55e7ec" stroke="#256d82" stroke-width="1.65" opacity="1" />
+<rect x="171" y="151" width="5" height="7" rx="1" fill="#ffc36b" stroke="none" stroke-width="0" opacity="1" />
+<rect x="178" y="151" width="5" height="7" rx="1" fill="#55e7ec" stroke="none" stroke-width="0" opacity="1" />
+<rect x="185" y="151" width="5" height="7" rx="1" fill="#ff78bd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="202" y="137" width="28" height="25" rx="3" fill="url(#depth-cpu-042-smt-threads-95)" stroke="#ffc36b" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<rect x="206" y="141" width="20" height="6" rx="1" fill="#ffc36b" stroke="#256d82" stroke-width="1.65" opacity="1" />
+<rect x="206" y="151" width="5" height="7" rx="1" fill="#55e7ec" stroke="none" stroke-width="0" opacity="1" />
+<rect x="213" y="151" width="5" height="7" rx="1" fill="#ff78bd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="220" y="151" width="5" height="7" rx="1" fill="#ffc36b" stroke="none" stroke-width="0" opacity="1" />
+<rect x="237" y="137" width="28" height="25" rx="3" fill="url(#depth-cpu-042-smt-threads-100)" stroke="#55e7ec" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<rect x="241" y="141" width="20" height="6" rx="1" fill="#69a7ff" stroke="#256d82" stroke-width="1.65" opacity="1" />
+<rect x="241" y="151" width="5" height="7" rx="1" fill="#ff78bd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="248" y="151" width="5" height="7" rx="1" fill="#ffc36b" stroke="none" stroke-width="0" opacity="1" />
+<rect x="255" y="151" width="5" height="7" rx="1" fill="#55e7ec" stroke="none" stroke-width="0" opacity="1" />
+<rect x="272" y="137" width="28" height="25" rx="3" fill="url(#depth-cpu-042-smt-threads-105)" stroke="#ff78bd" stroke-width="1.65" opacity="1" filter="url(#cpu-042-smt-threads-edge-glow)" class="depth-emphasis" />
+<rect x="276" y="141" width="20" height="6" rx="1" fill="#88efbd" stroke="#256d82" stroke-width="1.65" opacity="1" />
+<rect x="276" y="151" width="5" height="7" rx="1" fill="#ffc36b" stroke="none" stroke-width="0" opacity="1" />
+<rect x="283" y="151" width="5" height="7" rx="1" fill="#55e7ec" stroke="none" stroke-width="0" opacity="1" />
+<rect x="290" y="151" width="5" height="7" rx="1" fill="#ff78bd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="207" y="183" width="12" height="8" rx="1" fill="#69a7ff" stroke="#256d82" stroke-width="1.15" opacity="1" />
+<rect x="210" y="185" width="6" height="4" rx="0.6" fill="#55e7ec" stroke="none" stroke-width="0" opacity="1" />
+<rect x="224" y="183" width="12" height="8" rx="1" fill="#ffc36b" stroke="#256d82" stroke-width="1.15" opacity="1" />
+<rect x="227" y="185" width="6" height="4" rx="0.6" fill="#ff78bd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="241" y="183" width="12" height="8" rx="1" fill="#55e7ec" stroke="#256d82" stroke-width="1.15" opacity="1" />
+<rect x="244" y="185" width="6" height="4" rx="0.6" fill="#ffc36b" stroke="none" stroke-width="0" opacity="1" />
+<rect x="258" y="183" width="12" height="8" rx="1" fill="#ff78bd" stroke="#256d82" stroke-width="1.15" opacity="1" />
+<rect x="261" y="185" width="6" height="4" rx="0.6" fill="#88efbd" stroke="none" stroke-width="0" opacity="1" />
+<circle cx="213" cy="160" r="3.5" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="1" class="atlas-motion bit" /></g>
+</g><text x="240.000" y="46.400" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#e8fcff" stroke="#06141d" stroke-width="2" paint-order="stroke">SMT</text>
+<text x="145.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#69a7ff" stroke="#06141d" stroke-width="2" paint-order="stroke">Deux threads</text>
+<text x="335.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#ffc36b" stroke="#06141d" stroke-width="2" paint-order="stroke">Un cœur partagé</text></svg>

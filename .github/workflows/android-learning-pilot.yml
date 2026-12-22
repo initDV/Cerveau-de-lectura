@@ -1,0 +1,57 @@
+name: Android Cerveau core
+
+on:
+  push:
+    paths:
+      - "android-learning-pilot/**"
+      - ".github/workflows/android-learning-pilot.yml"
+  pull_request:
+    paths:
+      - "android-learning-pilot/**"
+      - ".github/workflows/android-learning-pilot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Use runner Android SDK
+        run: |
+          echo "ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> "$GITHUB_ENV"
+          echo "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+      - name: Install Android SDK packages
+        run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Test Kotlin core and compile Android modules
+        working-directory: android-learning-pilot
+        shell: bash
+        run: |
+          set +e
+          gradle --no-daemon :core:testDebugUnitTest :core:assembleRelease :app:assembleDebug --stacktrace > /tmp/core-gradle.log 2>&1
+          result=$?
+          tail -n 60 /tmp/core-gradle.log >> "$GITHUB_STEP_SUMMARY"
+          if [[ $result -ne 0 ]]; then
+            detail=$(grep -E '(^e: |^\* What went wrong:|^> |^Execution failed|^FAILURE:)' /tmp/core-gradle.log | tail -n 8 | tr '\n' ' ')
+            echo "::error title=Android core build diagnostic::$detail"
+            tail -n 60 /tmp/core-gradle.log
+          fi
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cerveau-android-phone-package
+          path: |
+            android-learning-pilot/app/build/outputs/apk/debug/app-debug.apk
+            android-learning-pilot/core/build/outputs/aar/core-release.aar
+            android-learning-pilot/assets/atlas-index-650-v1.zip
+          if-no-files-found: error
+          retention-days: 30

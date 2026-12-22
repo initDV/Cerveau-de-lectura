@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="8" data-isometric-scene="true"><title>SAN-026 — Sommeil et rythmes circadiens</title><desc>La lumière peut synchroniser l'horloge circadienne centrale et contribuer au calendrier veille-sommeil; les rythmes varient selon les personnes.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 6s linear infinite}.atlas-motion-off .atlas-motion{animation:none!important}</style><defs>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+<linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+<linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".5" stop-color="#e7a18a"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+<radialGradient id="fruit"><stop stop-color="#ffdc83"/><stop offset="1" stop-color="#de7546"/></radialGradient>
+<radialGradient id="cell"><stop stop-color="#ffe2e9"/><stop offset="1" stop-color="#ca7297"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+<g class="depth-scene" data-safe-bounds="40 24 400 252"><text x="240" y="52" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Rythmes circadiens</text><ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/><polygon points="117.0,198.0 166.0,169.7 215.0,198.0 166.0,226.3" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="117.0,198.0 166.0,226.3 166.0,235.3 117.0,207.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="166.0,226.3 215.0,198.0 215.0,207.0 166.0,235.3" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="308.0,198.0 354.0,171.4 400.0,198.0 354.0,224.6" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="308.0,198.0 354.0,224.6 354.0,233.6 308.0,207.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="354.0,224.6 400.0,198.0 400.0,207.0 354.0,233.6" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><!-- raised day-night dial with luminous and dark halves -->
+<circle cx="121" cy="132" r="50" fill="#172b48" stroke="#d8edff" stroke-width="2"/><path d="M121 82 C149 82 171 104 171 132 C171 160 149 182 121 182 Z" fill="#e6a851" opacity=".88"/><path d="M121 82 C93 82 71 104 71 132 C71 160 93 182 121 182 Z" fill="#415c94" opacity=".93"/>
+<circle cx="121" cy="132" r="7" fill="#f6ffff" stroke="#fff"/><path d="M121 132 L146 111 M121 132 L101 99" stroke="#f7ffff" stroke-width="2" stroke-linecap="round"/>
+<circle cx="148" cy="104" r="11" fill="#ffdc72" stroke="#fff3bb"/><path d="M148 87 L148 81 M148 127 L148 121 M131 104 L125 104 M171 104 L165 104" stroke="#fff1be" stroke-width="1.5"/>
+<path d="M95 157 C106 143 123 144 134 158 C123 168 106 169 95 157Z" fill="#b5caff" stroke="#e8eeff"/><circle cx="119" cy="156" r="7" fill="#42578b"/>
+<!-- head profile and eye carry light signal toward suprachiasmatic region -->
+<path d="M232 106 C232 88 248 80 265 86 C281 92 285 108 278 122 L269 130 L269 159 L243 160 L239 137 C233 130 231 119 232 106Z" fill="url(#skin)" stroke="#ffe4d6" stroke-width="1.4"/>
+<path d="M234 107 C240 101 248 101 254 105 C248 111 240 111 234 107Z" fill="#eaffff" stroke="#8ee3f2" stroke-width="1.2"/><circle cx="245" cy="106" r="3" fill="#253b5b"/>
+<path d="M225 105 L196 105 M225 110 L197 116" stroke="#ffe39a" stroke-width="2" stroke-dasharray="3 5"/>
+<!-- brain cutaway: tiny central clock sits above crossing optic pathways -->
+<path d="M248 92 C255 83 270 88 272 100 C274 111 265 117 255 112 C248 108 246 100 248 92Z" fill="#d4b5dd" stroke="#fff0ff" stroke-width="1"/>
+<circle cx="259" cy="101" r="4" fill="#ffe39a" stroke="#fff7d4" stroke-width="1"/>
+<path d="M246 119 C265 119 275 126 286 139 C296 151 311 154 325 146" fill="none" stroke="#b6d2ff" stroke-width="3" stroke-dasharray="4 5" class="atlas-motion"/>
+<path d="M325 146 C337 134 345 124 356 117" fill="none" stroke="#a7f1ff" stroke-width="2" stroke-dasharray="3 5"/>
+<path d="M380 105 C391 117 390 136 379 145 C368 136 368 117 380 105Z" fill="#b6d2ff" stroke="#f0f3ff" stroke-width="1.2"/><circle cx="378" cy="125" r="3" fill="#eaffff"/>
+</g><text x="121" y="259" text-anchor="middle" fill="#ffe39a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Jour / nuit</text><text x="235" y="259" text-anchor="middle" fill="#d8c3e4" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Horloge</text><text x="377" y="259" text-anchor="middle" fill="#b6d2ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Veille / repos</text></svg>

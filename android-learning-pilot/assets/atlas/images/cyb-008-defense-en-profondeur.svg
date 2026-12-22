@@ -1,0 +1,18 @@
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="3" data-isometric-scene="false">
+<title>CYB-008 · Barrières</title><desc>Plusieurs contrôles complémentaires réduisent la dépendance à une unique barrière, sans garantir à eux seuls l’absence d’incident.</desc><defs><filter id="cyb-008-shadow" x="-20%" y="-40%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.1"/></filter>
+<linearGradient id="cyb-008-front" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#62c39e"/><stop offset="48%" stop-color="#12453e"/><stop offset="100%" stop-color="#0b302c"/></linearGradient>
+<linearGradient id="cyb-008-top" x1="0%" y1="0%" x2="100%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#eafaff"/><stop offset="48%" stop-color="#62c39e"/><stop offset="100%" stop-color="#88efbd"/></linearGradient>
+<linearGradient id="cyb-008-side" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#62c39e"/><stop offset="48%" stop-color="#12453e"/><stop offset="100%" stop-color="#0b302c"/></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#70b7ff" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#70b7ff" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#b99045" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#b99045" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#b99045" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+<style>@keyframes flow{to{stroke-dashoffset:-22}}.atlas-motion{animation:flow 2.4s linear infinite}.atlas-motion-off .atlas-motion{animation:none!important}</style>
+<g class="depth-scene" data-safe-bounds="54 57 372 188"><ellipse class="depth-ground-shadow" cx="240" cy="242" rx="143" ry="3.2" fill="#01070c" opacity=".72" filter="url(#cyb-008-shadow)"/><circle cx="240" cy="146" r="88" fill="none" stroke="#ffc36b" stroke-width="3"/><circle cx="240" cy="146" r="64" fill="none" stroke="#ffc36b" stroke-width="3"/><circle cx="240" cy="146" r="39" fill="none" stroke="#88efbd" stroke-width="3"/><circle cx="240" cy="146" r="17" fill="#1c4050" stroke="#eafaff" stroke-width="1.5"/><rect x="233.0" y="51.0" width="14" height="14" rx="3" fill="#ffc36b" stroke="#ffc36b" stroke-width="1"/><rect x="305.08537989743127" y="88.52527360110795" width="14" height="14" rx="3" fill="#ffc36b" stroke="#ffc36b" stroke-width="1"/><rect x="304.1934955049954" y="190.72510220173763" width="14" height="14" rx="3" fill="#88efbd" stroke="#88efbd" stroke-width="1"/><path d="M 82.0 146.0 L 118.0 146.0 L 362.0 146.0 L 398.0 146.0" fill="none" stroke="#ffc36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" class="atlas-motion"/></g><text x="240" y="44" text-anchor="middle" fill="#eafaff" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">CYB-008 · Barrières</text><text x="108" y="266" text-anchor="middle" fill="#69a7ff" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Périmètre</text><text x="240" y="266" text-anchor="middle" fill="#ffc36b" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Barrières</text><text x="372" y="266" text-anchor="middle" fill="#88efbd" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Actif</text></svg>

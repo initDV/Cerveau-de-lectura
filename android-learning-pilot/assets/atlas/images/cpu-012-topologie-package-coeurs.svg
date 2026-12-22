@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="22">
+<title>CPU-012 — Package, cœurs et processeurs logiques</title><desc>Exemple schématique : un package contient des cœurs physiques; le SMT expose plusieurs threads matériels/logiques par cœur.</desc><defs>
+<linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5ffff" /><stop offset=".45" stop-color="#38d7df" /><stop offset="1" stop-color="#176278" /></linearGradient>
+<linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#235b65" /><stop offset="1" stop-color="#071822" /></linearGradient>
+<filter id="cpu-012-topologie-package-coeurs-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="cpu-012-topologie-package-coeurs-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="depth-cpu-012-topologie-package-coeurs-1" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#366d71" /><stop offset="48%" stop-color="#01070c" /><stop offset="100%" stop-color="#01080d" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-2" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-3" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-4" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-7" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-8" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-9" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3d7c89" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#0e3746" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-12" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0c2b37" /><stop offset="100%" stop-color="#081e29" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-17" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-18" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-19" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3d7c89" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#0e3746" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-22" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0c2b37" /><stop offset="100%" stop-color="#081e29" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-27" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-28" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-29" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3d7c89" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#0e3746" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-32" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0c2b37" /><stop offset="100%" stop-color="#081e29" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-37" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0a2632" /><stop offset="100%" stop-color="#071b25" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-41" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0a2632" /><stop offset="100%" stop-color="#071b25" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-45" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0a2632" /><stop offset="100%" stop-color="#071b25" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-49" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0a2632" /><stop offset="100%" stop-color="#071b25" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-53" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0a2632" /><stop offset="100%" stop-color="#071b25" /></linearGradient><linearGradient id="depth-cpu-012-topologie-package-coeurs-57" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0a2632" /><stop offset="100%" stop-color="#071b25" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#55dce8" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#55dce8" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#178da8" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#178da8" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#178da8" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes flow{from{stroke-dashoffset:0;opacity:.32}50%{opacity:1}to{stroke-dashoffset:-32;opacity:.42}}
+@keyframes bit{0%{transform:translateX(0);opacity:0}12%{opacity:1}82%{transform:translateX(82px);opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes result{0%,65%{opacity:.16}82%,100%{opacity:1}}
+@keyframes gentle-parallax{0%,100%{transform:translateY(0px)}50%{transform:translateY(-1.5px)}}
+.atlas-motion{animation:flow 2s linear infinite}
+.atlas-motion.parallax{animation:gentle-parallax 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.bit{animation:bit 2.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.result{animation:result 2.5s ease-in-out infinite}
+.atlas-motion-off .atlas-motion{animation:none!important}
+</style>
+<g class="depth-scene" data-safe-bounds="63.000 56.790 354.000 199.420" transform="translate(-43.2000 -28.1700) scale(1.1800)"><ellipse cx="240" cy="236" rx="150" ry="5" fill="url(#depth-cpu-012-topologie-package-coeurs-1)" opacity=".72" class="depth-ground-shadow" filter="url(#cpu-012-topologie-package-coeurs-soft-shadow)" />
+<g class="atlas-motion parallax" data-safe-bounds="42 32 396 234"><polygon points="113,157 365,157 381.32,147.48 129.32,147.48" fill="url(#depth-cpu-012-topologie-package-coeurs-2)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<polygon points="365,157 365,190 381.32,180.48 381.32,147.48" fill="url(#depth-cpu-012-topologie-package-coeurs-3)" stroke="#69a7ff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<polygon points="113,157 365,157 365,190 113,190" fill="url(#depth-cpu-012-topologie-package-coeurs-4)" stroke="#69a7ff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<line x1="113" y1="157" x2="129.32" y2="147.48" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="365" y1="157" x2="381.32" y2="147.48" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<polygon points="143,114 195,114 204.6,108.4 152.6,108.4" fill="url(#depth-cpu-012-topologie-package-coeurs-7)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<polygon points="195,114 195,157 204.6,151.4 204.6,108.4" fill="url(#depth-cpu-012-topologie-package-coeurs-8)" stroke="#55e7ec" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<polygon points="143,114 195,114 195,157 143,157" fill="url(#depth-cpu-012-topologie-package-coeurs-9)" stroke="#55e7ec" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<line x1="143" y1="114" x2="152.6" y2="108.4" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="195" y1="114" x2="204.6" y2="108.4" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<rect x="150" y="123" width="38" height="23" rx="4" fill="url(#depth-cpu-012-topologie-package-coeurs-12)" stroke="#55e7ec" stroke-width="1.65" opacity="1" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<rect x="154" y="128" width="13" height="12" rx="2" fill="#55e7ec" stroke="none" stroke-width="0" opacity="0.9" />
+<rect x="171" y="128" width="13" height="12" rx="2" fill="#55e7ec" stroke="none" stroke-width="0" opacity="0.62" />
+<line x1="157" y1="121" x2="157" y2="106" stroke="#55e7ec" stroke-width="1.7" stroke-linecap="round" opacity="0.95" />
+<line x1="178" y1="121" x2="178" y2="106" stroke="#55e7ec" stroke-width="1.7" stroke-linecap="round" opacity="0.72" />
+<polygon points="217,114 269,114 278.6,108.4 226.6,108.4" fill="url(#depth-cpu-012-topologie-package-coeurs-17)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<polygon points="269,114 269,157 278.6,151.4 278.6,108.4" fill="url(#depth-cpu-012-topologie-package-coeurs-18)" stroke="#ffc36b" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<polygon points="217,114 269,114 269,157 217,157" fill="url(#depth-cpu-012-topologie-package-coeurs-19)" stroke="#ffc36b" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<line x1="217" y1="114" x2="226.6" y2="108.4" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="269" y1="114" x2="278.6" y2="108.4" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<rect x="224" y="123" width="38" height="23" rx="4" fill="url(#depth-cpu-012-topologie-package-coeurs-22)" stroke="#ffc36b" stroke-width="1.65" opacity="1" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<rect x="228" y="128" width="13" height="12" rx="2" fill="#ffc36b" stroke="none" stroke-width="0" opacity="0.9" />
+<rect x="245" y="128" width="13" height="12" rx="2" fill="#ffc36b" stroke="none" stroke-width="0" opacity="0.62" />
+<line x1="231" y1="121" x2="231" y2="106" stroke="#ffc36b" stroke-width="1.7" stroke-linecap="round" opacity="0.95" />
+<line x1="252" y1="121" x2="252" y2="106" stroke="#ffc36b" stroke-width="1.7" stroke-linecap="round" opacity="0.72" />
+<polygon points="291,114 343,114 352.6,108.4 300.6,108.4" fill="url(#depth-cpu-012-topologie-package-coeurs-27)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<polygon points="343,114 343,157 352.6,151.4 352.6,108.4" fill="url(#depth-cpu-012-topologie-package-coeurs-28)" stroke="#ff78bd" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<polygon points="291,114 343,114 343,157 291,157" fill="url(#depth-cpu-012-topologie-package-coeurs-29)" stroke="#ff78bd" stroke-width="1.65" opacity="0.98" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<line x1="291" y1="114" x2="300.6" y2="108.4" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="343" y1="114" x2="352.6" y2="108.4" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<rect x="298" y="123" width="38" height="23" rx="4" fill="url(#depth-cpu-012-topologie-package-coeurs-32)" stroke="#ff78bd" stroke-width="1.65" opacity="1" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<rect x="302" y="128" width="13" height="12" rx="2" fill="#ff78bd" stroke="none" stroke-width="0" opacity="0.9" />
+<rect x="319" y="128" width="13" height="12" rx="2" fill="#ff78bd" stroke="none" stroke-width="0" opacity="0.62" />
+<line x1="305" y1="121" x2="305" y2="106" stroke="#ff78bd" stroke-width="1.7" stroke-linecap="round" opacity="0.95" />
+<line x1="326" y1="121" x2="326" y2="106" stroke="#ff78bd" stroke-width="1.7" stroke-linecap="round" opacity="0.72" />
+<rect x="134" y="72" width="34" height="22" rx="4" fill="url(#depth-cpu-012-topologie-package-coeurs-37)" stroke="#69a7ff" stroke-width="1.65" opacity="1" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<rect x="140" y="79" width="5" height="8" rx="1" fill="#69a7ff" stroke="none" stroke-width="0" opacity="0.9" />
+<rect x="148" y="79" width="5" height="8" rx="1" fill="#69a7ff" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="156" y="79" width="5" height="8" rx="1" fill="#69a7ff" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="171" y="72" width="34" height="22" rx="4" fill="url(#depth-cpu-012-topologie-package-coeurs-41)" stroke="#55e7ec" stroke-width="1.65" opacity="1" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<rect x="177" y="79" width="5" height="8" rx="1" fill="#55e7ec" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="185" y="79" width="5" height="8" rx="1" fill="#55e7ec" stroke="none" stroke-width="0" opacity="0.9" />
+<rect x="193" y="79" width="5" height="8" rx="1" fill="#55e7ec" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="208" y="72" width="34" height="22" rx="4" fill="url(#depth-cpu-012-topologie-package-coeurs-45)" stroke="#ffc36b" stroke-width="1.65" opacity="1" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<rect x="214" y="79" width="5" height="8" rx="1" fill="#ffc36b" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="222" y="79" width="5" height="8" rx="1" fill="#ffc36b" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="230" y="79" width="5" height="8" rx="1" fill="#ffc36b" stroke="none" stroke-width="0" opacity="0.9" />
+<rect x="245" y="72" width="34" height="22" rx="4" fill="url(#depth-cpu-012-topologie-package-coeurs-49)" stroke="#ff78bd" stroke-width="1.65" opacity="1" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<rect x="251" y="79" width="5" height="8" rx="1" fill="#ff78bd" stroke="none" stroke-width="0" opacity="0.9" />
+<rect x="259" y="79" width="5" height="8" rx="1" fill="#ff78bd" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="267" y="79" width="5" height="8" rx="1" fill="#ff78bd" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="282" y="72" width="34" height="22" rx="4" fill="url(#depth-cpu-012-topologie-package-coeurs-53)" stroke="#88efbd" stroke-width="1.65" opacity="1" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<rect x="288" y="79" width="5" height="8" rx="1" fill="#88efbd" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="296" y="79" width="5" height="8" rx="1" fill="#88efbd" stroke="none" stroke-width="0" opacity="0.9" />
+<rect x="304" y="79" width="5" height="8" rx="1" fill="#88efbd" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="319" y="72" width="34" height="22" rx="4" fill="url(#depth-cpu-012-topologie-package-coeurs-57)" stroke="#69a7ff" stroke-width="1.65" opacity="1" filter="url(#cpu-012-topologie-package-coeurs-edge-glow)" class="depth-emphasis" />
+<rect x="325" y="79" width="5" height="8" rx="1" fill="#69a7ff" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="333" y="79" width="5" height="8" rx="1" fill="#69a7ff" stroke="none" stroke-width="0" opacity="0.45" />
+<rect x="341" y="79" width="5" height="8" rx="1" fill="#69a7ff" stroke="none" stroke-width="0" opacity="0.9" />
+<path d="M 157 105 L 157 98 L 151 98 L 151 94" fill="none" stroke="#55e7ec" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="157" cy="105" r="3" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="151" cy="94" r="3" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 178 105 L 178 101 L 188 101 L 188 94" fill="none" stroke="#55e7ec" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="178" cy="105" r="3" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="188" cy="94" r="3" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 231 105 L 231 98 L 225 98 L 225 94" fill="none" stroke="#ffc36b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="231" cy="105" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="225" cy="94" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 252 105 L 252 101 L 262 101 L 262 94" fill="none" stroke="#ffc36b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="252" cy="105" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="262" cy="94" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 305 105 L 305 98 L 299 98 L 299 94" fill="none" stroke="#ff78bd" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="305" cy="105" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="299" cy="94" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 326 105 L 326 101 L 336 101 L 336 94" fill="none" stroke="#ff78bd" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="326" cy="105" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="336" cy="94" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" /></g>
+</g><text x="240.000" y="46.400" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#e8fcff" stroke="#06141d" stroke-width="2" paint-order="stroke">Topologie CPU</text>
+<text x="144.070" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#69a7ff" stroke="#06141d" stroke-width="2" paint-order="stroke">Package · 3 cœurs</text>
+<text x="335.310" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#ffc36b" stroke="#06141d" stroke-width="2" paint-order="stroke">Threads logiques</text></svg>

@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="8">
+<title>CPU-087 — Throttling thermique</title><desc>Sonde et dissipateur surveillent la chaleur; la protection peut réduire la fréquence.</desc><defs>
+<linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5ffff" /><stop offset=".45" stop-color="#38d7df" /><stop offset="1" stop-color="#176278" /></linearGradient>
+<linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#235b65" /><stop offset="1" stop-color="#071822" /></linearGradient>
+<filter id="cpu-087-thermal-throttling-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="cpu-087-thermal-throttling-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="depth-cpu-087-thermal-throttling-1" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#366d71" /><stop offset="48%" stop-color="#01070c" /><stop offset="100%" stop-color="#01080d" /></linearGradient><linearGradient id="depth-cpu-087-thermal-throttling-3" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#376d73" /><stop offset="48%" stop-color="#071720" /><stop offset="100%" stop-color="#06131c" /></linearGradient><linearGradient id="depth-cpu-087-thermal-throttling-4" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#081b24" /><stop offset="100%" stop-color="#06151d" /></linearGradient><linearGradient id="depth-cpu-087-thermal-throttling-11" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#446d73" /><stop offset="48%" stop-color="#0a2731" /><stop offset="100%" stop-color="#081f28" /></linearGradient><linearGradient id="depth-cpu-087-thermal-throttling-12" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#071d27" /><stop offset="100%" stop-color="#05161f" /></linearGradient><linearGradient id="depth-cpu-087-thermal-throttling-13" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-087-thermal-throttling-14" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#55bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-087-thermal-throttling-59" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0c2632" /><stop offset="100%" stop-color="#081b25" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#55dce8" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#55dce8" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#178da8" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#178da8" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#178da8" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes flow{from{stroke-dashoffset:0;opacity:.32}50%{opacity:1}to{stroke-dashoffset:-32;opacity:.42}}
+@keyframes bit{0%{transform:translateX(0);opacity:0}12%{opacity:1}82%{transform:translateX(82px);opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes result{0%,65%{opacity:.16}82%,100%{opacity:1}}
+@keyframes gentle-parallax{0%,100%{transform:translateY(0px)}50%{transform:translateY(-1.5px)}}
+.atlas-motion{animation:flow 2s linear infinite}
+.atlas-motion.parallax{animation:gentle-parallax 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.bit{animation:bit 2.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.result{animation:result 2.5s ease-in-out infinite}
+.atlas-motion-off .atlas-motion{animation:none!important}
+</style>
+<g class="depth-scene" data-safe-bounds="46.000 61.073 388.000 179.854" transform="translate(-2.5000 -1.5729) scale(1.0104)"><ellipse cx="240" cy="235" rx="140" ry="5" fill="url(#depth-cpu-087-thermal-throttling-1)" opacity=".72" class="depth-ground-shadow" filter="url(#cpu-087-thermal-throttling-soft-shadow)" />
+<g class="atlas-motion parallax" data-safe-bounds="42 32 396 234"><polygon points="48,218 355,218 432,173 125,173" fill="url(#board)" stroke="#39828d" stroke-width="1.8" opacity="1" filter="url(#cpu-087-thermal-throttling-edge-glow)" class="depth-emphasis" />
+<polygon points="48,218 355,218 355,229 48,229" fill="url(#depth-cpu-087-thermal-throttling-3)" stroke="#306d78" stroke-width="1.65" opacity="1" filter="url(#cpu-087-thermal-throttling-edge-glow)" class="depth-emphasis" />
+<polygon points="355,218 432,173 432,184 355,229" fill="url(#depth-cpu-087-thermal-throttling-4)" stroke="#306d78" stroke-width="1.65" opacity="1" filter="url(#cpu-087-thermal-throttling-edge-glow)" class="depth-emphasis" />
+<path d="M 69 215 L 115 190 L 150 190" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 220 L 115 195 L 150 195" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 225 L 115 200 L 150 200" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 230 L 115 205 L 150 205" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 235 L 115 210 L 150 210" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 240 L 115 215 L 150 215" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<polygon points="133,183.5 283,183.5 310,167 160,167" fill="url(#depth-cpu-087-thermal-throttling-11)" stroke="#55e7ec" stroke-width="1.8" opacity="1" filter="url(#cpu-087-thermal-throttling-edge-glow)" class="depth-emphasis" />
+<polygon points="283,149 310,132.5 310,167 283,183.5" fill="url(#depth-cpu-087-thermal-throttling-12)" stroke="#55e7ec" stroke-width="1.65" opacity="1" filter="url(#cpu-087-thermal-throttling-edge-glow)" class="depth-emphasis" />
+<polygon points="133,149 283,149 283,183.5 133,183.5" fill="url(#depth-cpu-087-thermal-throttling-13)" stroke="#55e7ec" stroke-width="1.8" opacity="1" filter="url(#cpu-087-thermal-throttling-edge-glow)" class="depth-emphasis" />
+<polygon points="133,149 283,149 310,132.5 160,132.5" fill="url(#depth-cpu-087-thermal-throttling-14)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-087-thermal-throttling-edge-glow)" class="depth-emphasis" />
+<polygon points="166,142.25 250,142.25 263.5,134 179.5,134" fill="url(#die)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-087-thermal-throttling-edge-glow)" class="depth-emphasis" />
+<line x1="181" y1="140" x2="184" y2="136.475" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="202" y1="140" x2="205" y2="136.475" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="223" y1="140" x2="226" y2="136.475" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="244" y1="140" x2="247" y2="136.475" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<rect x="139.75" y="176" width="8.25" height="6" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="156.55" y="176" width="8.25" height="6" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="173.35" y="176" width="8.25" height="6" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="190.15" y="176" width="8.25" height="6" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="206.95" y="176" width="8.25" height="6" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="223.75" y="176" width="8.25" height="6" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="240.55" y="176" width="8.25" height="6" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="257.35" y="176" width="8.25" height="6" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="274.15" y="176" width="8.25" height="6" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<circle cx="292" cy="176" r="2.4" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="292" cy="164.75" r="2.4" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="292" cy="153.5" r="2.4" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="292" cy="142.25" r="2.4" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="292" cy="131" r="2.4" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="292" cy="119.75" r="2.4" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<rect x="120" y="105" width="177" height="20" rx="3" fill="url(#die)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-087-thermal-throttling-edge-glow)" class="depth-emphasis" />
+<rect x="128" y="62" width="8" height="44" rx="2" fill="#1c6571" stroke="#55e7ec" stroke-width="1.65" opacity="1" />
+<line x1="130" y1="68" x2="130" y2="99" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />
+<rect x="147" y="62" width="8" height="44" rx="2" fill="#1c6571" stroke="#55e7ec" stroke-width="1.65" opacity="1" />
+<line x1="149" y1="68" x2="149" y2="99" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />
+<rect x="166" y="62" width="8" height="44" rx="2" fill="#1c6571" stroke="#55e7ec" stroke-width="1.65" opacity="1" />
+<line x1="168" y1="68" x2="168" y2="99" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />
+<rect x="185" y="62" width="8" height="44" rx="2" fill="#1c6571" stroke="#55e7ec" stroke-width="1.65" opacity="1" />
+<line x1="187" y1="68" x2="187" y2="99" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />
+<rect x="204" y="62" width="8" height="44" rx="2" fill="#1c6571" stroke="#55e7ec" stroke-width="1.65" opacity="1" />
+<line x1="206" y1="68" x2="206" y2="99" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />
+<rect x="223" y="62" width="8" height="44" rx="2" fill="#1c6571" stroke="#55e7ec" stroke-width="1.65" opacity="1" />
+<line x1="225" y1="68" x2="225" y2="99" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />
+<rect x="242" y="62" width="8" height="44" rx="2" fill="#1c6571" stroke="#55e7ec" stroke-width="1.65" opacity="1" />
+<line x1="244" y1="68" x2="244" y2="99" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />
+<rect x="261" y="62" width="8" height="44" rx="2" fill="#1c6571" stroke="#55e7ec" stroke-width="1.65" opacity="1" />
+<line x1="263" y1="68" x2="263" y2="99" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />
+<rect x="280" y="62" width="8" height="44" rx="2" fill="#1c6571" stroke="#55e7ec" stroke-width="1.65" opacity="1" />
+<line x1="282" y1="68" x2="282" y2="99" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />
+<path d="M 154 139 L 148 128 L 158 117 L 152 107" fill="none" stroke="#ffc36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" stroke-dasharray="4 4" class="atlas-motion" />
+<path d="M 189 139 L 183 128 L 193 117 L 187 107" fill="none" stroke="#ffc36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" stroke-dasharray="4 4" class="atlas-motion" />
+<path d="M 224 139 L 218 128 L 228 117 L 222 107" fill="none" stroke="#ffc36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" stroke-dasharray="4 4" class="atlas-motion" />
+<path d="M 259 139 L 253 128 L 263 117 L 257 107" fill="none" stroke="#ffc36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" stroke-dasharray="4 4" class="atlas-motion" />
+<circle cx="77" cy="151" r="11" fill="#173c49" stroke="#ffc36b" stroke-width="1.4" opacity="1" />
+<rect x="326" y="121" width="89" height="52" rx="5" fill="url(#depth-cpu-087-thermal-throttling-59)" stroke="#ff78bd" stroke-width="1.65" opacity="1" filter="url(#cpu-087-thermal-throttling-edge-glow)" class="depth-emphasis" />
+<rect x="340" y="135" width="12" height="29" rx="2" fill="#ffc36b" stroke="none" stroke-width="0" opacity="1" />
+<rect x="364" y="141" width="12" height="23" rx="2" fill="#ff78bd" stroke="none" stroke-width="0" opacity="1" />
+<rect x="388" y="148" width="12" height="16" rx="2" fill="#69a7ff" stroke="none" stroke-width="0" opacity="1" />
+<path d="M 297 150 L 316 150 L 327 147" fill="none" stroke="#ffc36b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="297" cy="150" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="327" cy="147" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 415 150 L 432 150" fill="none" stroke="#69a7ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" stroke-dasharray="3 8" class="atlas-motion" /></g>
+</g><text x="240.000" y="46.400" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#e8fcff" stroke="#06141d" stroke-width="2" paint-order="stroke">Thermique</text>
+<text x="145.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#69a7ff" stroke="#06141d" stroke-width="2" paint-order="stroke">Sonde</text>
+<text x="335.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#ffc36b" stroke="#06141d" stroke-width="2" paint-order="stroke">Fréquence réduite</text></svg>

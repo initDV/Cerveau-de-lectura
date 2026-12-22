@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="8" data-isometric-scene="true">
+<title>SAN-014 — Transport de l’oxygène</title><desc>Les globules rouges transportent principalement l’oxygène lié de façon réversible aux groupes hème de l’hémoglobine, des poumons vers les tissus.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 6s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+ <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".5" stop-color="#e7a18a"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+ <linearGradient id="vessel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb8a9"/><stop offset=".48" stop-color="#ca5168"/><stop offset="1" stop-color="#7c294b"/></linearGradient>
+ <radialGradient id="heart"><stop stop-color="#ffb09c"/><stop offset="1" stop-color="#a94062"/></radialGradient>
+ <radialGradient id="alveolus"><stop stop-color="#f4fdff"/><stop offset=".72" stop-color="#bcecff"/><stop offset="1" stop-color="#5fa8c4"/></radialGradient>
+ <radialGradient id="cell"><stop stop-color="#ffe2e9"/><stop offset="1" stop-color="#ca7297"/></radialGradient>
+ <radialGradient id="rbc"><stop stop-color="#ffb6ae"/><stop offset=".42" stop-color="#d75563"/><stop offset=".72" stop-color="#a92d4e"/><stop offset="1" stop-color="#ff9e91"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="43" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SAN-014 — Transport de l’oxygène</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/>
+<polygon points="185.0,190.0 235.0,161.1 285.0,190.0 235.0,218.9" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="185.0,190.0 235.0,218.9 235.0,227.9 185.0,199.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="235.0,218.9 285.0,190.0 285.0,199.0 235.0,227.9" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><polygon points="323.5,190.0 361.0,168.3 398.5,190.0 361.0,211.7" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="top"/><polygon points="323.5,190.0 361.0,211.7 361.0,220.7 323.5,199.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="front"/><polygon points="361.0,211.7 398.5,190.0 398.5,199.0 361.0,220.7" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-iso-orientation="side"/><!-- pulmonary alveolar cue, then a blood vessel carrying the RBC toward tissue -->
+<circle cx="93" cy="120" r="27" fill="url(#alveolus)" stroke="#e4fbff" stroke-width="1.5"/>
+<circle cx="108" cy="100" r="13" fill="url(#alveolus)" stroke="#e4fbff" stroke-width="1.1"/>
+<path d="M110 123 C142 130 164 132 188 132 L355 132" fill="none" stroke="url(#vessel)" stroke-width="23" stroke-linecap="round"/>
+<path d="M110 118 C145 125 166 127 188 127 L355 127" fill="none" stroke="#ffd8cb" stroke-width="1.2" stroke-linecap="round"/>
+<ellipse cx="251" cy="132" rx="59" ry="37" fill="url(#rbc)" stroke="#ffc3b8" stroke-width="1.6"/>
+<ellipse cx="251" cy="132" rx="27" ry="14" fill="#ffb3a9" opacity=".82" stroke="#ffd2c8" stroke-width="1"/>
+<!-- magnified four-subunit hemoglobin with iron-bearing heme centers -->
+<circle cx="237" cy="122" r="13" fill="#d58bc1" stroke="#fff0f7" stroke-width="1.2"/>
+<circle cx="260" cy="122" r="13" fill="#ae74bc" stroke="#fff0f7" stroke-width="1.2"/>
+<circle cx="237" cy="143" r="13" fill="#ba7bbd" stroke="#fff0f7" stroke-width="1.2"/>
+<circle cx="260" cy="143" r="13" fill="#d58bc1" stroke="#fff0f7" stroke-width="1.2"/>
+<circle cx="237" cy="122" r="4" fill="#ffe39a" stroke="#fff7cf" stroke-width=".8"/><circle cx="260" cy="122" r="4" fill="#ffe39a" stroke="#fff7cf" stroke-width=".8"/>
+<circle cx="237" cy="143" r="4" fill="#ffe39a" stroke="#fff7cf" stroke-width=".8"/><circle cx="260" cy="143" r="4" fill="#ffe39a" stroke="#fff7cf" stroke-width=".8"/>
+<!-- oxygen molecules bind in the lungs and are released in the tissue bed -->
+<circle cx="222" cy="108" r="4" fill="#67ddff" stroke="#f1fdff" stroke-width=".8"/><circle cx="275" cy="109" r="4" fill="#67ddff" stroke="#f1fdff" stroke-width=".8"/>
+<circle cx="221" cy="157" r="4" fill="#67ddff" stroke="#f1fdff" stroke-width=".8"/><circle cx="275" cy="157" r="4" fill="#67ddff" stroke="#f1fdff" stroke-width=".8"/>
+<path d="M130 104 L176 104" fill="none" stroke="#a7f1ff" stroke-width="2" stroke-dasharray="4 6" class="atlas-motion"/>
+<circle cx="372" cy="117" r="15" fill="url(#cell)" stroke="#ffe8ef" stroke-width="1.2"/><circle cx="397" cy="142" r="13" fill="url(#cell)" stroke="#ffe8ef" stroke-width="1.2"/><circle cx="369" cy="154" r="12" fill="url(#cell)" stroke="#ffe8ef" stroke-width="1.2"/>
+<path d="M338 112 C351 111 358 113 365 117 M337 147 C349 150 355 153 360 154" fill="none" stroke="#a7f1ff" stroke-width="2" stroke-dasharray="3 5" class="atlas-motion"/>
+<circle cx="351" cy="112" r="3.5" fill="#67ddff" stroke="#f1fdff" stroke-width=".8"/><circle cx="352" cy="151" r="3.5" fill="#67ddff" stroke="#f1fdff" stroke-width=".8"/>
+
+</g>
+<text x="94" y="260" text-anchor="middle" fill="#b6eaff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Poumons</text><text x="242" y="260" text-anchor="middle" fill="#e6c9ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Hémoglobine</text><text x="385" y="260" text-anchor="middle" fill="#ffb7a8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Tissus</text>
+</svg>

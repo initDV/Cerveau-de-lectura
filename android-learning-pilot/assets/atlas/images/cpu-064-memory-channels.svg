@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="15">
+<title>CPU-064 — Contrôleur mémoire et canaux DDR</title><desc>Un contrôleur mémoire dessert deux canaux distincts allant vers des modules DIMM.</desc><defs>
+<linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5ffff" /><stop offset=".45" stop-color="#38d7df" /><stop offset="1" stop-color="#176278" /></linearGradient>
+<linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#235b65" /><stop offset="1" stop-color="#071822" /></linearGradient>
+<filter id="cpu-064-memory-channels-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="cpu-064-memory-channels-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="depth-cpu-064-memory-channels-1" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#366d71" /><stop offset="48%" stop-color="#01070c" /><stop offset="100%" stop-color="#01080d" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-3" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#376d73" /><stop offset="48%" stop-color="#071720" /><stop offset="100%" stop-color="#06131c" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-4" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#081b24" /><stop offset="100%" stop-color="#06151d" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-11" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#446d73" /><stop offset="48%" stop-color="#0a2731" /><stop offset="100%" stop-color="#081f28" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-12" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#071d27" /><stop offset="100%" stop-color="#05161f" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-13" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-14" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#55bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-35" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0b2631" /><stop offset="100%" stop-color="#081b25" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-36" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d75" /><stop offset="48%" stop-color="#123c48" /><stop offset="100%" stop-color="#0c2933" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-41" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#54969b" /><stop offset="48%" stop-color="#22646e" /><stop offset="100%" stop-color="#194b54" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-42" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-43" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#386d74" /><stop offset="48%" stop-color="#0c3943" /><stop offset="100%" stop-color="#082730" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-65" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#54969b" /><stop offset="48%" stop-color="#22646e" /><stop offset="100%" stop-color="#194b54" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-66" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-064-memory-channels-67" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#386d74" /><stop offset="48%" stop-color="#0c3943" /><stop offset="100%" stop-color="#082730" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#55dce8" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#55dce8" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#178da8" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#178da8" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#178da8" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes flow{from{stroke-dashoffset:0;opacity:.32}50%{opacity:1}to{stroke-dashoffset:-32;opacity:.42}}
+@keyframes bit{0%{transform:translateX(0);opacity:0}12%{opacity:1}82%{transform:translateX(82px);opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes result{0%,65%{opacity:.16}82%,100%{opacity:1}}
+@keyframes gentle-parallax{0%,100%{transform:translateY(0px)}50%{transform:translateY(-1.5px)}}
+.atlas-motion{animation:flow 2s linear infinite}
+.atlas-motion.parallax{animation:gentle-parallax 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.bit{animation:bit 2.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.result{animation:result 2.5s ease-in-out infinite}
+.atlas-motion-off .atlas-motion{animation:none!important}
+</style>
+<g class="depth-scene" data-safe-bounds="46.000 65.094 388.000 175.812" transform="translate(-2.5000 -1.5938) scale(1.0104)"><ellipse cx="240" cy="235" rx="140" ry="5" fill="url(#depth-cpu-064-memory-channels-1)" opacity=".72" class="depth-ground-shadow" filter="url(#cpu-064-memory-channels-soft-shadow)" />
+<g class="atlas-motion parallax" data-safe-bounds="42 32 396 234"><polygon points="48,218 355,218 432,173 125,173" fill="url(#board)" stroke="#39828d" stroke-width="1.8" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<polygon points="48,218 355,218 355,229 48,229" fill="url(#depth-cpu-064-memory-channels-3)" stroke="#306d78" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<polygon points="355,218 432,173 432,184 355,229" fill="url(#depth-cpu-064-memory-channels-4)" stroke="#306d78" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<path d="M 69 215 L 115 190 L 150 190" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 220 L 115 195 L 150 195" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 225 L 115 200 L 150 200" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 230 L 115 205 L 150 205" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 235 L 115 210 L 150 210" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M 69 240 L 115 215 L 150 215" fill="none" stroke="#2f7480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<polygon points="61,189.4 141,189.4 155.4,180.6 75.4,180.6" fill="url(#depth-cpu-064-memory-channels-11)" stroke="#ffc36b" stroke-width="1.8" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<polygon points="141,171 155.4,162.2 155.4,180.6 141,189.4" fill="url(#depth-cpu-064-memory-channels-12)" stroke="#ffc36b" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<polygon points="61,171 141,171 141,189.4 61,189.4" fill="url(#depth-cpu-064-memory-channels-13)" stroke="#ffc36b" stroke-width="1.8" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<polygon points="61,171 141,171 155.4,162.2 75.4,162.2" fill="url(#depth-cpu-064-memory-channels-14)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<polygon points="78.6,167.4 123.4,167.4 130.6,163 85.8,163" fill="url(#die)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<line x1="86.6" y1="166.2" x2="88.2" y2="164.32" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="97.8" y1="166.2" x2="99.4" y2="164.32" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="109" y1="166.2" x2="110.6" y2="164.32" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<line x1="120.2" y1="166.2" x2="121.8" y2="164.32" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.75" />
+<rect x="64.6" y="185.4" width="4.4" height="3.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="73.56" y="185.4" width="4.4" height="3.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="82.52" y="185.4" width="4.4" height="3.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="91.48" y="185.4" width="4.4" height="3.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="100.44" y="185.4" width="4.4" height="3.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="109.4" y="185.4" width="4.4" height="3.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="118.36" y="185.4" width="4.4" height="3.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="127.32" y="185.4" width="4.4" height="3.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<rect x="136.28" y="185.4" width="4.4" height="3.2" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.96" />
+<circle cx="145.8" cy="185.4" r="1.28" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="145.8" cy="179.4" r="1.28" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="145.8" cy="173.4" r="1.28" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="145.8" cy="167.4" r="1.28" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="145.8" cy="161.4" r="1.28" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<circle cx="145.8" cy="155.4" r="1.28" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="0.95" />
+<rect x="157" y="104" width="107" height="82" rx="8" fill="url(#depth-cpu-064-memory-channels-35)" stroke="#55e7ec" stroke-width="1.7" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<rect x="175" y="121" width="72" height="48" rx="3" fill="url(#depth-cpu-064-memory-channels-36)" stroke="#55e7ec" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<rect x="183" y="132" width="9" height="23" rx="1" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.65" opacity="1" />
+<rect x="197" y="132" width="9" height="23" rx="1" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.65" opacity="1" />
+<rect x="211" y="132" width="9" height="23" rx="1" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.65" opacity="1" />
+<rect x="225" y="132" width="9" height="23" rx="1" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.65" opacity="1" />
+<polygon points="298,71 336,71 343,66 305,66" fill="url(#depth-cpu-064-memory-channels-41)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<polygon points="336,71 336,190 343,185 343,66" fill="url(#depth-cpu-064-memory-channels-42)" stroke="#69a7ff" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<rect x="298" y="71" width="38" height="119" rx="2" fill="url(#depth-cpu-064-memory-channels-43)" stroke="#69a7ff" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<rect x="303" y="78" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="307" y="81" width="20" height="3" rx="1" fill="#69a7ff" stroke="#69a7ff" stroke-width="1.65" opacity="0.82" />
+<rect x="303" y="93" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="307" y="96" width="20" height="3" rx="1" fill="#69a7ff" stroke="#69a7ff" stroke-width="1.65" opacity="0.82" />
+<rect x="303" y="108" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="307" y="111" width="20" height="3" rx="1" fill="#69a7ff" stroke="#69a7ff" stroke-width="1.65" opacity="0.82" />
+<rect x="303" y="123" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="307" y="126" width="20" height="3" rx="1" fill="#69a7ff" stroke="#69a7ff" stroke-width="1.65" opacity="0.82" />
+<rect x="303" y="138" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="307" y="141" width="20" height="3" rx="1" fill="#69a7ff" stroke="#69a7ff" stroke-width="1.65" opacity="0.82" />
+<rect x="303" y="153" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="307" y="156" width="20" height="3" rx="1" fill="#69a7ff" stroke="#69a7ff" stroke-width="1.65" opacity="0.82" />
+<rect x="301" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="304.2" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="307.4" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="310.6" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="313.8" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="323.4" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="326.6" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="329.8" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="314.34" y="185" width="6.08" height="5" rx="0" fill="#06141d" stroke="#206a99" stroke-width="1.15" opacity="1" />
+<polygon points="361,71 399,71 406,66 368,66" fill="url(#depth-cpu-064-memory-channels-65)" stroke="#e8fcff" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<polygon points="399,71 399,190 406,185 406,66" fill="url(#depth-cpu-064-memory-channels-66)" stroke="#ff78bd" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<rect x="361" y="71" width="38" height="119" rx="2" fill="url(#depth-cpu-064-memory-channels-67)" stroke="#ff78bd" stroke-width="1.65" opacity="1" filter="url(#cpu-064-memory-channels-edge-glow)" class="depth-emphasis" />
+<rect x="366" y="78" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="370" y="81" width="20" height="3" rx="1" fill="#ff78bd" stroke="#ff78bd" stroke-width="1.65" opacity="0.82" />
+<rect x="366" y="93" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="370" y="96" width="20" height="3" rx="1" fill="#ff78bd" stroke="#ff78bd" stroke-width="1.65" opacity="0.82" />
+<rect x="366" y="108" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="370" y="111" width="20" height="3" rx="1" fill="#ff78bd" stroke="#ff78bd" stroke-width="1.65" opacity="0.82" />
+<rect x="366" y="123" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="370" y="126" width="20" height="3" rx="1" fill="#ff78bd" stroke="#ff78bd" stroke-width="1.65" opacity="0.82" />
+<rect x="366" y="138" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="370" y="141" width="20" height="3" rx="1" fill="#ff78bd" stroke="#ff78bd" stroke-width="1.65" opacity="0.82" />
+<rect x="366" y="153" width="28" height="12" rx="2" fill="#142e3b" stroke="#8ce7ed" stroke-width="1.65" opacity="1" />
+<rect x="370" y="156" width="20" height="3" rx="1" fill="#ff78bd" stroke="#ff78bd" stroke-width="1.65" opacity="0.82" />
+<rect x="364" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="367.2" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="370.4" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="373.6" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="376.8" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="386.4" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="389.6" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="392.8" y="182" width="2.5" height="7" rx="0.5" fill="#ffc36b" stroke="#ffe3a3" stroke-width="1.15" opacity="1" />
+<rect x="377.34" y="185" width="6.08" height="5" rx="0" fill="#06141d" stroke="#206a99" stroke-width="1.15" opacity="1" />
+<path d="M 142 189 L 164 189 L 173 173 L 180 157 L 290 157 L 302 145" fill="none" stroke="#69a7ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="142" cy="189" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="302" cy="145" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 247 168 L 273 168 L 284 207 L 352 207 L 365 190" fill="none" stroke="#ff78bd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="247" cy="168" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="365" cy="190" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" /></g>
+</g><text x="240.000" y="46.400" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#e8fcff" stroke="#06141d" stroke-width="2" paint-order="stroke">Mémoire DDR</text>
+<text x="145.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#69a7ff" stroke="#06141d" stroke-width="2" paint-order="stroke">Contrôleur</text>
+<text x="335.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#ffc36b" stroke="#06141d" stroke-width="2" paint-order="stroke">Deux canaux</text></svg>

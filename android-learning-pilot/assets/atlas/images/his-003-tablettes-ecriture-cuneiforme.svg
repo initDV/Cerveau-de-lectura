@@ -1,0 +1,32 @@
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="5" data-isometric-scene="true">
+<title>HIS-003 — Tablette cunéiforme</title><desc>Une tablette d’argile porte des marques en coins et une empreinte de sceau; ces supports servaient notamment à noter des comptes, et le cunéiforme fut adapté à plusieurs langues.</desc><style>@keyframes drift{to{stroke-dashoffset:-24}}.atlas-motion{animation:drift 7.2s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="soil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5b86e" /><stop offset=".52" stop-color="#a96242" /><stop offset="1" stop-color="#512e3d" /></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#ffd99a" /><stop offset=".46" stop-color="#d17a55" /><stop offset="1" stop-color="#67384b" /></linearGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0bd" /><stop offset=".5" stop-color="#d7a85f" /><stop offset="1" stop-color="#876045" /></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#c9ffef" /><stop offset=".48" stop-color="#45aaa0" /><stop offset="1" stop-color="#155064" /></linearGradient>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#f2dfbc" /><stop offset=".48" stop-color="#aa9077" /><stop offset="1" stop-color="#554957" /></linearGradient>
+ <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#f3d07b" /><stop offset=".48" stop-color="#9b7544" /><stop offset="1" stop-color="#3d4b48" /></linearGradient>
+ <linearGradient id="lapis" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9ce7ed" /><stop offset="1" stop-color="#334f88" /></linearGradient>
+ <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd889" /><stop offset=".52" stop-color="#d76858" /><stop offset="1" stop-color="#763d5a" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#e9bd78" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#e9bd78" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#a66c40" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#a66c40" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#a66c40" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="50" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">HIS-003 · Tablette cunéiforme</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="235" rx="184" ry="2.4" fill="#01070c" opacity=".88" />
+<polygon points="152.0,133.0 223.0,92.0 294.0,133.0 223.0,174.0" fill="url(#brick)" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="top" /><polygon points="152.0,133.0 223.0,174.0 223.0,199.0 152.0,158.0" fill="#9a574e" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="front" /><polygon points="223.0,174.0 294.0,133.0 294.0,158.0 223.0,199.0" fill="#604253" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="side" /><polygon points="309.0,184.0 330.0,171.9 351.0,184.0 330.0,196.1" fill="#d7a85f" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="top" /><polygon points="309.0,184.0 330.0,196.1 330.0,204.1 309.0,192.0" fill="#87504d" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="front" /><polygon points="330.0,196.1 351.0,184.0 351.0,192.0 330.0,204.1" fill="#563b49" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="side" /><polygon points="162,128 222,94 284,128 222,162" fill="#d59568" stroke="#ffe0ae" stroke-width="1.5" /><polygon points="222,162 284,128 284,139 222,173" fill="#704353" stroke="#f5d7a9" stroke-width="1.2" /><polygon points="162,128 222,162 222,173 162,139" fill="#87504d" stroke="#f5d7a9" stroke-width="1.2" />
+<g fill="#5a3547" stroke="#f5d7a9" stroke-width=".6"><path d="M 181.0,124.0 L 190.0,119.0 L 192.0,123.0 L 183.0,128.0 L 181.0,124.0 M 199.0,119.0 L 208.0,114.0 L 210.0,118.0 L 201.0,123.0 L 199.0,119.0 M 217.0,125.0 L 226.0,120.0 L 228.0,124.0 L 219.0,129.0 L 217.0,125.0 M 235.0,132.0 L 244.0,127.0 L 246.0,131.0 L 237.0,136.0 L 235.0,132.0 M 189.0,137.0 L 198.0,132.0 L 200.0,136.0 L 191.0,141.0 L 189.0,137.0 M 208.0,144.0 L 217.0,139.0 L 219.0,143.0 L 210.0,148.0 L 208.0,144.0 M 227.0,149.0 L 236.0,144.0 L 238.0,148.0 L 229.0,153.0 L 227.0,149.0 M 246.0,142.0 L 255.0,137.0 L 257.0,141.0 L 248.0,146.0 L 246.0,142.0" /></g>
+<path d="M 299.0,113.0 L 341.0,89.0 L 346.0,96.0 L 304.0,120.0 L 299.0,113.0" fill="url(#sand)" stroke="#fff0d5" stroke-width="1.2" /><path d="M 339.0,90.0 L 350.0,84.0 L 357.0,95.0 L 346.0,101.0 L 339.0,90.0" fill="#826149" stroke="#ffe7bd" stroke-width="1" />
+<ellipse cx="319" cy="160" rx="21" ry="11" fill="none" stroke="#d8b374" stroke-width="5" /><ellipse cx="319" cy="160" rx="9" ry="4" fill="#563c4a" />
+<path d="M 181.0,124.0 L 199.0,114.0 L 217.0,125.0 L 235.0,132.0" fill="none" stroke="#9ce7ed" stroke-width="2.3" stroke-dasharray="4 6" class="atlas-motion" />
+</g><text x="105" y="270" text-anchor="middle" fill="#ffe2a1" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Argile</text><text x="240" y="270" text-anchor="middle" fill="#9ce7ed" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Signes</text><text x="375" y="270" text-anchor="middle" fill="#ffc0a4" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Sceau</text>
+</svg>

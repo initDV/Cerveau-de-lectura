@@ -1,0 +1,32 @@
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="5" data-isometric-scene="true">
+<title>HIS-004 — Complexe pyramidal</title><desc>Pyramide, temples reliés par une chaussée et zone cultivée au bord du Nil évoquent les composantes d’un complexe royal de l’Ancien Empire; le plan variait selon le règne.</desc><style>@keyframes drift{to{stroke-dashoffset:-24}}.atlas-motion{animation:drift 7.2s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="soil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5b86e" /><stop offset=".52" stop-color="#a96242" /><stop offset="1" stop-color="#512e3d" /></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#ffd99a" /><stop offset=".46" stop-color="#d17a55" /><stop offset="1" stop-color="#67384b" /></linearGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0bd" /><stop offset=".5" stop-color="#d7a85f" /><stop offset="1" stop-color="#876045" /></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#c9ffef" /><stop offset=".48" stop-color="#45aaa0" /><stop offset="1" stop-color="#155064" /></linearGradient>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#f2dfbc" /><stop offset=".48" stop-color="#aa9077" /><stop offset="1" stop-color="#554957" /></linearGradient>
+ <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#f3d07b" /><stop offset=".48" stop-color="#9b7544" /><stop offset="1" stop-color="#3d4b48" /></linearGradient>
+ <linearGradient id="lapis" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9ce7ed" /><stop offset="1" stop-color="#334f88" /></linearGradient>
+ <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd889" /><stop offset=".52" stop-color="#d76858" /><stop offset="1" stop-color="#763d5a" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#e9bd78" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#e9bd78" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#a66c40" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#a66c40" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#a66c40" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="50" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">HIS-004 · Complexe pyramidal</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="235" rx="184" ry="2.4" fill="#01070c" opacity=".88" />
+<polygon points="109.0,200.0 174.0,162.5 239.0,200.0 174.0,237.5" fill="#e8c783" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="top" /><polygon points="109.0,200.0 174.0,237.5 174.0,245.5 109.0,208.0" fill="#a77753" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="front" /><polygon points="174.0,237.5 239.0,200.0 239.0,208.0 174.0,245.5" fill="#644654" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="side" /><polygon points="296.0,188.0 329.0,168.9 362.0,188.0 329.0,207.1" fill="#e9c57b" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="top" /><polygon points="296.0,188.0 329.0,207.1 329.0,225.1 296.0,206.0" fill="#a26b51" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="front" /><polygon points="329.0,207.1 362.0,188.0 362.0,206.0 329.0,225.1" fill="#684753" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="side" /><polygon points="101,186 174,144 247,186 174,228" fill="#856048" stroke="#ffe8b6" stroke-width="1.1" /><polygon points="174,89 101,186 174,228" fill="#f0ca7e" stroke="#fff1c8" stroke-width="1.5" /><polygon points="174,89 247,186 174,228" fill="#bd8858" stroke="#fff1c8" stroke-width="1.5" /><path d="M 174.0,97.0 L 174.0,221.0 M 160.0,108.0 L 115.0,173.0 M 174.0,108.0 L 219.0,173.0" stroke="#f8e0aa" stroke-width="1.2" opacity=".55" />
+<polygon points="294,163 329,143 364,163 329,183" fill="#d7a85f" stroke="#ffedc4" stroke-width="1.1" /><polygon points="329,129 294,163 329,183" fill="#e8bd74" stroke="#ffedc4" stroke-width="1.2" /><polygon points="329,129 364,163 329,183" fill="#ad7956" stroke="#ffedc4" stroke-width="1.2" />
+<path d="M 247.0,187.0 L 294.0,163.0" stroke="#f0d28b" stroke-width="13" /><path d="M 247.0,187.0 L 294.0,163.0" stroke="#ffe5a4" stroke-width="2" stroke-dasharray="4 7" />
+<path d="M 85.0,206.0 Q 119.0,193.0 152.0,206.0 Q 185.0,219.0 219.0,206.0" fill="none" stroke="#57cbd0" stroke-width="7" /><path d="M 95.0,207.0 Q 129.0,194.0 162.0,207.0 Q 195.0,220.0 229.0,207.0" fill="none" stroke="#b5f0e8" stroke-width="1.5" />
+<path d="M 94.0,207.0 Q 128.0,194.0 161.0,207.0 Q 194.0,220.0 228.0,207.0" fill="none" stroke="#efffff" stroke-width="2" stroke-dasharray="5 8" class="atlas-motion" />
+</g><text x="105" y="270" text-anchor="middle" fill="#ffe2a1" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Pyramide</text><text x="240" y="270" text-anchor="middle" fill="#9ce7ed" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Chaussée</text><text x="375" y="270" text-anchor="middle" fill="#ffc0a4" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Temple</text>
+</svg>

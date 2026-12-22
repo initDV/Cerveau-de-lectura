@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="8" data-isometric-scene="true">
+<title>SAN-017 — Reins et filtration</title><desc>Les reins filtrent une partie du plasma au glomérule; réabsorption et sécrétion tubulaires modifient le filtrat avant qu'il ne devienne urine.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 6s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+<linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+<linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".5" stop-color="#e7a18a"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+<linearGradient id="vessel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb8a9"/><stop offset=".48" stop-color="#ca5168"/><stop offset="1" stop-color="#7c294b"/></linearGradient>
+<radialGradient id="cell"><stop stop-color="#ffe2e9"/><stop offset="1" stop-color="#ca7297"/></radialGradient>
+<radialGradient id="kidney"><stop stop-color="#ffb7a4"/><stop offset="1" stop-color="#9f3e63"/></radialGradient>
+<radialGradient id="nucleus"><stop stop-color="#dcafe0"/><stop offset="1" stop-color="#694f88"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="52" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Reins : filtration</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/>
+<polygon points="128.5,197.0 176.0,169.6 223.5,197.0 176.0,224.4" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="top"/><polygon points="128.5,197.0 176.0,224.4 176.0,233.4 128.5,206.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="front"/><polygon points="176.0,224.4 223.5,197.0 223.5,206.0 176.0,233.4" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="side"/><polygon points="313.0,197.0 356.0,172.2 399.0,197.0 356.0,221.8" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="top"/><polygon points="313.0,197.0 356.0,221.8 356.0,230.8 313.0,206.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="front"/><polygon points="356.0,221.8 399.0,197.0 399.0,206.0 356.0,230.8" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="side"/><path d="M138 88 C107 91 93 116 100 148 C106 174 128 183 146 170 C161 158 151 144 166 132 C180 121 194 129 198 111 C203 91 172 82 155 87 Z" fill="url(#kidney)" stroke="#ffe4dc" stroke-width="1.6"/>
+<path d="M145 96 C120 102 111 121 116 144 C120 161 133 169 145 158 C155 149 147 138 162 126 C174 116 184 111 181 101 C172 95 157 93 145 96 Z" fill="#ffb18f" stroke="#ffe7d8" stroke-width="1.1"/>
+<path d="M145 107 L159 118 L143 133 L158 145 L143 159 M165 103 L175 115 L162 126 L174 138 L159 153" fill="none" stroke="#ba6683" stroke-width="6" stroke-linejoin="round"/>
+<path d="M169 128 C184 127 190 133 196 143 L201 155" fill="none" stroke="#ffe39a" stroke-width="5" stroke-linecap="round"/>
+<path d="M108 130 C119 129 126 131 136 137" fill="none" stroke="#67ddff" stroke-width="6" stroke-linecap="round"/>
+<path d="M108 139 C119 139 127 141 137 145" fill="none" stroke="#ff9b91" stroke-width="4" stroke-linecap="round"/>
+<!-- zoomed nephron: glomerulus, tubule loop and collecting duct are distinct from its capillary -->
+<circle cx="316" cy="105" r="20" fill="url(#coral)" stroke="#fff0df" stroke-width="1.4"/>
+<path d="M303 105 C304 91 320 89 326 101 C333 115 311 119 307 104 C304 95 318 93 322 104" fill="none" stroke="#b94563" stroke-width="3" stroke-linecap="round"/>
+<path d="M334 105 C348 104 352 111 344 119 C332 130 332 142 344 151 C356 160 369 150 364 139 C360 131 350 130 350 140 C350 153 368 163 375 150 L375 99" fill="none" stroke="#ffe39a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M297 102 C286 97 282 105 289 114 C295 122 294 136 303 144 C313 153 325 151 333 143" fill="none" stroke="#ff8290" stroke-width="3" stroke-linecap="round"/>
+<circle cx="319" cy="112" r="3" fill="#67ddff"/><circle cx="312" cy="117" r="3" fill="#67ddff"/>
+<path d="M319 112 C325 122 332 127 341 131" fill="none" stroke="#67ddff" stroke-width="1.7" stroke-dasharray="3 5" class="atlas-motion"/>
+<ellipse cx="286" cy="101" rx="4.5" ry="3" fill="#c53d59" stroke="#ffd5cb" stroke-width=".6"/>
+<path d="M288 101 C299 96 305 95 311 98" fill="none" stroke="#ff9b91" stroke-width="2" stroke-dasharray="3 4"/>
+<path d="M375 150 C383 160 386 170 386 180" fill="none" stroke="#ffe39a" stroke-width="4" stroke-linecap="round"/>
+</g><text x="116" y="259" text-anchor="middle" fill="#ffd3c5" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Cortex</text><text x="225" y="259" text-anchor="middle" fill="#c4d9ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Médulla</text><text x="372" y="259" text-anchor="middle" fill="#ffe39a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Néphron</text></svg>

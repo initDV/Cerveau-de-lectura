@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="8" data-isometric-scene="true"><title>SAN-023 — Métabolisme énergétique</title><desc>Les cellules transfèrent l'énergie des nutriments vers l'ATP; la glycolyse et les étapes mitochondriales de respiration cellulaire sont montrées schématiquement.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 6s linear infinite}.atlas-motion-off .atlas-motion{animation:none!important}</style><defs>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+<linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+<linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".5" stop-color="#e7a18a"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+<radialGradient id="fruit"><stop stop-color="#ffdc83"/><stop offset="1" stop-color="#de7546"/></radialGradient>
+<radialGradient id="cell"><stop stop-color="#ffe2e9"/><stop offset="1" stop-color="#ca7297"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+<g class="depth-scene" data-safe-bounds="40 24 400 252"><text x="240" y="52" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Métabolisme énergétique</text><ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/><polygon points="95.0,198.0 141.0,171.4 187.0,198.0 141.0,224.6" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="95.0,198.0 141.0,224.6 141.0,233.6 95.0,207.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="141.0,224.6 187.0,198.0 187.0,207.0 141.0,233.6" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="307.0,198.0 353.0,171.4 399.0,198.0 353.0,224.6" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="307.0,198.0 353.0,224.6 353.0,233.6 307.0,207.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><polygon points="353.0,224.6 399.0,198.0 399.0,207.0 353.0,233.6" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3"/><path d="M83 126 C83 94 122 76 166 88 C203 98 216 125 195 149 C173 173 123 173 96 153 C87 146 83 137 83 126Z" fill="url(#coral)" stroke="#ffe9da" stroke-width="1.8"/>
+<path d="M94 126 C95 102 126 91 160 99 C188 106 200 124 183 141 C166 157 130 160 108 146 C99 141 94 134 94 126Z" fill="#273f68" stroke="#f3d1d4" stroke-width="1.5"/>
+<path d="M102 119 C112 105 119 143 130 130 C141 116 147 151 159 136 C169 123 174 144 184 131 M104 132 C113 119 119 151 131 139 C142 127 151 154 161 143 C172 132 177 146 184 138" fill="none" stroke="#ffb7a8" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="112" cy="92" r="4" fill="#ffe39a"/><circle cx="122" cy="88" r="4" fill="#ffe39a"/><circle cx="133" cy="86" r="4" fill="#ffe39a"/>
+<path d="M74 117 L99 117" stroke="#67ddff" stroke-width="2.3" stroke-dasharray="4 5" class="atlas-motion"/><path d="M193 126 L227 126" stroke="#ffe39a" stroke-width="2.5" stroke-dasharray="4 5" class="atlas-motion"/>
+<!-- ATP icon with three phosphate spheres -->
+<path d="M250 111 L266 111 L274 126 L266 141 L250 141 L242 126 Z" fill="#42a7b9" stroke="#e4ffff" stroke-width="1.3"/><circle cx="290" cy="116" r="9" fill="#e5b55f" stroke="#fff0c8"/><circle cx="309" cy="126" r="9" fill="#d99550" stroke="#fff0c8"/><circle cx="290" cy="137" r="9" fill="#c97c53" stroke="#fff0c8"/><path d="M274 126 L281 119 M274 126 L300 126 M274 126 L281 133" stroke="#f1ffff" stroke-width="1.5"/>
+<path d="M330 116 L379 116" fill="none" stroke="#a7f1ff" stroke-width="2" stroke-dasharray="3 5"/><circle cx="391" cy="116" r="10" fill="url(#gold)" stroke="#fff2ca"/><path d="M391 133 L391 153" stroke="#ffb7a8" stroke-width="2" stroke-dasharray="3 5"/>
+
+</g><text x="140" y="259" text-anchor="middle" fill="#ffb7a8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Mitochondrie</text><text x="286" y="259" text-anchor="middle" fill="#ffe39a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">ATP</text><text x="391" y="259" text-anchor="middle" fill="#a7f1ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Énergie</text></svg>

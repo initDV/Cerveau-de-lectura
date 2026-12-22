@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="13">
+<title>CPU-003 — Substrat et interposeur</title><desc>Substrat, dies de calcul, pont silicium local et liaisons die-à-die; schéma d'un exemple de packaging.</desc><defs>
+<linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5ffff" /><stop offset=".45" stop-color="#38d7df" /><stop offset="1" stop-color="#176278" /></linearGradient>
+<linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#235b65" /><stop offset="1" stop-color="#071822" /></linearGradient>
+<filter id="cpu-003-substrat-interposeur-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="cpu-003-substrat-interposeur-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="depth-cpu-003-substrat-interposeur-1" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#366d71" /><stop offset="48%" stop-color="#01080d" /><stop offset="100%" stop-color="#01090e" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-2" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-3" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-4" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-7" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-8" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-9" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-12" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#45767d" /><stop offset="48%" stop-color="#0b3440" /><stop offset="100%" stop-color="#082833" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-16" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-17" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-18" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-21" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#45767d" /><stop offset="48%" stop-color="#0b3440" /><stop offset="100%" stop-color="#082833" /></linearGradient><linearGradient id="depth-cpu-003-substrat-interposeur-27" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#55dce8" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#55dce8" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#178da8" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#178da8" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#178da8" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes flow{from{stroke-dashoffset:0;opacity:.32}50%{opacity:1}to{stroke-dashoffset:-32;opacity:.42}}
+@keyframes bit{0%{transform:translateX(0);opacity:0}12%{opacity:1}82%{transform:translateX(82px);opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes result{0%,65%{opacity:.16}82%,100%{opacity:1}}
+@keyframes gentle-parallax{0%,100%{transform:translateY(0px)}50%{transform:translateY(-1.5px)}}
+.atlas-motion{animation:flow 2s linear infinite}
+.atlas-motion.parallax{animation:gentle-parallax 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.bit{animation:bit 2.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.result{animation:result 2.5s ease-in-out infinite}
+.atlas-motion-off .atlas-motion{animation:none!important}
+</style>
+<g class="depth-scene" data-safe-bounds="56.818 136.447 382.603 113.186" transform="translate(-44.6616 -34.7472) scale(1.1800)"><ellipse class="depth-ground-shadow" cx="248.120" cy="241.000" rx="71.333" ry="2.4" fill="#01070c" opacity=".78" filter="url(#cpu-003-substrat-interposeur-soft-shadow)" /><ellipse cx="240" cy="236" rx="150" ry="5" fill="url(#depth-cpu-003-substrat-interposeur-1)" opacity=".34" />
+<g class="atlas-motion parallax" data-safe-bounds="42 32 396 234"><polygon points="86,182 392,182 410.24,171.36 104.24,171.36" fill="url(#depth-cpu-003-substrat-interposeur-2)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<polygon points="392,182 392,218 410.24,207.36 410.24,171.36" fill="url(#depth-cpu-003-substrat-interposeur-3)" stroke="#69a7ff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<polygon points="86,182 392,182 392,218 86,218" fill="url(#depth-cpu-003-substrat-interposeur-4)" stroke="#69a7ff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<line x1="86" y1="182" x2="104.24" y2="171.36" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="392" y1="182" x2="410.24" y2="171.36" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<polygon points="125,149 236,149 242.72,145.08 131.72,145.08" fill="url(#depth-cpu-003-substrat-interposeur-7)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<polygon points="236,149 236,177 242.72,173.08 242.72,145.08" fill="url(#depth-cpu-003-substrat-interposeur-8)" stroke="#69a7ff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<polygon points="125,149 236,149 236,177 125,177" fill="url(#depth-cpu-003-substrat-interposeur-9)" stroke="#69a7ff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<line x1="125" y1="149" x2="131.72" y2="145.08" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="236" y1="149" x2="242.72" y2="145.08" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<rect x="133" y="156" width="95" height="7.84" rx="2" fill="url(#depth-cpu-003-substrat-interposeur-12)" stroke="#e8fcff" stroke-width="1.65" opacity="0.9" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<path d="M 139 161 L 145 161" fill="none" stroke="#69a7ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 151 161 L 157 161" fill="none" stroke="#69a7ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 163 161 L 169 161" fill="none" stroke="#69a7ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<polygon points="250,149 346,149 352.72,145.08 256.72,145.08" fill="url(#depth-cpu-003-substrat-interposeur-16)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<polygon points="346,149 346,177 352.72,173.08 352.72,145.08" fill="url(#depth-cpu-003-substrat-interposeur-17)" stroke="#ff78bd" stroke-width="1.65" opacity="0.98" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<polygon points="250,149 346,149 346,177 250,177" fill="url(#depth-cpu-003-substrat-interposeur-18)" stroke="#ff78bd" stroke-width="1.65" opacity="0.98" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<line x1="250" y1="149" x2="256.72" y2="145.08" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="346" y1="149" x2="352.72" y2="145.08" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<rect x="258" y="156" width="80" height="7.84" rx="2" fill="url(#depth-cpu-003-substrat-interposeur-21)" stroke="#e8fcff" stroke-width="1.65" opacity="0.9" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<path d="M 264 161 L 270 161" fill="none" stroke="#ff78bd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 276 161 L 282 161" fill="none" stroke="#ff78bd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 288 161 L 294 161" fill="none" stroke="#ff78bd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<polygon points="226,169 253,169 258.76,165.64 231.76,165.64" fill="#56bac2" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" />
+<polygon points="253,169 253,177 258.76,173.64 258.76,165.64" fill="#092631" stroke="#ffc36b" stroke-width="1.5" opacity="0.98" />
+<polygon points="226,169 253,169 253,177 226,177" fill="url(#depth-cpu-003-substrat-interposeur-27)" stroke="#ffc36b" stroke-width="1.65" opacity="0.98" filter="url(#cpu-003-substrat-interposeur-edge-glow)" class="depth-emphasis" />
+<line x1="226" y1="169" x2="231.76" y2="165.64" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="253" y1="169" x2="258.76" y2="165.64" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<path d="M 226 168 L 226 160 L 230 156 L 230 150" fill="none" stroke="#ffc36b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" />
+<path d="M 231 168 L 231 160 L 235 156 L 235 150" fill="none" stroke="#ffc36b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" />
+<path d="M 236 168 L 236 160 L 240 156 L 240 150" fill="none" stroke="#ffc36b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" />
+<path d="M 241 168 L 241 160 L 245 156 L 245 150" fill="none" stroke="#ffc36b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" />
+<path d="M 246 168 L 246 160 L 250 156 L 250 150" fill="none" stroke="#ffc36b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" />
+<path d="M 174 153 L 204 153 L 226 153" fill="none" stroke="#69a7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="174" cy="153" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="226" cy="153" r="3" fill="#69a7ff" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 254 153 L 282 153 L 307 153" fill="none" stroke="#ff78bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="254" cy="153" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="307" cy="153" r="3" fill="#ff78bd" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<rect x="111" y="220" width="9" height="5" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="1" />
+<rect x="137" y="220" width="9" height="5" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="1" />
+<rect x="163" y="220" width="9" height="5" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="1" />
+<rect x="189" y="220" width="9" height="5" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="1" />
+<rect x="215" y="220" width="9" height="5" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="1" />
+<rect x="241" y="220" width="9" height="5" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="1" />
+<rect x="267" y="220" width="9" height="5" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="1" />
+<rect x="293" y="220" width="9" height="5" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="1" />
+<rect x="319" y="220" width="9" height="5" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="1" />
+<rect x="345" y="220" width="9" height="5" rx="1" fill="#ffc36b" stroke="#ffe4a6" stroke-width="1.15" opacity="1" /></g>
+</g><text x="240.000" y="46.400" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#e8fcff" stroke="#06141d" stroke-width="2" paint-order="stroke">Substrat</text>
+<text x="145.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#69a7ff" stroke="#06141d" stroke-width="2" paint-order="stroke">Pont local</text>
+<text x="335.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#ffc36b" stroke="#06141d" stroke-width="2" paint-order="stroke">Dies reliés</text></svg>

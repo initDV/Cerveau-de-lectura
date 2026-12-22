@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="8" data-isometric-scene="true">
+<title>SAN-020 — Immunité innée et adaptative</title><desc>L'immunité innée comprend des défenses rapides et des barrières; l'immunité adaptative mobilise des lymphocytes spécifiques et peut former une mémoire.</desc><style>@keyframes flow{to{stroke-dashoffset:-24}}.atlas-motion{animation:flow 6s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#e1ffff"/><stop offset=".48" stop-color="#55c9cf"/><stop offset="1" stop-color="#14566f"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72d9e1"/><stop offset=".48" stop-color="#286f8c"/><stop offset="1" stop-color="#10273d"/></linearGradient>
+<linearGradient id="purple" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#b6d2ff"/><stop offset=".48" stop-color="#4a6695"/><stop offset="1" stop-color="#202945"/></linearGradient>
+<linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d2"/><stop offset=".5" stop-color="#ff927e"/><stop offset="1" stop-color="#783b5e"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c2"/><stop offset="1" stop-color="#e69b45"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3c3"/><stop offset=".5" stop-color="#e7a18a"/><stop offset="1" stop-color="#86506c"/></linearGradient>
+<linearGradient id="vessel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb8a9"/><stop offset=".48" stop-color="#ca5168"/><stop offset="1" stop-color="#7c294b"/></linearGradient>
+<radialGradient id="cell"><stop stop-color="#ffe2e9"/><stop offset="1" stop-color="#ca7297"/></radialGradient>
+<radialGradient id="kidney"><stop stop-color="#ffb7a4"/><stop offset="1" stop-color="#9f3e63"/></radialGradient>
+<radialGradient id="nucleus"><stop stop-color="#dcafe0"/><stop offset="1" stop-color="#694f88"/></radialGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#ffad98" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#ffad98" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#48b9c7" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#48b9c7" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#48b9c7" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="52" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Défenses immunitaires</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="236" rx="190" ry="2.4" fill="#01070c" opacity=".9"/>
+<polygon points="105.0,198.0 155.0,169.1 205.0,198.0 155.0,226.9" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="top"/><polygon points="105.0,198.0 155.0,226.9 155.0,235.9 105.0,207.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="front"/><polygon points="155.0,226.9 205.0,198.0 205.0,207.0 155.0,235.9" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="side"/><polygon points="303.0,198.0 350.0,170.9 397.0,198.0 350.0,225.1" fill="url(#teal)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="top"/><polygon points="303.0,198.0 350.0,225.1 350.0,234.1 303.0,207.0" fill="url(#blue)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="front"/><polygon points="350.0,225.1 397.0,198.0 397.0,207.0 350.0,234.1" fill="url(#purple)" stroke="#e1ffff" stroke-width="1.1" stroke-linejoin="round" data-iso-face="true" data-volume-tone-count="3" data-iso-orientation="side"/><!-- layered epithelial barrier with a gap-free surface and a sentinel phagocyte below -->
+<path d="M65 104 L229 104 L229 117 L65 117 Z" fill="url(#gold)" stroke="#fff0c4" stroke-width="1.1"/>
+<path d="M65 118 L229 118 L229 127 L65 127 Z" fill="url(#coral)" stroke="#ffe4d9" stroke-width=".9"/>
+<path d="M79 100 C76 89 80 79 89 75 C99 83 100 94 96 103 Z" fill="#90d4af" stroke="#ddffeb" stroke-width="1.1"/>
+<circle cx="111" cy="92" r="5" fill="#ff7c91" stroke="#ffe4ec" stroke-width=".8"/><circle cx="124" cy="84" r="4" fill="#ff7c91" stroke="#ffe4ec" stroke-width=".8"/><circle cx="136" cy="96" r="3.5" fill="#ff7c91"/>
+<!-- innate phagocyte engulfs a particle just beneath the barrier -->
+<path d="M131 154 C118 139 126 129 141 132 C148 119 163 126 163 139 C178 135 183 148 173 158 C176 172 161 178 151 169 C140 179 127 169 131 154 Z" fill="url(#cell)" stroke="#ffe8ef" stroke-width="1.3"/>
+<circle cx="151" cy="151" r="9" fill="url(#nucleus)" stroke="#f3e3ff" stroke-width=".8"/>
+<circle cx="169" cy="143" r="3.2" fill="#ff7c91"/><path d="M171 143 C180 137 184 131 186 123" fill="none" stroke="#ff9b91" stroke-width="1.8" stroke-dasharray="3 4"/>
+<!-- adaptive B/T lymphocytes and antibody Y-shapes indicate specificity and memory -->
+<circle cx="300" cy="130" r="22" fill="url(#nucleus)" stroke="#e9ddff" stroke-width="1.3"/>
+<circle cx="300" cy="130" r="10" fill="#4e477f" stroke="#e1d4ff" stroke-width=".8"/>
+<path d="M317 124 L327 116 M327 116 L333 108 M327 116 L335 120" fill="none" stroke="#ffe39a" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M343 111 L351 101 M351 101 L359 94 M351 101 L359 106 M365 128 L373 118 M373 118 L381 111 M373 118 L382 123" fill="none" stroke="#ffe39a" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="396" cy="144" r="17" fill="#8ab6e4" stroke="#e4f3ff" stroke-width="1.2"/><circle cx="396" cy="144" r="7" fill="#4c6694"/>
+<path d="M218 145 C244 133 258 130 276 130" fill="none" stroke="#a7f1ff" stroke-width="2" stroke-dasharray="4 5" class="atlas-motion"/>
+<path d="M322 147 C337 154 351 157 370 153" fill="none" stroke="#b6d2ff" stroke-width="2" stroke-dasharray="3 5"/>
+</g><text x="90" y="259" text-anchor="middle" fill="#ffe39a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Barrière</text><text x="185" y="259" text-anchor="middle" fill="#ffb7a8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Innée</text><text x="282" y="259" text-anchor="middle" fill="#d6c5ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Adaptative</text><text x="398" y="259" text-anchor="middle" fill="#b6d2ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Mémoire</text></svg>

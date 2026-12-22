@@ -1,0 +1,33 @@
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="5" data-isometric-scene="true">
+<title>HIS-007 — Bronze rituel Shang</title><desc>Vase tripode à poignées, décor en relief et ligne de joint évoquent les formes des bronzes rituels Shang; l’objet montré est une création originale, pas une réplique précise.</desc><style>@keyframes drift{to{stroke-dashoffset:-24}}.atlas-motion{animation:drift 7.2s linear infinite}.atlas-motion-off .atlas-motion{animation:none !important}</style><defs>
+ <linearGradient id="soil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5b86e" /><stop offset=".52" stop-color="#a96242" /><stop offset="1" stop-color="#512e3d" /></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#ffd99a" /><stop offset=".46" stop-color="#d17a55" /><stop offset="1" stop-color="#67384b" /></linearGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0bd" /><stop offset=".5" stop-color="#d7a85f" /><stop offset="1" stop-color="#876045" /></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#c9ffef" /><stop offset=".48" stop-color="#45aaa0" /><stop offset="1" stop-color="#155064" /></linearGradient>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#f2dfbc" /><stop offset=".48" stop-color="#aa9077" /><stop offset="1" stop-color="#554957" /></linearGradient>
+ <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#f3d07b" /><stop offset=".48" stop-color="#9b7544" /><stop offset="1" stop-color="#3d4b48" /></linearGradient>
+ <linearGradient id="lapis" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9ce7ed" /><stop offset="1" stop-color="#334f88" /></linearGradient>
+ <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd889" /><stop offset=".52" stop-color="#d76858" /><stop offset="1" stop-color="#763d5a" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#e9bd78" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#e9bd78" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#a66c40" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#a66c40" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#a66c40" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<g class="depth-scene" data-safe-bounds="40 24 400 252">
+<text x="240" y="50" text-anchor="middle" fill="#effcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">HIS-007 · Bronze rituel Shang</text>
+<ellipse class="depth-ground-shadow" cx="240" cy="235" rx="184" ry="2.4" fill="#01070c" opacity=".88" />
+<polygon points="150.0,175.0 240.0,123.0 330.0,175.0 240.0,227.0" fill="#876846" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="top" /><polygon points="150.0,175.0 240.0,227.0 240.0,235.0 150.0,183.0" fill="#59444a" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="front" /><polygon points="240.0,227.0 330.0,175.0 330.0,183.0 240.0,235.0" fill="#3d3945" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="side" /><polygon points="163.0,195.0 240.0,150.5 317.0,195.0 240.0,239.5" fill="#735c46" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="top" /><polygon points="163.0,195.0 240.0,239.5 240.0,251.5 163.0,207.0" fill="#50404a" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="front" /><polygon points="240.0,239.5 317.0,195.0 317.0,207.0 240.0,251.5" fill="#353645" stroke="#fff0d5" stroke-width="1.05" stroke-linejoin="round" data-iso-face="true" data-isometric-feature="architecture" data-iso-orientation="side" /><path d="M 171.0,106.0 Q 144.0,75.0 135.0,102.0 Q 130.0,120.0 160.0,122.0 M 309.0,106.0 Q 336.0,75.0 345.0,102.0 Q 350.0,120.0 320.0,122.0" fill="none" stroke="url(#bronze)" stroke-width="12" /><path d="M 171.0,106.0 Q 144.0,75.0 135.0,102.0 Q 130.0,120.0 160.0,122.0 M 309.0,106.0 Q 336.0,75.0 345.0,102.0 Q 350.0,120.0 320.0,122.0" fill="none" stroke="#ffe7a6" stroke-width="1.6" />
+<path d="M 177.0,105.0 L 303.0,105.0 L 294.0,166.0 Q 287.0,196.0 240.0,196.0 Q 193.0,196.0 186.0,166.0 L 177.0,105.0" fill="url(#bronze)" stroke="#ffe9b2" stroke-width="1.7" /><ellipse cx="240" cy="105" rx="63" ry="16" fill="#d3a35a" stroke="#fff0c9" stroke-width="1.6" /><ellipse cx="240" cy="105" rx="45" ry="9" fill="#342f3d" stroke="#f3d28e" stroke-width="1.2" />
+<path d="M 188.0,120.0 Q 240.0,142.0 292.0,120.0 M 183.0,153.0 Q 240.0,175.0 297.0,153.0" fill="none" stroke="#ffdf92" stroke-width="2.4" /><path d="M 191.0,132.0 Q 211.0,114.0 229.0,132.0 Q 240.0,143.0 251.0,132.0 Q 269.0,114.0 289.0,132.0 L 279.0,148.0 L 201.0,148.0 L 191.0,132.0" fill="#33484a" stroke="#e8c773" stroke-width="1.5" />
+<ellipse cx="218" cy="137" rx="7" ry="9" fill="#e8c773" /><ellipse cx="262" cy="137" rx="7" ry="9" fill="#e8c773" /><path d="M 200.0,186.0 L 191.0,213.0 L 208.0,213.0 L 220.0,195.0 M 280.0,186.0 L 289.0,213.0 L 272.0,213.0 L 260.0,195.0" fill="#886441" stroke="#ffe7ab" stroke-width="1.5" />
+<path d="M 167.0,104.0 L 167.0,149.0 M 313.0,104.0 L 313.0,149.0" fill="none" stroke="#fff0cf" stroke-width="1" stroke-dasharray="3 5" />
+<path d="M 195.0,111.0 Q 240.0,128.0 285.0,111.0" fill="none" stroke="#fff0cf" stroke-width="2" stroke-dasharray="4 7" class="atlas-motion" />
+</g><text x="105" y="270" text-anchor="middle" fill="#ffe2a1" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Poignées</text><text x="240" y="270" text-anchor="middle" fill="#9ce7ed" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Vase</text><text x="375" y="270" text-anchor="middle" fill="#ffc0a4" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Pieds</text>
+</svg>

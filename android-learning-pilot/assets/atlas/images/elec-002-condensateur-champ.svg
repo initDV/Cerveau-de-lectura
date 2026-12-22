@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="0">
+<title>Condensateur — charge et champ</title><desc>Deux armatures séparées par un diélectrique stockent de l'énergie dans un champ électrique; les charges ne traversent pas le diélectrique.</desc>
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72cbd1" /><stop offset=".45" stop-color="#246171" /><stop offset="1" stop-color="#102d3b" /></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0bd" /><stop offset=".5" stop-color="#d6a655" /><stop offset="1" stop-color="#85552f" /></linearGradient>
+ <linearGradient id="core" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#6e9eb1" /><stop offset=".55" stop-color="#2e586d" /><stop offset="1" stop-color="#173647" /></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#9ee6e5" stop-opacity=".5" /><stop offset=".5" stop-color="#27717d" stop-opacity=".34" /><stop offset="1" stop-color="#a7ece5" stop-opacity=".53" /></linearGradient>
+ <linearGradient id="dielectric" x1="0" y1="0" x2="1" y2="0" data-volume-tone-count="3"><stop stop-color="#226e7f" /><stop offset=".5" stop-color="#2f8790" /><stop offset="1" stop-color="#153b49" /></linearGradient>
+<filter id="elec-002-condensateur-champ-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="elec-002-condensateur-champ-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#53d8c4" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#53d8c4" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#168d78" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#168d78" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#168d78" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes current-flow{to{stroke-dashoffset:-28}} .atlas-motion{animation:current-flow 1.8s linear infinite}
+.atlas-motion-off .atlas-motion { animation: none !important; }
+</style>
+<g class="depth-scene" data-safe-bounds="46.000 96.886 388.000 122.627" transform="translate(-47.4074 -31.2494) scale(1.1975)"><ellipse class="depth-ground-shadow" cx="240.000" cy="207.000" rx="71.280" ry="2.4" fill="#01070c" opacity=".78" filter="url(#elec-002-condensateur-champ-soft-shadow)" /><g stroke-linecap="round" stroke-linejoin="round"><polyline stroke="#7f9ea6" stroke-width="3" points="78.00,157.00 184.00,157.00" /><polyline stroke="#7f9ea6" stroke-width="3" points="296.00,157.00 402.00,157.00" /><polyline class="atlas-motion" fill="none" stroke="#ffc36b" stroke-width="2.5" stroke-dasharray="6 7" points="78.00,157.00 184.00,157.00" /><rect x="185" y="107" width="20" height="100" rx="3" fill="url(#gold)" stroke="#ffde9a" stroke-width="2" filter="url(#elec-002-condensateur-champ-edge-glow)" class="depth-emphasis" /><rect x="275" y="107" width="20" height="100" rx="3" fill="url(#gold)" stroke="#ffde9a" stroke-width="2" filter="url(#elec-002-condensateur-champ-edge-glow)" class="depth-emphasis" /><rect x="207" y="113" width="66" height="88" rx="7" fill="url(#dielectric)" stroke="#56d7d6" stroke-width="1.65" filter="url(#elec-002-condensateur-champ-edge-glow)" class="depth-emphasis" /><polyline stroke="#94f2e4" stroke-width="2" stroke-dasharray="3 7" points="222.00,124.00 222.00,190.00" /><polyline stroke="#94f2e4" stroke-width="2" stroke-dasharray="3 7" points="239.00,124.00 239.00,190.00" /><polyline stroke="#94f2e4" stroke-width="2" stroke-dasharray="3 7" points="256.00,124.00 256.00,190.00" /><circle cx="195" cy="128" r="4" fill="#ffbf69" /><circle cx="195" cy="151" r="4" fill="#ffbf69" /><circle cx="195" cy="174" r="4" fill="#ffbf69" /><circle cx="285" cy="128" r="4" fill="#69a7ff" /><circle cx="285" cy="151" r="4" fill="#69a7ff" /><circle cx="285" cy="174" r="4" fill="#69a7ff" /><polyline stroke="#93f2e8" stroke-width="1.3" stroke-dasharray="2 6" opacity=".85" points="204.00,120.00 274.00,120.00" /><polyline stroke="#93f2e8" stroke-width="1.3" stroke-dasharray="2 6" opacity=".85" points="204.00,144.00 274.00,144.00" /><polyline stroke="#93f2e8" stroke-width="1.3" stroke-dasharray="2 6" opacity=".85" points="204.00,168.00 274.00,168.00" /><polyline stroke="#93f2e8" stroke-width="1.3" stroke-dasharray="2 6" opacity=".85" points="204.00,192.00 274.00,192.00" /><polyline fill="none" stroke="#8be0b1" stroke-width="2" points="320.00,202.00 320.00,166.00" /><polyline fill="none" stroke="#8be0b1" stroke-width="2" points="314.00,172.00 320.00,166.00 326.00,172.00" /></g>
+</g><text x="240.000" y="49.000" text-anchor="middle" fill="#e8fcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Condensateur</text>
+<text x="240.000" y="78.000" text-anchor="middle" fill="#88efbd" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Lot 01 · Matériel électronique</text>
+<text x="102.000" y="260.000" text-anchor="middle" fill="#69a7ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Armature +Q</text>
+<text x="240.000" y="260.000" text-anchor="middle" fill="#ffc36b" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Champ E</text>
+<text x="378.000" y="260.000" text-anchor="middle" fill="#88efbd" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Énergie</text>
+</svg>

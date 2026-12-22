@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="0">
+<title>Relais électromécanique — bobine et contacts</title><desc>Une bobine devient un électroaimant et déplace une armature qui commute des contacts; commande et circuit de charge restent isolés mécaniquement.</desc>
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72cbd1" /><stop offset=".45" stop-color="#246171" /><stop offset="1" stop-color="#102d3b" /></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0bd" /><stop offset=".5" stop-color="#d6a655" /><stop offset="1" stop-color="#85552f" /></linearGradient>
+ <linearGradient id="core" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#6e9eb1" /><stop offset=".55" stop-color="#2e586d" /><stop offset="1" stop-color="#173647" /></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#9ee6e5" stop-opacity=".5" /><stop offset=".5" stop-color="#27717d" stop-opacity=".34" /><stop offset="1" stop-color="#a7ece5" stop-opacity=".53" /></linearGradient>
+ <linearGradient id="dielectric" x1="0" y1="0" x2="1" y2="0" data-volume-tone-count="3"><stop stop-color="#226e7f" /><stop offset=".5" stop-color="#2f8790" /><stop offset="1" stop-color="#153b49" /></linearGradient>
+<filter id="elec-009-relais-electromecanique-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="elec-009-relais-electromecanique-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#53d8c4" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#53d8c4" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#168d78" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#168d78" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#168d78" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes current-flow{to{stroke-dashoffset:-28}} .atlas-motion{animation:current-flow 1.8s linear infinite}
+.atlas-motion-off .atlas-motion { animation: none !important; }
+</style>
+<g class="depth-scene" data-safe-bounds="46.000 119.495 339.000 105.410" transform="translate(-60.1774 -48.0860) scale(1.2792)"><ellipse class="depth-ground-shadow" cx="215.500" cy="211.000" rx="58.300" ry="2.4" fill="#01070c" opacity=".78" filter="url(#elec-009-relais-electromecanique-soft-shadow)" /><g stroke-linecap="round" stroke-linejoin="round"><rect x="83" y="137" width="104" height="50" rx="7" fill="url(#core)" stroke="#84d9df" stroke-width="2" filter="url(#elec-009-relais-electromecanique-edge-glow)" class="depth-emphasis" /><polyline stroke="#f2a86d" stroke-width="4" points="98.00,142.00 98.00,182.00" /><polyline stroke="#f2a86d" stroke-width="4" points="112.00,142.00 112.00,182.00" /><polyline stroke="#f2a86d" stroke-width="4" points="126.00,142.00 126.00,182.00" /><polyline stroke="#f2a86d" stroke-width="4" points="140.00,142.00 140.00,182.00" /><polyline stroke="#f2a86d" stroke-width="4" points="154.00,142.00 154.00,182.00" /><polyline stroke="#f2a86d" stroke-width="4" points="168.00,142.00 168.00,182.00" /><polyline stroke="#d9ebed" stroke-width="5" points="188.00,162.00 237.00,162.00 276.00,136.00" /><circle cx="238" cy="162" r="6" fill="#ffc36b" stroke="#fff0c8" stroke-width="2" /><polyline stroke="#9ab7bd" stroke-width="4" points="277.00,136.00 306.00,136.00" /><polyline stroke="#9ab7bd" stroke-width="4" points="277.00,188.00 306.00,188.00" /><circle cx="306" cy="136" r="5" fill="#8be0b1" /><circle cx="306" cy="188" r="5" fill="#f39abb" /><polyline class="atlas-motion" fill="none" stroke="#ffc36b" stroke-width="2" stroke-dasharray="5 5" points="238.00,162.00 273.00,141.00" /><polyline stroke="#7797a0" stroke-width="2" points="306.00,136.00 348.00,136.00" /><polyline stroke="#7797a0" stroke-width="2" points="306.00,188.00 348.00,188.00" /><polyline stroke="#5b7b84" stroke-width="2" points="84.00,211.00 184.00,211.00" /><polyline stroke="#5b7b84" stroke-width="2" points="84.00,211.00 84.00,198.00" /><polyline stroke="#5b7b84" stroke-width="2" points="184.00,211.00 184.00,198.00" /></g>
+</g><text x="240.000" y="49.000" text-anchor="middle" fill="#e8fcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Relais électromécanique</text>
+<text x="240.000" y="78.000" text-anchor="middle" fill="#88efbd" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Lot 01 · Matériel électronique</text>
+<text x="102.000" y="260.000" text-anchor="middle" fill="#69a7ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Bobine</text>
+<text x="240.000" y="260.000" text-anchor="middle" fill="#ffc36b" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Armature</text>
+<text x="378.000" y="260.000" text-anchor="middle" fill="#88efbd" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Contacts</text>
+</svg>

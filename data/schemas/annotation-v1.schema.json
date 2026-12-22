@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Annotation locale Cerveau v1",
+  "type": "object",
+  "required": ["schema_version", "text", "context_mode", "candidates", "decision", "reason", "comment", "source", "annotator", "date"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "text": {"type": "string", "minLength": 1},
+    "context_mode": {"enum": ["auto", "technique", "recit"]},
+    "candidates": {"type": "array", "items": {"type": "object"}},
+    "engine_placements": {"type": "array", "items": {"type": "object"}},
+    "corrected_text": {"type": "string"},
+    "manual_placements": {"type": "array", "items": {"type": "object", "required": ["card_id", "excerpt"]}},
+    "decision": {"type": "object"},
+    "reason_code": {
+      "enum": ["placed", "simple_mention", "recently_shown", "too_close", "out_of_context", "weak_trigger", "ambiguity", "user_blocked", "force_conflict", "quota_reached", "quoted_only", "negated_trigger", "narrative_exclusion", "emotion_gate", "unspecified"],
+      "description": "Pour une décision reject destinée au tri, les motifs négatifs de contenu sont simple_mention, out_of_context, weak_trigger, quoted_only, negated_trigger, narrative_exclusion ou emotion_gate. Les raisons temporaires/de préférence restent à vérifier. Voir docs/DECISIONS.md."
+    },
+    "triage_evidence": {"$ref": "triage-evidence-v1.schema.json"},
+    "reason": {"type": "string"},
+    "comment": {"type": "string"},
+    "source": {"type": "object", "required": ["kind", "license"], "properties": {"kind": {"enum": ["rak_correction", "reviewed_suggestion", "video", "synthetic", "other", "gold"]}, "license": {"type": "string"}}, "additionalProperties": true},
+    "annotator": {"type": "string"},
+    "date": {"type": "string", "format": "date"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "source_id": {"type": "string"}
+  },
+  "additionalProperties": false
+}

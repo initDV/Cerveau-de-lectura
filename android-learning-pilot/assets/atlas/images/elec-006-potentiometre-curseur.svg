@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="2">
+<title>Potentiomètre — piste et curseur</title><desc>Une piste résistive et un curseur mobile donnent un diviseur à trois bornes ou une résistance variable à deux bornes; la charge influe sur la sortie.</desc>
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#72cbd1" /><stop offset=".45" stop-color="#246171" /><stop offset="1" stop-color="#102d3b" /></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#fff0bd" /><stop offset=".5" stop-color="#d6a655" /><stop offset="1" stop-color="#85552f" /></linearGradient>
+ <linearGradient id="core" x1="0" y1="0" x2="1" y2="1" data-volume-tone-count="3"><stop stop-color="#6e9eb1" /><stop offset=".55" stop-color="#2e586d" /><stop offset="1" stop-color="#173647" /></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1" data-volume-tone-count="3"><stop stop-color="#9ee6e5" stop-opacity=".5" /><stop offset=".5" stop-color="#27717d" stop-opacity=".34" /><stop offset="1" stop-color="#a7ece5" stop-opacity=".53" /></linearGradient>
+ <linearGradient id="dielectric" x1="0" y1="0" x2="1" y2="0" data-volume-tone-count="3"><stop stop-color="#226e7f" /><stop offset=".5" stop-color="#2f8790" /><stop offset="1" stop-color="#153b49" /></linearGradient>
+<filter id="elec-006-potentiometre-curseur-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="elec-006-potentiometre-curseur-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="depth-elec-006-potentiometre-curseur-1" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#3a6c78" /><stop offset="48%" stop-color="#102c39" /><stop offset="100%" stop-color="#0b1f2a" /></linearGradient><linearGradient id="depth-elec-006-potentiometre-curseur-2" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396c77" /><stop offset="48%" stop-color="#0a1b25" /><stop offset="100%" stop-color="#07151d" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#53d8c4" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#53d8c4" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#168d78" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#168d78" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#168d78" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes current-flow{to{stroke-dashoffset:-28}} .atlas-motion{animation:current-flow 1.8s linear infinite}
+.atlas-motion-off .atlas-motion { animation: none !important; }
+</style>
+<g class="depth-scene" data-safe-bounds="171.290 74.184 140.420 168.032" transform="translate(-43.4700 -28.4760) scale(1.1800)"><ellipse class="depth-ground-shadow" cx="241.500" cy="227.000" rx="26.180" ry="2.4" fill="#01070c" opacity=".78" filter="url(#elec-006-potentiometre-curseur-soft-shadow)" /><g stroke-linecap="round" stroke-linejoin="round"><circle cx="239" cy="151" r="57" fill="url(#depth-elec-006-potentiometre-curseur-1)" stroke="#79d6dc" stroke-width="12" /><circle cx="239" cy="151" r="43" fill="url(#depth-elec-006-potentiometre-curseur-2)" stroke="#3c6b7c" stroke-width="2" /><polyline fill="none" stroke="#ffc36b" stroke-width="5" stroke-dasharray="7 7" class="atlas-motion" points="199.00,116.00 204.61,110.84 210.90,106.55 217.76,103.23 225.03,100.95 232.56,99.75 240.18,99.67 247.73,100.70 255.04,102.82 261.97,105.99 268.36,110.14 274.08,115.18 279.00,121.00" /><polyline stroke="#eaf6f7" stroke-width="6" points="239.00,151.00 270.00,112.00" /><circle cx="239" cy="151" r="9" fill="url(#gold)" stroke="#fff0cb" stroke-width="2" /><polyline fill="none" stroke="#9be5e5" stroke-width="4" points="270.00,111.00 287.00,91.00" /><polyline fill="none" stroke="#9be5e5" stroke-width="4" points="256.00,87.00 286.00,87.00 301.00,109.00" /><polyline stroke="#8ba9ae" stroke-width="2" points="183.00,213.00 183.00,227.00" /><polyline stroke="#8ba9ae" stroke-width="2" points="239.00,213.00 239.00,227.00" /><polyline stroke="#8ba9ae" stroke-width="2" points="295.00,213.00 295.00,227.00" /><polyline stroke="#8ba9ae" stroke-width="2" points="183.00,227.00 295.00,227.00" /><polyline stroke="#8ba9ae" stroke-width="2" points="183.00,213.00 183.00,201.00" /><polyline stroke="#8ba9ae" stroke-width="2" points="239.00,213.00 239.00,171.00" /><polyline stroke="#8ba9ae" stroke-width="2" points="295.00,213.00 295.00,201.00" /><polyline class="atlas-motion" fill="none" stroke="#ffbf69" stroke-width="2.5" stroke-dasharray="4 4" points="239.00,186.00 239.00,208.00" /></g>
+</g><text x="240.000" y="43" text-anchor="middle" fill="#e8fcff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Potentiomètre</text>
+<text x="240.000" y="69" text-anchor="middle" fill="#88efbd" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Lot 01 · Matériel électronique</text>
+<text x="102.000" y="260.000" text-anchor="middle" fill="#69a7ff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Piste</text>
+<text x="240.000" y="260.000" text-anchor="middle" fill="#ffc36b" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Curseur</text>
+<text x="378.000" y="260.000" text-anchor="middle" fill="#88efbd" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Sortie</text>
+</svg>

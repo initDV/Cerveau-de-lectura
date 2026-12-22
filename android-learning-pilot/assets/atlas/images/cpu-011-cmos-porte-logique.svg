@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg data-domain-atmosphere="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" data-safe-margin="8%" data-depth-pass="1" data-depth-gradient-count="12">
+<title>CPU-011 — Transistors CMOS et porte logique</title><desc>Un inverseur associe un pMOS de tirage vers VDD et un nMOS de tirage vers la masse.</desc><defs>
+<linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5ffff" /><stop offset=".45" stop-color="#38d7df" /><stop offset="1" stop-color="#176278" /></linearGradient>
+<linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#235b65" /><stop offset="1" stop-color="#071822" /></linearGradient>
+<filter id="cpu-011-cmos-porte-logique-soft-shadow" x="-10%" y="-35%" width="120%" height="190%"><feGaussianBlur stdDeviation="2.4" /></filter><filter id="cpu-011-cmos-porte-logique-edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation=".48" result="soft" /><feMerge><feMergeNode in="soft" /><feMergeNode in="SourceGraphic" /></feMerge></filter><linearGradient id="depth-cpu-011-cmos-porte-logique-1" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#366d71" /><stop offset="48%" stop-color="#01070c" /><stop offset="100%" stop-color="#01080d" /></linearGradient><linearGradient id="depth-cpu-011-cmos-porte-logique-2" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-011-cmos-porte-logique-3" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-011-cmos-porte-logique-4" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-011-cmos-porte-logique-7" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-011-cmos-porte-logique-8" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-011-cmos-porte-logique-9" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-011-cmos-porte-logique-12" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#76ced2" /><stop offset="48%" stop-color="#56bac2" /><stop offset="100%" stop-color="#3e8990" /></linearGradient><linearGradient id="depth-cpu-011-cmos-porte-logique-13" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#396d76" /><stop offset="48%" stop-color="#092631" /><stop offset="100%" stop-color="#061b25" /></linearGradient><linearGradient id="depth-cpu-011-cmos-porte-logique-14" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#4b8a96" /><stop offset="48%" stop-color="#155366" /><stop offset="100%" stop-color="#103f4e" /></linearGradient><linearGradient id="depth-cpu-011-cmos-porte-logique-17" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#47767d" /><stop offset="48%" stop-color="#0e3440" /><stop offset="100%" stop-color="#0b2833" /></linearGradient><linearGradient id="depth-cpu-011-cmos-porte-logique-18" x1="0%" y1="0%" x2="0%" y2="100%" data-volume-tone-count="3"><stop offset="0%" stop-color="#47767d" /><stop offset="48%" stop-color="#0e3440" /><stop offset="100%" stop-color="#0b2833" /></linearGradient>
+<radialGradient id="atlas-domain-aura" cx="50%" cy="48%" r="72%">
+  <stop offset="0%" stop-color="#55dce8" stop-opacity=".025" />
+  <stop offset="32%" stop-color="#55dce8" stop-opacity=".018" />
+  <stop offset="62%" stop-color="#178da8" stop-opacity=".008" />
+  <stop offset="86%" stop-color="#178da8" stop-opacity=".002" />
+  <stop offset="100%" stop-color="#178da8" stop-opacity="0" />
+</radialGradient>
+
+
+</defs>
+<ellipse class="atlas-domain-aura" cx="240" cy="151" rx="176" ry="100" fill="url(#atlas-domain-aura)" pointer-events="none" />
+
+<style>
+@keyframes flow{from{stroke-dashoffset:0;opacity:.32}50%{opacity:1}to{stroke-dashoffset:-32;opacity:.42}}
+@keyframes bit{0%{transform:translateX(0);opacity:0}12%{opacity:1}82%{transform:translateX(82px);opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes result{0%,65%{opacity:.16}82%,100%{opacity:1}}
+@keyframes gentle-parallax{0%,100%{transform:translateY(0px)}50%{transform:translateY(-1.5px)}}
+.atlas-motion{animation:flow 2s linear infinite}
+.atlas-motion.parallax{animation:gentle-parallax 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.bit{animation:bit 2.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.atlas-motion.result{animation:result 2.5s ease-in-out infinite}
+.atlas-motion-off .atlas-motion{animation:none!important}
+</style>
+<g class="depth-scene" data-safe-bounds="57.550 85.130 359.900 168.740" transform="translate(-42.7500 -30.5100) scale(1.1800)"><ellipse cx="240" cy="236" rx="150" ry="5" fill="url(#depth-cpu-011-cmos-porte-logique-1)" opacity=".72" class="depth-ground-shadow" filter="url(#cpu-011-cmos-porte-logique-soft-shadow)" />
+<g class="atlas-motion parallax" data-safe-bounds="42 32 396 234"><polygon points="120,201 363,201 376.44,193.16 133.44,193.16" fill="url(#depth-cpu-011-cmos-porte-logique-2)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-011-cmos-porte-logique-edge-glow)" class="depth-emphasis" />
+<polygon points="363,201 363,225 376.44,217.16 376.44,193.16" fill="url(#depth-cpu-011-cmos-porte-logique-3)" stroke="#55e7ec" stroke-width="1.65" opacity="0.98" filter="url(#cpu-011-cmos-porte-logique-edge-glow)" class="depth-emphasis" />
+<polygon points="120,201 363,201 363,225 120,225" fill="url(#depth-cpu-011-cmos-porte-logique-4)" stroke="#55e7ec" stroke-width="1.65" opacity="0.98" filter="url(#cpu-011-cmos-porte-logique-edge-glow)" class="depth-emphasis" />
+<line x1="120" y1="201" x2="133.44" y2="193.16" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="363" y1="201" x2="376.44" y2="193.16" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<polygon points="202,134 279,134 287.64,128.96 210.64,128.96" fill="url(#depth-cpu-011-cmos-porte-logique-7)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-011-cmos-porte-logique-edge-glow)" class="depth-emphasis" />
+<polygon points="279,134 279,152 287.64,146.96 287.64,128.96" fill="url(#depth-cpu-011-cmos-porte-logique-8)" stroke="#ff78bd" stroke-width="1.65" opacity="0.98" filter="url(#cpu-011-cmos-porte-logique-edge-glow)" class="depth-emphasis" />
+<polygon points="202,134 279,134 279,152 202,152" fill="url(#depth-cpu-011-cmos-porte-logique-9)" stroke="#ff78bd" stroke-width="1.65" opacity="0.98" filter="url(#cpu-011-cmos-porte-logique-edge-glow)" class="depth-emphasis" />
+<line x1="202" y1="134" x2="210.64" y2="128.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="279" y1="134" x2="287.64" y2="128.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<polygon points="202,189 279,189 287.64,183.96 210.64,183.96" fill="url(#depth-cpu-011-cmos-porte-logique-12)" stroke="#e8fcff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-011-cmos-porte-logique-edge-glow)" class="depth-emphasis" />
+<polygon points="279,189 279,207 287.64,201.96 287.64,183.96" fill="url(#depth-cpu-011-cmos-porte-logique-13)" stroke="#69a7ff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-011-cmos-porte-logique-edge-glow)" class="depth-emphasis" />
+<polygon points="202,189 279,189 279,207 202,207" fill="url(#depth-cpu-011-cmos-porte-logique-14)" stroke="#69a7ff" stroke-width="1.65" opacity="0.98" filter="url(#cpu-011-cmos-porte-logique-edge-glow)" class="depth-emphasis" />
+<line x1="202" y1="189" x2="210.64" y2="183.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+<line x1="279" y1="189" x2="287.64" y2="183.96" stroke="#e8fcff" stroke-width="1.15" stroke-linecap="round" opacity="0.65" />
+<rect x="216" y="132" width="49" height="19" rx="4" fill="url(#depth-cpu-011-cmos-porte-logique-17)" stroke="#ff78bd" stroke-width="1.65" opacity="1" filter="url(#cpu-011-cmos-porte-logique-edge-glow)" class="depth-emphasis" />
+<rect x="216" y="188" width="49" height="19" rx="4" fill="url(#depth-cpu-011-cmos-porte-logique-18)" stroke="#69a7ff" stroke-width="1.65" opacity="1" filter="url(#cpu-011-cmos-porte-logique-edge-glow)" class="depth-emphasis" />
+<path d="M 115 168 L 171 168 L 190 168 L 216 141" fill="none" stroke="#e8fcff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+<path d="M 190 168 L 216 197" fill="none" stroke="#e8fcff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+<path d="M 279 141 L 298 141 L 298 178 L 320 178" fill="none" stroke="#ffc36b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+<path d="M 279 197 L 298 197 L 298 178" fill="none" stroke="#ffc36b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+<path d="M 241 119 L 241 105 L 302 105" fill="none" stroke="#ff78bd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+<path d="M 241 215 L 241 230 L 302 230" fill="none" stroke="#69a7ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+<circle cx="298" cy="178" r="4" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="1" />
+<path d="M 303 105 L 303 98" fill="none" stroke="#ff78bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+<path d="M 303 230 L 303 237" fill="none" stroke="#69a7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+<path d="M 112 168 L 98 168 L 88 158" fill="none" stroke="#55e7ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="112" cy="168" r="3" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="88" cy="158" r="3" fill="#55e7ec" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<path d="M 320 178 L 350 178 L 364 167" fill="none" stroke="#ffc36b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" stroke-dasharray="8 8" class="atlas-motion" />
+<circle cx="320" cy="178" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="364" cy="167" r="3" fill="#ffc36b" stroke="#e8fcff" stroke-width="1.15" opacity="0.95" />
+<circle cx="298" cy="178" r="7" fill="none" stroke="#ffc36b" stroke-width="1.3" opacity="0.9" class="atlas-motion" /></g>
+</g><text x="240.000" y="46.400" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#e8fcff" stroke="#06141d" stroke-width="2" paint-order="stroke">Porte CMOS</text>
+<text x="145.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#69a7ff" stroke="#06141d" stroke-width="2" paint-order="stroke">pMOS · VDD</text>
+<text x="335.000" y="266.200" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#ffc36b" stroke="#06141d" stroke-width="2" paint-order="stroke">nMOS · masse</text></svg>
