@@ -7,6 +7,12 @@ android {
     namespace = "org.lectura.cerveau.pilot"
     compileSdk = 35
 
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = "17" }
+
     defaultConfig {
         applicationId = "org.lectura.cerveau.pilot"
         minSdk = 23
