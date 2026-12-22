@@ -34,7 +34,18 @@ jobs:
         run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Build offline-only debug APK
         working-directory: android-learning-pilot
-        run: gradle --no-daemon assembleDebug
+        shell: bash
+        run: |
+          set +e
+          gradle --no-daemon assembleDebug --stacktrace > /tmp/pilot-gradle.log 2>&1
+          result=$?
+          tail -n 60 /tmp/pilot-gradle.log >> "$GITHUB_STEP_SUMMARY"
+          if [[ $result -ne 0 ]]; then
+            detail=$(grep -E '(^e: |^\* What went wrong:|^> |^Execution failed|^FAILURE:)' /tmp/pilot-gradle.log | tail -n 8 | tr '\n' ' ')
+            echo "::error title=Gradle build diagnostic::$detail"
+            tail -n 60 /tmp/pilot-gradle.log
+          fi
+          exit "$result"
       - uses: actions/upload-artifact@v4
         with:
           name: cerveau-learning-pilot-debug-apk
